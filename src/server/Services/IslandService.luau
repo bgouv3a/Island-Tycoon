@@ -29,6 +29,7 @@ local DataService = require(script.Parent.DataService)
 local NetService = require(script.Parent.NetService)
 local Environment = require(script.Parent.Parent.World.Environment)
 local IslandDecor = require(script.Parent.Parent.World.IslandDecor)
+local NatureLibrary = require(script.Parent.Parent.World.NatureLibrary)
 
 type NodeKind = "Tree" | "Rock" | "Copper"
 
@@ -80,6 +81,8 @@ local EXPANSION_NODES: { [string]: { NodeSpot } } = {
 		{ Kind = "Rock", Offset = Vector2.new(75, -6) },
 	},
 }
+-- Variações de palmeira da biblioteca de natureza (Shared/Art/NatureAssets).
+local TREE_VARIANTS = { "palmeira_v2", "palmeira_v2_b", "palmeira_v2_c" }
 local NODE_LETTER: { [NodeKind]: string } = { Tree = "T", Rock = "R", Copper = "C" }
 local NODE_NAMES: { [NodeKind]: string } = { Tree = "Palmeira", Rock = "Rocha", Copper = "Veio de cobre" }
 
@@ -125,11 +128,32 @@ local function buildNode(slot: number, kind: NodeKind, id: string, offset: Vecto
 	local x, z = origin.X + offset.X, origin.Z + offset.Y
 	local y = Environment.GroundY(x, z, origin.Y)
 	local model: Model, base: BasePart, top: { BasePart }
-	if kind == "Tree" then
+	-- Modelo da biblioteca de natureza (Blender), com variação de forma, rotação e escala por
+	-- semente; se não estiver carregado, usa o modelo antigo gerado por código.
+	local rng = Random.new(seed)
+	local spin = CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+	local libraryName = if kind == "Tree"
+		then TREE_VARIANTS[rng:NextInteger(1, #TREE_VARIANTS)]
+		elseif kind == "Copper" then "veio_cobre"
+		else "veio_pedra"
+	local scale = if kind == "Tree" then rng:NextNumber(0.85, 1.05) else rng:NextNumber(1.1, 1.35)
+	local libModel, libBase, libTop = NatureLibrary.Spawn(libraryName, CFrame.new(x, y - 0.15, z) * spin, scale)
+	if libModel ~= nil and libBase ~= nil and #libTop > 0 then
+		model, base, top = libModel, libBase, libTop
+	elseif kind == "Tree" then
+		if libModel ~= nil then
+			libModel:Destroy()
+		end
 		model, base, top = Models.PalmTree(CFrame.new(x, y - 0.3, z), seed)
 	elseif kind == "Copper" then
+		if libModel ~= nil then
+			libModel:Destroy()
+		end
 		model, base, top = Models.CopperNode(CFrame.new(x, y - 0.2, z), seed)
 	else
+		if libModel ~= nil then
+			libModel:Destroy()
+		end
 		model, base, top = Models.MineableRock(CFrame.new(x, y - 0.2, z), seed)
 	end
 	local config = Economy.Nodes[kind]
@@ -628,6 +652,8 @@ function IslandService.Init()
 	for slot = 1, Gameplay.Islands.MaxPerServer do
 		Environment.ShapeIsland(originFor(slot), Random.new(slot))
 	end
+	-- Modelos da biblioteca de natureza (carregados em paralelo; os que falharem usam o modelo antigo).
+	NatureLibrary.Preload()
 	if not Environment.WaitForGround(originFor(1), 5) then
 		warn("[IslandService] Terreno não respondeu a tempo; objetos usarão a altura padrão do chão")
 	end

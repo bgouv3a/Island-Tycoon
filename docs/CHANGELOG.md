@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-11-28 — Biblioteca de natureza integrada
+- 17 modelos do Blender enviados por Open Cloud (aprovados pela moderação), registro `assets/asset_registry.json`, dados gerados em `Shared/Art/NatureAssets` (D-053, D-054).
+- `World/NatureLibrary`: palmeiras (3 variações), veios de pedra e de cobre nos nós de coleta, com reserva nos modelos antigos (D-055). Coleta e regeneração testadas no Studio.
+- Composição: vegetação em grupos com variação de escala e rotação, zonas livres em pontos de construção, nós, caminho, píer e mercado; oceano menos saturado e luz mais quente; regiões com vegetação da biblioteca.
+- Corrigido: corrida em `DataService.OnLoaded` que deixava a ilha sem construções (D-056).
+- Testes: 160 aprovados. Não verificado: expansão E1 recém-comprada com a vegetação nova, celular, desempenho medido em aparelho.
+
 ### 2026-11-28 — Pipeline de modelagem 3D
 - Ferramentas instaladas com autorização: Blender 5.3.0, uv/uvx 0.13.10 e MCP for Blender 2.3.4. Telemetria desligada. Ver `skills-e-ferramentas.md`.
 - Host headless `tools/blender/mcp_headless.py` (127.0.0.1:9876), porque a GPU não suporta a interface do Blender (P-025). Cliente `tools/blender/mcp_client.py`.

@@ -288,8 +288,13 @@ function DataService.IsLoaded(player: Player): boolean
 end
 
 -- Registra uma função chamada quando o perfil de um jogador é carregado.
+-- Jogadores cujo perfil já carregou antes do registro também são avisados (um serviço pode
+-- iniciar depois da carga, por exemplo quando a inicialização anterior esperou por assets).
 function DataService.OnLoaded(callback: (player: Player) -> ())
 	table.insert(loadedCallbacks, callback)
+	for player in profiles do
+		task.spawn(callback, player)
+	end
 end
 
 -- Registra uma função chamada depois de mutações bem-sucedidas (agrupadas por quadro).

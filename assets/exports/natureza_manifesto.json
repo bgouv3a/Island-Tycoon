@@ -1,0 +1,1076 @@
+{
+  "unidade": "1 unidade Blender = 1 stud; Z-up no Blender; FBX Y-up (x, altura, profundidade)",
+  "exportFbx": "scale_length=0.01, apply_unit_scale=True, apply_scale_options=FBX_SCALE_NONE, global_scale=1.0, axis_forward=-Z, axis_up=Y, bake_space_transform=True, mesh_smooth_type=FACE; importar no Studio com fator 1",
+  "novosTons": {
+    "LeafTip": "#94C662",
+    "LeafRib": "#B6D882",
+    "CoconutDark": "#563622",
+    "FlowerFlame": "#E85430",
+    "FlowerOrange": "#F89638",
+    "FlowerViolet": "#AA78DC",
+    "CrystalWhite": "#E2EAF8",
+    "CrystalBlue": "#A0C4EC"
+  },
+  "assets": {
+    "palmeira_v2": {
+      "fbx": "assets/exports/palmeira_v2.fbx",
+      "triangles": 2366,
+      "triangleBudget": 2500,
+      "sizeStuds": {
+        "x": 17.41,
+        "y_altura": 16.82,
+        "z_profundidade": 17.46
+      },
+      "parts": [
+        {
+          "object": "Tronco_Trunk",
+          "group": "Tronco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 380
+        },
+        {
+          "object": "Tronco_TrunkDark",
+          "group": "Tronco",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 320
+        },
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 148
+        },
+        {
+          "object": "Folhas_LeafRib",
+          "group": "Folhas",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 442
+        },
+        {
+          "object": "Folhas_Leaf",
+          "group": "Folhas",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 304
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 308
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 144
+        },
+        {
+          "object": "Cocos_Coconut",
+          "group": "Cocos",
+          "colorRole": "Coconut",
+          "hex": "#784E2E",
+          "triangles": 240
+        },
+        {
+          "object": "Cocos_CoconutDark",
+          "group": "Cocos",
+          "colorRole": "CoconutDark",
+          "hex": "#563622",
+          "triangles": 80
+        }
+      ],
+      "baseGroups": [
+        "Tronco"
+      ],
+      "topGroups": [
+        "Folhas",
+        "Cocos"
+      ],
+      "suggestedCollision": "Tronco: caixa/cilindro fino (CanCollide); folhas e cocos: sem colisao"
+    },
+    "palmeira_v2_b": {
+      "fbx": "assets/exports/palmeira_v2_b.fbx",
+      "triangles": 2162,
+      "triangleBudget": 2500,
+      "sizeStuds": {
+        "x": 17.53,
+        "y_altura": 20.51,
+        "z_profundidade": 17.39
+      },
+      "parts": [
+        {
+          "object": "Tronco_Trunk",
+          "group": "Tronco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 380
+        },
+        {
+          "object": "Tronco_TrunkDark",
+          "group": "Tronco",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 320
+        },
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 148
+        },
+        {
+          "object": "Folhas_LeafRib",
+          "group": "Folhas",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 374
+        },
+        {
+          "object": "Folhas_Leaf",
+          "group": "Folhas",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 272
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 240
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 108
+        },
+        {
+          "object": "Cocos_Coconut",
+          "group": "Cocos",
+          "colorRole": "Coconut",
+          "hex": "#784E2E",
+          "triangles": 240
+        },
+        {
+          "object": "Cocos_CoconutDark",
+          "group": "Cocos",
+          "colorRole": "CoconutDark",
+          "hex": "#563622",
+          "triangles": 80
+        }
+      ],
+      "baseGroups": [
+        "Tronco"
+      ],
+      "topGroups": [
+        "Folhas",
+        "Cocos"
+      ],
+      "suggestedCollision": "Tronco: caixa/cilindro fino (CanCollide); folhas e cocos: sem colisao"
+    },
+    "palmeira_v2_c": {
+      "fbx": "assets/exports/palmeira_v2_c.fbx",
+      "triangles": 1900,
+      "triangleBudget": 2500,
+      "sizeStuds": {
+        "x": 12.69,
+        "y_altura": 10.16,
+        "z_profundidade": 13.02
+      },
+      "parts": [
+        {
+          "object": "Tronco_Trunk",
+          "group": "Tronco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 380
+        },
+        {
+          "object": "Tronco_TrunkDark",
+          "group": "Tronco",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 320
+        },
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 148
+        },
+        {
+          "object": "Folhas_LeafRib",
+          "group": "Folhas",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 340
+        },
+        {
+          "object": "Folhas_Leaf",
+          "group": "Folhas",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 240
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 204
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 108
+        },
+        {
+          "object": "Cocos_Coconut",
+          "group": "Cocos",
+          "colorRole": "Coconut",
+          "hex": "#784E2E",
+          "triangles": 160
+        }
+      ],
+      "baseGroups": [
+        "Tronco"
+      ],
+      "topGroups": [
+        "Folhas",
+        "Cocos"
+      ],
+      "suggestedCollision": "Tronco: caixa/cilindro fino (CanCollide); folhas e cocos: sem colisao"
+    },
+    "arvore_tropical_a": {
+      "fbx": "assets/exports/arvore_tropical_a.fbx",
+      "triangles": 1798,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 11.17,
+        "y_altura": 11.99,
+        "z_profundidade": 11.25
+      },
+      "parts": [
+        {
+          "object": "Tronco_Trunk",
+          "group": "Tronco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 236
+        },
+        {
+          "object": "Tronco_TrunkDark",
+          "group": "Tronco",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 202
+        },
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 639
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 327
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 230
+        },
+        {
+          "object": "Folhas_Bush",
+          "group": "Folhas",
+          "colorRole": "Bush",
+          "hex": "#469254",
+          "triangles": 164
+        }
+      ],
+      "baseGroups": [
+        "Tronco"
+      ],
+      "topGroups": [
+        "Folhas",
+        "Flores"
+      ],
+      "suggestedCollision": "Tronco: caixa/cilindro (CanCollide); copa e flores: sem colisao"
+    },
+    "arvore_tropical_b": {
+      "fbx": "assets/exports/arvore_tropical_b.fbx",
+      "triangles": 1852,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 13.6,
+        "y_altura": 10.53,
+        "z_profundidade": 13.44
+      },
+      "parts": [
+        {
+          "object": "Tronco_Trunk",
+          "group": "Tronco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 220
+        },
+        {
+          "object": "Tronco_TrunkDark",
+          "group": "Tronco",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 192
+        },
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 429
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 119
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 277
+        },
+        {
+          "object": "Folhas_Leaf",
+          "group": "Folhas",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 55
+        },
+        {
+          "object": "Flores_FlowerFlame",
+          "group": "Flores",
+          "colorRole": "FlowerFlame",
+          "hex": "#E85430",
+          "triangles": 344
+        },
+        {
+          "object": "Flores_FlowerOrange",
+          "group": "Flores",
+          "colorRole": "FlowerOrange",
+          "hex": "#F89638",
+          "triangles": 216
+        }
+      ],
+      "baseGroups": [
+        "Tronco"
+      ],
+      "topGroups": [
+        "Folhas",
+        "Flores"
+      ],
+      "suggestedCollision": "Tronco: caixa/cilindro (CanCollide); copa e flores: sem colisao"
+    },
+    "rocha_a": {
+      "fbx": "assets/exports/rocha_a.fbx",
+      "triangles": 233,
+      "triangleBudget": 400,
+      "sizeStuds": {
+        "x": 5.05,
+        "y_altura": 2.46,
+        "z_profundidade": 3.65
+      },
+      "parts": [
+        {
+          "object": "Rocha_RockDark",
+          "group": "Rocha",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 122
+        },
+        {
+          "object": "Rocha_Rock",
+          "group": "Rocha",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 51
+        },
+        {
+          "object": "Rocha_RockLight",
+          "group": "Rocha",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 60
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Caixa ou casco simples cobrindo a malha (CanCollide)"
+    },
+    "rocha_b": {
+      "fbx": "assets/exports/rocha_b.fbx",
+      "triangles": 298,
+      "triangleBudget": 400,
+      "sizeStuds": {
+        "x": 6.29,
+        "y_altura": 1.58,
+        "z_profundidade": 5.3
+      },
+      "parts": [
+        {
+          "object": "Rocha_RuinStoneDark",
+          "group": "Rocha",
+          "colorRole": "RuinStoneDark",
+          "hex": "#8C8676",
+          "triangles": 119
+        },
+        {
+          "object": "Rocha_StoneEdge",
+          "group": "Rocha",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 74
+        },
+        {
+          "object": "Rocha_RuinStone",
+          "group": "Rocha",
+          "colorRole": "RuinStone",
+          "hex": "#B8B29E",
+          "triangles": 105
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Caixa ou casco simples cobrindo a malha (CanCollide)"
+    },
+    "rocha_c": {
+      "fbx": "assets/exports/rocha_c.fbx",
+      "triangles": 235,
+      "triangleBudget": 400,
+      "sizeStuds": {
+        "x": 3.7,
+        "y_altura": 4.34,
+        "z_profundidade": 2.79
+      },
+      "parts": [
+        {
+          "object": "Rocha_RockDark",
+          "group": "Rocha",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 130
+        },
+        {
+          "object": "Rocha_Rock",
+          "group": "Rocha",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 66
+        },
+        {
+          "object": "Rocha_Moss",
+          "group": "Rocha",
+          "colorRole": "Moss",
+          "hex": "#6E984C",
+          "triangles": 11
+        },
+        {
+          "object": "Rocha_RockLight",
+          "group": "Rocha",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 28
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Caixa ou casco simples cobrindo a malha (CanCollide)"
+    },
+    "veio_pedra": {
+      "fbx": "assets/exports/veio_pedra.fbx",
+      "triangles": 361,
+      "triangleBudget": 800,
+      "sizeStuds": {
+        "x": 5.1,
+        "y_altura": 7.07,
+        "z_profundidade": 4.72
+      },
+      "parts": [
+        {
+          "object": "Base_OreRockDark",
+          "group": "Base",
+          "colorRole": "OreRockDark",
+          "hex": "#625E72",
+          "triangles": 43
+        },
+        {
+          "object": "Base_OreRock",
+          "group": "Base",
+          "colorRole": "OreRock",
+          "hex": "#868096",
+          "triangles": 32
+        },
+        {
+          "object": "Top_Rocha_OreRockDark",
+          "group": "Top_Rocha",
+          "colorRole": "OreRockDark",
+          "hex": "#625E72",
+          "triangles": 73
+        },
+        {
+          "object": "Top_Rocha_OreRock",
+          "group": "Top_Rocha",
+          "colorRole": "OreRock",
+          "hex": "#868096",
+          "triangles": 61
+        },
+        {
+          "object": "Top_Rocha_OreRockLight",
+          "group": "Top_Rocha",
+          "colorRole": "OreRockLight",
+          "hex": "#ACA6BE",
+          "triangles": 26
+        },
+        {
+          "object": "Top_Cristais_CrystalBlue",
+          "group": "Top_Cristais",
+          "colorRole": "CrystalBlue",
+          "hex": "#A0C4EC",
+          "triangles": 54
+        },
+        {
+          "object": "Top_Cristais_CrystalWhite",
+          "group": "Top_Cristais",
+          "colorRole": "CrystalWhite",
+          "hex": "#E2EAF8",
+          "triangles": 72
+        }
+      ],
+      "baseGroups": [
+        "Base"
+      ],
+      "topGroups": [
+        "Top_Rocha",
+        "Top_Cristais"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); Top_*: sem colisao propria (somem na recuperacao)"
+    },
+    "veio_cobre": {
+      "fbx": "assets/exports/veio_cobre.fbx",
+      "triangles": 462,
+      "triangleBudget": 800,
+      "sizeStuds": {
+        "x": 6.03,
+        "y_altura": 3.52,
+        "z_profundidade": 5.19
+      },
+      "parts": [
+        {
+          "object": "Base_CopperRockDark",
+          "group": "Base",
+          "colorRole": "CopperRockDark",
+          "hex": "#5C4A46",
+          "triangles": 82
+        },
+        {
+          "object": "Base_CopperRock",
+          "group": "Base",
+          "colorRole": "CopperRock",
+          "hex": "#806860",
+          "triangles": 68
+        },
+        {
+          "object": "Top_Rocha_CopperRockDark",
+          "group": "Top_Rocha",
+          "colorRole": "CopperRockDark",
+          "hex": "#5C4A46",
+          "triangles": 122
+        },
+        {
+          "object": "Top_Rocha_CopperRock",
+          "group": "Top_Rocha",
+          "colorRole": "CopperRock",
+          "hex": "#806860",
+          "triangles": 37
+        },
+        {
+          "object": "Top_Rocha_CopperRockLight",
+          "group": "Top_Rocha",
+          "colorRole": "CopperRockLight",
+          "hex": "#A68A7C",
+          "triangles": 55
+        },
+        {
+          "object": "Top_Rocha_Patina",
+          "group": "Top_Rocha",
+          "colorRole": "Patina",
+          "hex": "#5ABC9E",
+          "triangles": 26
+        },
+        {
+          "object": "Top_Vetas_CopperVein",
+          "group": "Top_Vetas",
+          "colorRole": "CopperVein",
+          "hex": "#F08A48",
+          "triangles": 56
+        },
+        {
+          "object": "Top_Vetas_Patina",
+          "group": "Top_Vetas",
+          "colorRole": "Patina",
+          "hex": "#5ABC9E",
+          "triangles": 16
+        }
+      ],
+      "baseGroups": [
+        "Base"
+      ],
+      "topGroups": [
+        "Top_Rocha",
+        "Top_Vetas"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); Top_*: sem colisao propria (somem na recuperacao)"
+    },
+    "arbusto_a": {
+      "fbx": "assets/exports/arbusto_a.fbx",
+      "triangles": 555,
+      "triangleBudget": 800,
+      "sizeStuds": {
+        "x": 5.44,
+        "y_altura": 3.15,
+        "z_profundidade": 5.2
+      },
+      "parts": [
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 250
+        },
+        {
+          "object": "Folhas_Bush",
+          "group": "Folhas",
+          "colorRole": "Bush",
+          "hex": "#469254",
+          "triangles": 111
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 110
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 84
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa)"
+    },
+    "arbusto_b": {
+      "fbx": "assets/exports/arbusto_b.fbx",
+      "triangles": 637,
+      "triangleBudget": 800,
+      "sizeStuds": {
+        "x": 4.72,
+        "y_altura": 3.15,
+        "z_profundidade": 4.68
+      },
+      "parts": [
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 214
+        },
+        {
+          "object": "Folhas_Bush",
+          "group": "Folhas",
+          "colorRole": "Bush",
+          "hex": "#469254",
+          "triangles": 104
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 78
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 81
+        },
+        {
+          "object": "Flores_FlowerPink",
+          "group": "Flores",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 80
+        },
+        {
+          "object": "Flores_FlowerYellow",
+          "group": "Flores",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_FlowerWhite",
+          "group": "Flores",
+          "colorRole": "FlowerWhite",
+          "hex": "#FFFAF0",
+          "triangles": 40
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa)"
+    },
+    "arbusto_c": {
+      "fbx": "assets/exports/arbusto_c.fbx",
+      "triangles": 669,
+      "triangleBudget": 800,
+      "sizeStuds": {
+        "x": 6.36,
+        "y_altura": 3.2,
+        "z_profundidade": 6.58
+      },
+      "parts": [
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 123
+        },
+        {
+          "object": "Folhas_LeafRib",
+          "group": "Folhas",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 198
+        },
+        {
+          "object": "Folhas_Leaf",
+          "group": "Folhas",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 132
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 132
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 84
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa)"
+    },
+    "flores_a": {
+      "fbx": "assets/exports/flores_a.fbx",
+      "triangles": 400,
+      "triangleBudget": 500,
+      "sizeStuds": {
+        "x": 4.0,
+        "y_altura": 1.93,
+        "z_profundidade": 4.03
+      },
+      "parts": [
+        {
+          "object": "Folhas_LeafDark",
+          "group": "Folhas",
+          "colorRole": "LeafDark",
+          "hex": "#307846",
+          "triangles": 17
+        },
+        {
+          "object": "Folhas_Bush",
+          "group": "Folhas",
+          "colorRole": "Bush",
+          "hex": "#469254",
+          "triangles": 8
+        },
+        {
+          "object": "Folhas_LeafTip",
+          "group": "Folhas",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 21
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 14
+        },
+        {
+          "object": "Folhas_FernDark",
+          "group": "Folhas",
+          "colorRole": "FernDark",
+          "hex": "#34804A",
+          "triangles": 80
+        },
+        {
+          "object": "Folhas_LeafRib",
+          "group": "Folhas",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 70
+        },
+        {
+          "object": "Folhas_Fern",
+          "group": "Folhas",
+          "colorRole": "Fern",
+          "hex": "#5CAA58",
+          "triangles": 60
+        },
+        {
+          "object": "Flores_FlowerPink",
+          "group": "Flores",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_Gold",
+          "group": "Flores",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 30
+        },
+        {
+          "object": "Flores_FlowerFlame",
+          "group": "Flores",
+          "colorRole": "FlowerFlame",
+          "hex": "#E85430",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_FlowerYellow",
+          "group": "Flores",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao"
+    },
+    "flores_b": {
+      "fbx": "assets/exports/flores_b.fbx",
+      "triangles": 410,
+      "triangleBudget": 500,
+      "sizeStuds": {
+        "x": 3.94,
+        "y_altura": 2.67,
+        "z_profundidade": 3.41
+      },
+      "parts": [
+        {
+          "object": "Hastes_Fern",
+          "group": "Hastes",
+          "colorRole": "Fern",
+          "hex": "#5CAA58",
+          "triangles": 60
+        },
+        {
+          "object": "Flores_FlowerPink",
+          "group": "Flores",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_FlowerYellow",
+          "group": "Flores",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 88
+        },
+        {
+          "object": "Flores_Gold",
+          "group": "Flores",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 12
+        },
+        {
+          "object": "Flores_FlowerWhite",
+          "group": "Flores",
+          "colorRole": "FlowerWhite",
+          "hex": "#FFFAF0",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_FlowerViolet",
+          "group": "Flores",
+          "colorRole": "FlowerViolet",
+          "hex": "#AA78DC",
+          "triangles": 40
+        },
+        {
+          "object": "Flores_FlowerFlame",
+          "group": "Flores",
+          "colorRole": "FlowerFlame",
+          "hex": "#E85430",
+          "triangles": 40
+        },
+        {
+          "object": "Folhas_FernDark",
+          "group": "Folhas",
+          "colorRole": "FernDark",
+          "hex": "#34804A",
+          "triangles": 36
+        },
+        {
+          "object": "Folhas_Fern",
+          "group": "Folhas",
+          "colorRole": "Fern",
+          "hex": "#5CAA58",
+          "triangles": 36
+        },
+        {
+          "object": "Folhas_LeafLight",
+          "group": "Folhas",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 18
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao"
+    },
+    "vegetacao_rasteira_a": {
+      "fbx": "assets/exports/vegetacao_rasteira_a.fbx",
+      "triangles": 220,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 3.01,
+        "y_altura": 1.85,
+        "z_profundidade": 3.81
+      },
+      "parts": [
+        {
+          "object": "Capim_Leaf",
+          "group": "Capim",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 88
+        },
+        {
+          "object": "Capim_LeafLight",
+          "group": "Capim",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 88
+        },
+        {
+          "object": "Capim_LeafTip",
+          "group": "Capim",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 44
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao"
+    },
+    "vegetacao_rasteira_b": {
+      "fbx": "assets/exports/vegetacao_rasteira_b.fbx",
+      "triangles": 252,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 6.26,
+        "y_altura": 1.71,
+        "z_profundidade": 5.85
+      },
+      "parts": [
+        {
+          "object": "Samambaia_FernDark",
+          "group": "Samambaia",
+          "colorRole": "FernDark",
+          "hex": "#34804A",
+          "triangles": 32
+        },
+        {
+          "object": "Samambaia_LeafRib",
+          "group": "Samambaia",
+          "colorRole": "LeafRib",
+          "hex": "#B6D882",
+          "triangles": 84
+        },
+        {
+          "object": "Samambaia_Fern",
+          "group": "Samambaia",
+          "colorRole": "Fern",
+          "hex": "#5CAA58",
+          "triangles": 56
+        },
+        {
+          "object": "Samambaia_LeafLight",
+          "group": "Samambaia",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 56
+        },
+        {
+          "object": "Samambaia_LeafTip",
+          "group": "Samambaia",
+          "colorRole": "LeafTip",
+          "hex": "#94C662",
+          "triangles": 24
+        }
+      ],
+      "baseGroups": null,
+      "topGroups": null,
+      "suggestedCollision": "Sem colisao"
+    }
+  }
+}

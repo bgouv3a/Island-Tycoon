@@ -21,6 +21,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Models = require(Shared.Art.Models)
 local Palette = require(Shared.Art.Palette)
 local Environment = require(script.Parent.Environment)
+local NatureLibrary = require(script.Parent.NatureLibrary)
 
 local Regions = {}
 
@@ -98,6 +99,33 @@ end
 local function faceYaw(fx: number, fz: number, tx: number, tz: number): number
 	return math.atan2(-(tx - fx), -(tz - fz))
 end
+
+-- Vegetação da biblioteca de natureza (sem colisão, exceto rochas grandes); `fallback` cria o modelo
+-- antigo se o asset não carregou. `tree` mantém a sombra; o resto é pequeno e sem sombra.
+local function nature(parent: Instance, names: { string }, cf: CFrame, scale: number, tree: boolean?, solid: boolean?, fallback: (() -> ())?)
+	local model = NatureLibrary.Spawn(names[(math.floor(math.abs(cf.X * 7 + cf.Z * 13)) % #names) + 1], cf, scale)
+	if model == nil then
+		if fallback ~= nil then
+			fallback()
+		end
+		return
+	end
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CanCollide = solid == true
+			part.CanQuery = solid == true
+			part.CanTouch = false
+			part.CastShadow = tree == true
+		end
+	end
+	model.Parent = parent
+end
+
+local BUSHES_LIB = { "arbusto_a", "arbusto_b", "arbusto_c" }
+local ROCKS_LIB = { "rocha_a", "rocha_b", "rocha_c" }
+local FLOWERS_LIB = { "flores_a", "flores_b" }
+local GROUNDCOVER_LIB = { "vegetacao_rasteira_a", "vegetacao_rasteira_b" }
+local TREES_LIB = { "arvore_tropical_a", "arvore_tropical_b" }
 
 -- ---------------------------------------------------------------------------------------------
 -- Peças reutilizáveis (todas com a frente em -Z)
@@ -415,13 +443,26 @@ local function buildCommerce(center: Vector3, radius: number, parent: Instance):
 	end
 	-- Verde e pedras na borda da ilha.
 	for index, spot in { Vector2.new(-36, 12), Vector2.new(36, 12), Vector2.new(0, -34), Vector2.new(22, -30) } do
-		Models.Bush(at(spot.X, spot.Y, index), 1.1, 7100 + index).Parent = props
+		nature(props, BUSHES_LIB, at(spot.X, spot.Y, index * 1.9), 1 + (index % 3) * 0.1, false, false, function()
+			Models.Bush(at(spot.X, spot.Y, index), 1.1, 7100 + index).Parent = props
+		end)
 	end
 	for index, spot in { Vector3.new(-36, 24, 1.3), Vector3.new(38, 20, 1.5), Vector3.new(6, -36, 1.2) } do
-		Models.Rock(at(spot.X, spot.Y), spot.Z, 7200 + index).Parent = props
+		nature(props, ROCKS_LIB, at(spot.X, spot.Y, index * 2.3), spot.Z * 0.8, false, true, function()
+			Models.Rock(at(spot.X, spot.Y), spot.Z, 7200 + index).Parent = props
+		end)
 	end
 	for index, spot in { Vector2.new(-14, 5), Vector2.new(14, 5) } do
-		Models.Flowers(at(spot.X, spot.Y), 7300 + index).Parent = props
+		nature(props, FLOWERS_LIB, at(spot.X, spot.Y, index * 1.3), 1.1, false, false, function()
+			Models.Flowers(at(spot.X, spot.Y), 7300 + index).Parent = props
+		end)
+	end
+	-- Rasteira e flores nas bordas da praça (fora dos caminhos de pedra).
+	for index, spot in { Vector2.new(-27, 8), Vector2.new(27, 6), Vector2.new(-20, -26), Vector2.new(20, -27), Vector2.new(-4, -31), Vector2.new(34, -8) } do
+		nature(props, GROUNDCOVER_LIB, at(spot.X, spot.Y, index * 1.1), 1 + (index % 3) * 0.12)
+	end
+	for index, spot in { Vector2.new(-21, 14), Vector2.new(21, 14), Vector2.new(-12, -22), Vector2.new(12, -23) } do
+		nature(props, FLOWERS_LIB, at(spot.X, spot.Y, index * 2.1), 1.05)
 	end
 	props.Parent = parent
 	plaza.Parent = parent
@@ -535,13 +576,26 @@ local function buildWild(center: Vector3, radius: number, parent: Instance): Bas
 	end
 	-- Samambaias, arbustos, pedras e cipós soltos.
 	for index, spot in { Vector2.new(-6, -10), Vector2.new(7, -13), Vector2.new(-10, -26), Vector2.new(10, -27), Vector2.new(-17, 6), Vector2.new(22, 2), Vector2.new(-7, 24), Vector2.new(8, 28) } do
-		fern(scenery, at(spot.X, spot.Y), 1 + (index % 3) * 0.15, 7400 + index)
+		nature(scenery, GROUNDCOVER_LIB, at(spot.X, spot.Y, index * 1.7), 1.1 + (index % 3) * 0.2, false, false, function()
+			fern(scenery, at(spot.X, spot.Y), 1 + (index % 3) * 0.15, 7400 + index)
+		end)
 	end
 	for index, spot in { Vector2.new(-18, 22), Vector2.new(24, 24), Vector2.new(-36, -8), Vector2.new(0, -36), Vector2.new(34, 0) } do
-		Models.Bush(at(spot.X, spot.Y, index), 1.2, 7500 + index).Parent = scenery
+		nature(scenery, BUSHES_LIB, at(spot.X, spot.Y, index * 1.9), 1.1 + (index % 2) * 0.2, false, false, function()
+			Models.Bush(at(spot.X, spot.Y, index), 1.2, 7500 + index).Parent = scenery
+		end)
 	end
 	for index, spot in { Vector3.new(-24, 28, 1.3), Vector3.new(30, 24, 1.1), Vector3.new(-8, -8, 1), Vector3.new(16, -18, 1.2) } do
-		Models.Rock(at(spot.X, spot.Y), spot.Z, 7600 + index).Parent = scenery
+		nature(scenery, ROCKS_LIB, at(spot.X, spot.Y, index * 2.3), spot.Z * 0.85, false, true, function()
+			Models.Rock(at(spot.X, spot.Y), spot.Z, 7600 + index).Parent = scenery
+		end)
+	end
+	-- Árvores tropicais e flores nas bordas (fora das ruínas, pilares e veios de cobre).
+	for index, spot in { Vector2.new(-30, 18), Vector2.new(33, 18), Vector2.new(-21, -34) } do
+		nature(scenery, TREES_LIB, at(spot.X, spot.Y, index * 2.4), 1, true)
+	end
+	for index, spot in { Vector2.new(-12, 24), Vector2.new(15, 27), Vector2.new(-28, -12), Vector2.new(30, -16) } do
+		nature(scenery, FLOWERS_LIB, at(spot.X, spot.Y, index * 1.3), 1.1)
 	end
 	-- Trilha de pedras antigas da praia às ruínas.
 	for index = 0, 7 do

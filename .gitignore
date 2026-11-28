@@ -25,3 +25,7 @@ Thumbs.db
 
 # Backups automáticos do Blender
 *.blend1
+
+# Cache do Python (scripts do Blender e ferramentas)
+__pycache__/
+*.pyc

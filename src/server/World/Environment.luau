@@ -37,19 +37,19 @@ function Environment.ConfigureLighting()
 	Lighting.Brightness = 2.4
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.2
-	Lighting.Ambient = Color3.fromRGB(84, 84, 104)
-	Lighting.OutdoorAmbient = Color3.fromRGB(122, 122, 144)
+	Lighting.Ambient = Color3.fromRGB(98, 90, 98)
+	Lighting.OutdoorAmbient = Color3.fromRGB(132, 122, 128)
 	Lighting.EnvironmentDiffuseScale = 1
 	Lighting.EnvironmentSpecularScale = 0.35
 	Lighting.ColorShift_Top = Color3.fromRGB(255, 224, 186)
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.3
+	atmosphere.Density = 0.18
 	atmosphere.Offset = 0.2
-	atmosphere.Color = Color3.fromRGB(206, 224, 244)
+	atmosphere.Color = Color3.fromRGB(214, 224, 238)
 	atmosphere.Decay = Color3.fromRGB(246, 178, 130)
 	atmosphere.Glare = 0.2
-	atmosphere.Haze = 1.6
+	atmosphere.Haze = 0.7
 	atmosphere.Parent = Lighting
 
 	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
@@ -70,10 +70,10 @@ function Environment.ConfigureLighting()
 	end
 
 	local grading = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
-	grading.Saturation = 0.16
+	grading.Saturation = 0.08
 	grading.Contrast = 0.06
 	grading.Brightness = 0.0
-	grading.TintColor = Color3.fromRGB(255, 246, 232)
+	grading.TintColor = Color3.fromRGB(255, 243, 224)
 	grading.Parent = Lighting
 end
 
@@ -98,8 +98,8 @@ end
 -- Oceano entre os dois cantos (X, Z), com fundo de areia.
 function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 	local terrain = Workspace.Terrain
-	terrain.WaterColor = Palette.Water
-	terrain.WaterTransparency = 0.55 -- vê o fundo: areia clara perto das praias, azul profundo longe
+	terrain.WaterColor = Palette.WaterSoft -- turquesa dessaturado (o ciano puro cansava a vista)
+	terrain.WaterTransparency = 0.38 -- vê o fundo: areia clara perto das praias, azul profundo longe
 	terrain.WaterReflectance = 0.2
 	terrain.WaterWaveSize = 0.2
 	terrain.WaterWaveSpeed = 8
@@ -108,6 +108,7 @@ function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 	terrain:SetMaterialColor(Enum.Material.LeafyGrass, Palette.Grass)
 	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet) -- areia úmida
 	terrain:SetMaterialColor(Enum.Material.Sand, Palette.Sand)
+	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet)
 	terrain:SetMaterialColor(Enum.Material.Mud, Palette.SeaDeep) -- fundo do mar profundo
 	terrain:SetMaterialColor(Enum.Material.Pavement, Palette.StonePlaza)
 	terrain:SetMaterialColor(Enum.Material.Cobblestone, Palette.StoneEdge)
@@ -199,6 +200,23 @@ function Environment.ShapeIsland(origin: Vector3, rng: Random)
 	end
 	sandCells(Vector2.new(0, -3), Vector2.new(17, 17), true) -- clareira central
 	sandCells(Vector2.new(0, 17), Vector2.new(4, 13), false) -- caminho até a praia
+
+	-- Faixa de areia úmida junto à água: células de praia abaixo do nível do gramado viram
+	-- Ground (cor SandWet), sem mudar alturas. Células que ainda não respondem ao raycast ficam como estão.
+	local cell = 4
+	for x = math.floor((origin.X - 48) / cell) * cell, math.ceil((origin.X + 48) / cell) * cell - cell, cell do
+		for z = math.floor((origin.Z - 48) / cell) * cell, math.ceil((origin.Z + 48) / cell) * cell - cell, cell do
+			local dx, dz = x + cell / 2 - origin.X, z + cell / 2 - origin.Z
+			local distance = math.sqrt(dx * dx + dz * dz)
+			if distance > 28 and distance < 48 then
+				local hit = Workspace:Raycast(Vector3.new(dx + origin.X, 60, dz + origin.Z), Vector3.new(0, -120, 0), groundParams)
+				if hit ~= nil and hit.Material == Enum.Material.Sand and hit.Position.Y < origin.Y - 0.5 and hit.Position.Y > WATER_TOP - 5 then
+					local y0 = math.floor((hit.Position.Y - 0.1) / cell) * cell
+					terrain:ReplaceMaterial(Region3.new(Vector3.new(x, y0, z), Vector3.new(x + cell, y0 + cell, z + cell)), cell, Enum.Material.Sand, Enum.Material.Ground)
+				end
+			end
+		end
+	end
 end
 
 export type ExpansionShape = {
@@ -306,6 +324,15 @@ function Environment.WaitForGround(position: Vector3, timeout: number): boolean
 		task.wait()
 	until os.clock() > deadline
 	return false
+end
+
+-- Altura e material do chão de terreno em (x, z). Material nil se não achar terreno.
+function Environment.GroundInfo(x: number, z: number, fallback: number): (number, Enum.Material?)
+	local hit = Workspace:Raycast(Vector3.new(x, 60, z), Vector3.new(0, -120, 0), groundParams)
+	if hit == nil then
+		return fallback, nil
+	end
+	return hit.Position.Y, hit.Material
 end
 
 -- Altura do chão de terreno em (x, z). Usa a altura padrão se não encontrar terreno.

@@ -21,6 +21,7 @@ local Palette = {
 	Sand = Color3.fromRGB(244, 224, 170),
 	SandWet = Color3.fromRGB(222, 192, 132),
 	Water = Color3.fromRGB(34, 172, 204),
+	WaterSoft = Color3.fromRGB(44, 124, 156), -- cor do Terrain Water: turquesa menos saturado
 	RockLight = Color3.fromRGB(176, 178, 184),
 	Rock = Color3.fromRGB(150, 154, 162),
 	RockDark = Color3.fromRGB(118, 124, 136),

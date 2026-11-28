@@ -1,0 +1,166 @@
+{
+  "_doc": "Registro de assets enviados ao Roblox (Open Cloud). Chave = nome do asset. sha256 do arquivo enviado evita reenvio: só envie de novo se o sha256 mudar (nova revisão).",
+  "creator": {
+    "userId": "1162494596"
+  },
+  "assets": {
+    "arbusto_a": {
+      "file": "assets/exports/arbusto_a.fbx",
+      "sha256": "439ad6e295a8f6c652788a6ae6ec8ec9739797e06d0b4774aaf6eda34fbe3c57",
+      "uploadedSha256": "439ad6e295a8f6c652788a6ae6ec8ec9739797e06d0b4774aaf6eda34fbe3c57",
+      "assetId": "97934156434654",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "arbusto_b": {
+      "file": "assets/exports/arbusto_b.fbx",
+      "sha256": "37d5d1a56a58a26591f6a75a7c0c9fbe739c7de36a00f14369c85dff80e8b9f4",
+      "uploadedSha256": "37d5d1a56a58a26591f6a75a7c0c9fbe739c7de36a00f14369c85dff80e8b9f4",
+      "assetId": "71550950384151",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "arbusto_c": {
+      "file": "assets/exports/arbusto_c.fbx",
+      "sha256": "a460fb6d04f898627cf65ed9ba9d161e5fa2f08fb9186c4bb2e804b5e03afcf0",
+      "uploadedSha256": "a460fb6d04f898627cf65ed9ba9d161e5fa2f08fb9186c4bb2e804b5e03afcf0",
+      "assetId": "131853834373706",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "arvore_tropical_a": {
+      "file": "assets/exports/arvore_tropical_a.fbx",
+      "sha256": "e6da311d72ccf30e3682e6b212a9326abc4baed8acde88dd10ec35ef3ea826ef",
+      "uploadedSha256": "e6da311d72ccf30e3682e6b212a9326abc4baed8acde88dd10ec35ef3ea826ef",
+      "assetId": "118428640879850",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "arvore_tropical_b": {
+      "file": "assets/exports/arvore_tropical_b.fbx",
+      "sha256": "3f5014970d13da4d8641f31b0a87cd40a86dccf69da42d72f2edd4b5835f2760",
+      "uploadedSha256": "3f5014970d13da4d8641f31b0a87cd40a86dccf69da42d72f2edd4b5835f2760",
+      "assetId": "103156057713864",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "flores_a": {
+      "file": "assets/exports/flores_a.fbx",
+      "sha256": "372cbdbc0716746702f2f93f08e879e2a8f9e6eb2037fdbc97623f2c1bff588b",
+      "uploadedSha256": "372cbdbc0716746702f2f93f08e879e2a8f9e6eb2037fdbc97623f2c1bff588b",
+      "assetId": "126426359187569",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "flores_b": {
+      "file": "assets/exports/flores_b.fbx",
+      "sha256": "93440a919d27dc72c6559e1a77b1411b5a7aad3d80a65107e559a833fb351afc",
+      "uploadedSha256": "93440a919d27dc72c6559e1a77b1411b5a7aad3d80a65107e559a833fb351afc",
+      "assetId": "119475824065513",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "palmeira_teste": {
+      "file": "assets/exports/palmeira_teste.fbx",
+      "sha256": "8d180727ffe83bc0aa77fabf03dad267cee7c9e7c888998a3b4a83f39fbbaff7",
+      "skip": "V1 de teste, não usada no jogo"
+    },
+    "palmeira_v2": {
+      "file": "assets/exports/palmeira_v2.fbx",
+      "sha256": "b0177965fe2385f6237ca157f4d9a970ea784e1207176dc5e24bb324a8376122",
+      "assetId": "87563752753151",
+      "revision": 1,
+      "uploadedSha256": "b0177965fe2385f6237ca157f4d9a970ea784e1207176dc5e24bb324a8376122",
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "palmeira_v2_b": {
+      "file": "assets/exports/palmeira_v2_b.fbx",
+      "sha256": "aec02f0933e6a75e3664ec4e1e2dab430cbf5fbd29801c53173d593ccf3b68e0",
+      "uploadedSha256": "aec02f0933e6a75e3664ec4e1e2dab430cbf5fbd29801c53173d593ccf3b68e0",
+      "assetId": "80197530287424",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "palmeira_v2_c": {
+      "file": "assets/exports/palmeira_v2_c.fbx",
+      "sha256": "a6d9674e821516f22c5dd1a14b8dfcb64b5fc0cad19b2749b1b6120a58bf3fed",
+      "uploadedSha256": "a6d9674e821516f22c5dd1a14b8dfcb64b5fc0cad19b2749b1b6120a58bf3fed",
+      "assetId": "102622314636982",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "rocha_a": {
+      "file": "assets/exports/rocha_a.fbx",
+      "sha256": "402383c43e4854246933f9b5af07c1581dbf9369d20c03ce2faea4f0b419fcd7",
+      "uploadedSha256": "402383c43e4854246933f9b5af07c1581dbf9369d20c03ce2faea4f0b419fcd7",
+      "assetId": "120661187504341",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "rocha_b": {
+      "file": "assets/exports/rocha_b.fbx",
+      "sha256": "e001a8b5bf1f01ac53f3ade7c756afa031506b6a5204251480d269cbc6da7716",
+      "uploadedSha256": "e001a8b5bf1f01ac53f3ade7c756afa031506b6a5204251480d269cbc6da7716",
+      "assetId": "93897354862148",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "rocha_c": {
+      "file": "assets/exports/rocha_c.fbx",
+      "sha256": "44fd3f78710cc40da2e7d7d0ff88706c4c3ea5d82f4cdf0f2dd40ae0129ffe65",
+      "uploadedSha256": "44fd3f78710cc40da2e7d7d0ff88706c4c3ea5d82f4cdf0f2dd40ae0129ffe65",
+      "assetId": "140499636461386",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "vegetacao_rasteira_a": {
+      "file": "assets/exports/vegetacao_rasteira_a.fbx",
+      "sha256": "ae75b0825f1424ede624d1bbe88f04802700968b19dcfa9b707dfee5f69f5dd9",
+      "uploadedSha256": "ae75b0825f1424ede624d1bbe88f04802700968b19dcfa9b707dfee5f69f5dd9",
+      "assetId": "117344319031190",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "vegetacao_rasteira_b": {
+      "file": "assets/exports/vegetacao_rasteira_b.fbx",
+      "sha256": "b429fb76602bc05aa5cd10fb47c2fe5cbd22633698286d409bf93b763458279d",
+      "uploadedSha256": "b429fb76602bc05aa5cd10fb47c2fe5cbd22633698286d409bf93b763458279d",
+      "assetId": "76923620809841",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "veio_cobre": {
+      "file": "assets/exports/veio_cobre.fbx",
+      "sha256": "b695a7f63f9c466fad191254706a59cde99988215d2a0606f050d392cf21d51c",
+      "uploadedSha256": "b695a7f63f9c466fad191254706a59cde99988215d2a0606f050d392cf21d51c",
+      "assetId": "78147320458304",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    },
+    "veio_pedra": {
+      "file": "assets/exports/veio_pedra.fbx",
+      "sha256": "fb589206712785bf2318a698dc569499adabd306b6e373c5cc5a7e242386e53b",
+      "uploadedSha256": "fb589206712785bf2318a698dc569499adabd306b6e373c5cc5a7e242386e53b",
+      "assetId": "102193330069755",
+      "revision": 1,
+      "moderation": "Approved",
+      "uploadedAt": "2026-11-28"
+    }
+  }
+}
