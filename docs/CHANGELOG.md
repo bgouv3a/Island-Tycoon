@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-11-28 — Pipeline de modelagem 3D
+- Ferramentas instaladas com autorização: Blender 5.3.0, uv/uvx 0.13.10 e MCP for Blender 2.3.4. Telemetria desligada. Ver `skills-e-ferramentas.md`.
+- Host headless `tools/blender/mcp_headless.py` (127.0.0.1:9876), porque a GPU não suporta a interface do Blender (P-025). Cliente `tools/blender/mcp_client.py`.
+- Pastas `assets/` (`source`, `exports`, `references`) e modelo de teste `assets/source/palmeira_teste.py` (1.100 triângulos, não aprovado pelo dono).
+- Documentação em `docs/pipeline-3d.md`.
+- Não verificado: importação no Studio e aparência no jogo.
+
 ### 2026-11-28 — Especialização da equipe de IA
 - 8 skills de projeto em `.claude/skills/` (arte, modelagem, mundo, UI/UX, VFX/áudio, design de tycoon, desempenho, qualidade), com créditos em `CREDITS.md`. Ver `docs/skills-e-ferramentas.md`.
 - Agentes (`.claude/agents/`) passam a carregar as skills relevantes. Regra de revisão: visual sem captura é "não visto".

@@ -146,6 +146,12 @@ Registrar aqui bugs, armadilhas e lições. Para cada item: sintoma, causa, solu
 - **Solução:** reconectar o plugin do Rojo (botão Connect). O lugar não é salvo de propósito: o repositório é a fonte, e o Rojo recria os scripts.
 - **Como evitar:** conferir a conexão do Rojo antes de cada teste (ver P-015). Não guardar código só no Studio. Manter memória livre durante as sessões de teste.
 
+### P-025 — Interface do Blender 5.x não abre nesta máquina
+- **Sintoma:** o Blender 5.3 inicia, mas não abre janela. O log mostra `Unable to initialize a Vulkan 1.1 instance` e `missing WGL_ARB_extensions_string`.
+- **Causa:** a GPU Intel HD é antiga (driver de 2011–2012) e não tem OpenGL 4.3 nem Vulkan.
+- **Solução:** usar o host headless `tools/blender/mcp_headless.py` (segundo plano, `127.0.0.1:9876`), que faz o papel da interface. Ver `pipeline-3d.md`.
+- **Como evitar:** para modelar com interface, atualizar o driver ou a GPU, ou usar outra máquina. Não tentar abrir a interface nesta máquina.
+
 ## Aprendizados
 - O repositório começou sem commits. Fazer o primeiro commit antes de depender do histórico Git para revisar mudanças.
 - Versões de dependências devem ser verificadas nas fontes oficiais (índice do Wally, releases do GitHub) e registradas com hash.

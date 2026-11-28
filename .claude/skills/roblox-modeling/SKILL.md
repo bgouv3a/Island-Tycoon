@@ -32,6 +32,7 @@ Custo: upload, moderação, fluxo manual, o Rojo não versiona o asset. Ver `ref
 Silhueta primeiro (legível em sombra), proporção contra humanoide ~5 studs, formas orgânicas levemente inclinadas (1-2 graus) em vez de caixas retas, telhado com beiral 1-2 studs, janelas com recuo. Detalhes em `references/forma-e-proporcao.md`.
 
 ## Quando ler cada referência
+- `references/blender-mcp.md`: fluxo REAL desta máquina (Blender headless, cliente MCP, export, pastas assets/, regra "Blender e Studio nunca abertos juntos").
 - `references/blender-pipeline.md`: ao exportar do Blender, escolher limites de triângulos, texturas, colisão ou upload.
 - `references/forma-e-proporcao.md`: ao modelar construções/props por código (números de parede, beiral, grades, armadilhas).
 

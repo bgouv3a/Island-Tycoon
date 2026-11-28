@@ -25,3 +25,10 @@ Relatório: curto. O que foi criado (caminho na hierarquia, quantidade de peças
 - `roblox-world-design`: composição de ilhas/regiões, Terrain, iluminação e orçamentos.
 - `roblox-performance`: orçamento de peças/efeitos para celular.
 Regra: nunca declare um visual validado só por números; sem captura, escreva "não visto".
+
+## Blender (modelos personalizados)
+- Use o Blender quando uma peça por código não alcançar a silhueta ou a qualidade (folhagem, rochas orgânicas, barcos, props com curvas). Siga `roblox-modeling` (referência do Blender MCP).
+- Nesta máquina a interface do Blender não abre (placa de vídeo sem suporte): rode o host headless `tools/blender/mcp_headless.py` e use as ferramentas `blender` (MCP) ou o cliente `tools/blender/mcp_client.py` na mesma porta (127.0.0.1:9876).
+- Nunca deixe Blender e Roblox Studio abertos ao mesmo tempo (memória). Encerre o Blender ao terminar.
+- Pastas: `assets/source` (.blend e script bpy), `assets/exports` (.fbx/.glb para o Roblox), `assets/references` (referências e renders). Não envie assets ao Roblox sem autorização do dono.
+- Integrações do add-on (Poly Haven, Sketchfab, Hyper3D, Hunyuan) ficam desligadas; não habilite serviços pagos.

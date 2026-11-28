@@ -78,11 +78,13 @@ Criadas para a equipe de IA; SKILL.md curto e conhecimento extenso em `reference
 
 Fontes externas avaliadas: SyphoDev-yt/roblox-ai-skills (licença própria: uso e modificação em projetos próprios com crédito) e zriptic/roclicks-skills (MIT) foram resumidas e adaptadas. kapscripts/claude-skills, jestermaxdelta/roblox-building-skill e benhelland/roblox-claude-skills não têm licença: lidas, nada copiado. Nenhum script externo foi executado nem instalado.
 
-## Ferramentas avaliadas (não instaladas, aguardam aval)
-- **Blender** (gratuito): não instalado. Necessário só para MeshParts personalizados.
-- **MCP for Blender** (antigo ahujasid/blender-mcp, MIT): exige `uv`; tem ferramenta que executa Python arbitrário no Blender e telemetria anônima de uso ativa por padrão; recursos de IA são pagos. Avaliar com o dono.
+## Ferramentas de modelagem 3D (instaladas com autorização em 2026-11-28)
+Detalhes, convenções e fluxo em `pipeline-3d.md`.
+- **Blender** 5.3.0 (GPL): winget `BlenderFoundation.Blender`. Roda em segundo plano nesta máquina (P-025).
+- **uv / uvx** 0.13.10 (MIT / Apache-2.0): winget `astral-sh.uv`. Executa o servidor MCP.
+- **MCP for Blender** 2.3.4 (MIT): PyPI `mcp-for-blender` (repositório `ahujasid/blender-mcp`). Telemetria desligada (`DISABLE_TELEMETRY=true`), consentimento do add-on desligado, integrações externas desligadas e nenhum serviço pago.
 - **Figma MCP**: não necessário (UI gerada por código).
-- **Geração de texturas**: não necessária no estilo atual (cor sólida, sem texturas); o Studio MCP já oferece geração de mesh/material/textura se precisar.
+- **Geração de texturas**: não necessária no estilo atual (cor sólida, sem texturas).
 
 ## Regras
 - Antes de instalar qualquer skill, revisar a origem e pedir aval ao dono do projeto.

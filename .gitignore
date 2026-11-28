@@ -22,3 +22,6 @@ Thumbs.db
 
 # Estado local do Claude Code (configurações pessoais)
 .claude/settings.local.json
+
+# Backups automáticos do Blender
+*.blend1
