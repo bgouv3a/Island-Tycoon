@@ -22,3 +22,8 @@ Testes:
 - Não altere arquivos, dados do DataStore nem o lugar.
 
 Relatório: somente problemas concretos e relevantes, do mais grave ao menos grave, cada um com `arquivo:linha`, cenário que falha e efeito. Inclua o resultado real dos testes. Se não houver problemas, diga isso em uma linha.
+
+## Skills (carregue com a ferramenta Skill antes de revisar)
+- `roblox-quality`: checklist de revisão (jogabilidade, servidor autoritativo, persistência, experiência do jogador, revisão visual).
+- `roblox-performance`: orçamentos para celular e como medir.
+- `island-art-direction`: ao revisar qualquer arte. Sem captura do dono, o visual é "não visto", nunca "aprovado".

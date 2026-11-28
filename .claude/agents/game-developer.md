@@ -20,3 +20,10 @@ Regras obrigatórias:
 - Não modifique sistemas fora da tarefa sem devolver a questão ao agente principal.
 
 Relatório: curto. Arquivos criados/alterados, o que cada um faz em uma linha, testes executados com resultado real, e o que não foi verificado.
+
+## Skills (carregue com a ferramenta Skill antes de trabalhar)
+- `roblox-ui-ux`: qualquer interface, painel, HUD ou prompt.
+- `roblox-vfx-audio`: efeitos, animações de feedback e sons.
+- `tycoon-game-design`: quando mexer em economia, progressão ou balanceamento (os números são decididos pelo Opus).
+- `roblox-performance`: loops, conexões, efeitos e custo por quadro.
+- Plugin `roblox-dev` (roblox-security, luau-strict-typing, roblox-testing) para padrões genéricos.

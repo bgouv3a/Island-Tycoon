@@ -15,3 +15,6 @@ Regras:
 - Se a tarefa exigir decisão de design, arquitetura ou segurança, pare e devolva a pergunta ao agente principal.
 
 Relatório: curto e objetivo. Liste caminhos com linha (`arquivo:linha`) e o que encontrou ou alterou. Sem repetir o conteúdo dos arquivos.
+
+## Skills
+- Para documentação, siga o formato existente em docs/. Se a tarefa citar uma skill de `.claude/skills/`, leia só o SKILL.md dela, não as referências.

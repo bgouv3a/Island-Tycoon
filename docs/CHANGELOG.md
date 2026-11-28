@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-11-28 — Especialização da equipe de IA
+- 8 skills de projeto em `.claude/skills/` (arte, modelagem, mundo, UI/UX, VFX/áudio, design de tycoon, desempenho, qualidade), com créditos em `CREDITS.md`. Ver `docs/skills-e-ferramentas.md`.
+- Agentes (`.claude/agents/`) passam a carregar as skills relevantes. Regra de revisão: visual sem captura é "não visto".
+- Blender, MCP for Blender e Figma MCP avaliados; nada instalado (aguarda aval).
+
 ### 2026-11-28 — Exploração marítima e evolução artística
 #### Adicionado
 - **Barco (`BoatService`, `Logic/Boats`):** comprado no píer da própria ilha, na Ilha produtiva, por 60 madeira + 20 tábuas + 150 moedas (**provisório**, D-048). Chamar e recuperar o barco. Só o dono pilota. O vigia devolve ao píer o barco fora do oceano, afundado, rápido demais ou teletransportado. Ao sair, o barco é destruído.

@@ -18,3 +18,10 @@ Regras:
 - Não use assets de terceiros sem informar origem e licença.
 
 Relatório: curto. O que foi criado (caminho na hierarquia, quantidade de peças), o que foi alterado, e se o lugar foi salvo ou não.
+
+## Skills (carregue com a ferramenta Skill antes de trabalhar)
+- `island-art-direction`: SEMPRE, antes de entregar ou revisar arte (paleta, silhuetas, fluxo com revisão visual).
+- `roblox-modeling`: modelos por código, MeshParts e pipeline Blender → Roblox.
+- `roblox-world-design`: composição de ilhas/regiões, Terrain, iluminação e orçamentos.
+- `roblox-performance`: orçamento de peças/efeitos para celular.
+Regra: nunca declare um visual validado só por números; sem captura, escreva "não visto".

@@ -63,6 +63,27 @@ Regras:
 - **Luau CLI (`luau-analyze`) 0.748**: instalado a partir do asset oficial `luau-windows.zip` do release `0.748` (luau-lang/luau), com sha256 `072b06454fb0fa5c355a6aaae361a01c4d35d120a37d0fe4fd1a880a9ffebeab` verificado. Uso local. Ainda não no CI, porque faltam as definições de tipo do Roblox (ver P-006).
 - **Lune** (execução de Luau fora do Roblox): não avaliado, pois exige aprovação.
 
+## Skills do projeto (.claude/skills, 2026-11-28)
+Criadas para a equipe de IA; SKILL.md curto e conhecimento extenso em `references/`. Fontes e licenças em `.claude/skills/CREDITS.md`.
+| Skill | Uso | Agentes |
+|---|---|---|
+| `island-art-direction` | Guia de direção artística e fluxo referência → protótipo → implementação → revisão visual | world-builder, quality-reviewer |
+| `roblox-modeling` | Modelos por código, MeshParts, pipeline Blender → Roblox | world-builder |
+| `roblox-world-design` | Composição de ilhas e regiões, Terrain, iluminação | world-builder |
+| `roblox-ui-ux` | Interfaces, prompts, responsividade | game-developer |
+| `roblox-vfx-audio` | Efeitos, animações de feedback, sons | game-developer |
+| `tycoon-game-design` | Mecânicas e balanceamento | Opus, game-developer |
+| `roblox-performance` | Orçamentos para celular e medição | todos |
+| `roblox-quality` | Checklists de revisão e revisão visual | quality-reviewer |
+
+Fontes externas avaliadas: SyphoDev-yt/roblox-ai-skills (licença própria: uso e modificação em projetos próprios com crédito) e zriptic/roclicks-skills (MIT) foram resumidas e adaptadas. kapscripts/claude-skills, jestermaxdelta/roblox-building-skill e benhelland/roblox-claude-skills não têm licença: lidas, nada copiado. Nenhum script externo foi executado nem instalado.
+
+## Ferramentas avaliadas (não instaladas, aguardam aval)
+- **Blender** (gratuito): não instalado. Necessário só para MeshParts personalizados.
+- **MCP for Blender** (antigo ahujasid/blender-mcp, MIT): exige `uv`; tem ferramenta que executa Python arbitrário no Blender e telemetria anônima de uso ativa por padrão; recursos de IA são pagos. Avaliar com o dono.
+- **Figma MCP**: não necessário (UI gerada por código).
+- **Geração de texturas**: não necessária no estilo atual (cor sólida, sem texturas); o Studio MCP já oferece geração de mesh/material/textura se precisar.
+
 ## Regras
 - Antes de instalar qualquer skill, revisar a origem e pedir aval ao dono do projeto.
 - Nunca registrar chaves de API, tokens ou senhas nesta página.
