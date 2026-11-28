@@ -32,34 +32,35 @@ groundParams.FilterDescendantsInstances = { Workspace.Terrain }
 groundParams.IgnoreWater = true
 
 function Environment.ConfigureLighting()
-	Lighting.ClockTime = 15.3 -- sol mais baixo: sombras mais longas e definidas
-	Lighting.Brightness = 2.7
+	-- Fim de tarde suave: sol baixo e quente, sombras definidas, névoa leve para profundidade.
+	Lighting.ClockTime = 16.4
+	Lighting.Brightness = 2.4
 	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.15
-	Lighting.Ambient = Color3.fromRGB(72, 80, 98)
-	Lighting.OutdoorAmbient = Color3.fromRGB(116, 124, 142)
+	Lighting.ShadowSoftness = 0.2
+	Lighting.Ambient = Color3.fromRGB(84, 84, 104)
+	Lighting.OutdoorAmbient = Color3.fromRGB(122, 122, 144)
 	Lighting.EnvironmentDiffuseScale = 1
-	Lighting.EnvironmentSpecularScale = 0.4
-	Lighting.ColorShift_Top = Color3.fromRGB(255, 244, 226)
+	Lighting.EnvironmentSpecularScale = 0.35
+	Lighting.ColorShift_Top = Color3.fromRGB(255, 224, 186)
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.32
-	atmosphere.Offset = 0.22
-	atmosphere.Color = Color3.fromRGB(200, 232, 255)
-	atmosphere.Decay = Color3.fromRGB(120, 180, 225)
-	atmosphere.Glare = 0.15
-	atmosphere.Haze = 1.3
+	atmosphere.Density = 0.3
+	atmosphere.Offset = 0.2
+	atmosphere.Color = Color3.fromRGB(206, 224, 244)
+	atmosphere.Decay = Color3.fromRGB(246, 178, 130)
+	atmosphere.Glare = 0.2
+	atmosphere.Haze = 1.6
 	atmosphere.Parent = Lighting
 
 	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
-	bloom.Intensity = 0.5
-	bloom.Size = 24
-	bloom.Threshold = 1.7
+	bloom.Intensity = 0.4
+	bloom.Size = 22
+	bloom.Threshold = 1.9
 	bloom.Parent = Lighting
 
 	local sunRays = Lighting:FindFirstChildOfClass("SunRaysEffect") or Instance.new("SunRaysEffect")
-	sunRays.Intensity = 0.05
-	sunRays.Spread = 0.6
+	sunRays.Intensity = 0.06
+	sunRays.Spread = 0.7
 	sunRays.Parent = Lighting
 
 	-- Desfoque de profundidade atrapalha a leitura e custa no celular.
@@ -69,10 +70,10 @@ function Environment.ConfigureLighting()
 	end
 
 	local grading = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
-	grading.Saturation = 0.14
+	grading.Saturation = 0.16
 	grading.Contrast = 0.06
-	grading.Brightness = 0.02
-	grading.TintColor = Color3.fromRGB(255, 251, 243)
+	grading.Brightness = 0.0
+	grading.TintColor = Color3.fromRGB(255, 246, 232)
 	grading.Parent = Lighting
 end
 
@@ -98,15 +99,19 @@ end
 function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 	local terrain = Workspace.Terrain
 	terrain.WaterColor = Palette.Water
-	terrain.WaterTransparency = 0.7
-	terrain.WaterReflectance = 0.3
-	terrain.WaterWaveSize = 0.12
+	terrain.WaterTransparency = 0.55 -- vê o fundo: areia clara perto das praias, azul profundo longe
+	terrain.WaterReflectance = 0.2
+	terrain.WaterWaveSize = 0.2
 	terrain.WaterWaveSpeed = 8
 	-- A ilha usa LeafyGrass: textura baixa e sem a grama decorativa alta do material Grass
 	-- (Terrain.GrassLength só pode ser alterado por plugin, então não é reproduzível por código).
 	terrain:SetMaterialColor(Enum.Material.LeafyGrass, Palette.Grass)
-	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet)
+	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet) -- areia úmida
 	terrain:SetMaterialColor(Enum.Material.Sand, Palette.Sand)
+	terrain:SetMaterialColor(Enum.Material.Mud, Palette.SeaDeep) -- fundo do mar profundo
+	terrain:SetMaterialColor(Enum.Material.Pavement, Palette.StonePlaza)
+	terrain:SetMaterialColor(Enum.Material.Cobblestone, Palette.StoneEdge)
+	terrain:SetMaterialColor(Enum.Material.Grass, Palette.Moss)
 	terrain:SetMaterialColor(Enum.Material.Rock, Palette.Rock)
 
 	local center = (minCorner + maxCorner) / 2
@@ -119,7 +124,7 @@ function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 	terrain:FillBlock(
 		CFrame.new(center.X, WATER_TOP - WATER_DEPTH - SEABED_DEPTH / 2, center.Y),
 		Vector3.new(span.X, SEABED_DEPTH, span.Y),
-		Enum.Material.Sand
+		Enum.Material.Mud
 	)
 end
 
@@ -285,7 +290,7 @@ function Environment.ClearExpansion(origin: Vector3, shape: ExpansionShape)
 	terrain:FillBlock(
 		CFrame.new(midX, WATER_TOP - WATER_DEPTH - SEABED_DEPTH / 2, center.Z),
 		Vector3.new(sizeX, SEABED_DEPTH, half * 2),
-		Enum.Material.Sand
+		Enum.Material.Mud
 	)
 end
 

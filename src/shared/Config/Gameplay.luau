@@ -69,6 +69,24 @@ local Gameplay = {
 		Offset = Vector2.new(-8, 29),
 	},
 
+	-- Regiões compartilhadas do arquipélago (fora da grade de ilhas, dentro do oceano), acessíveis
+	-- de barco. Center em coordenadas do mundo (Y = altura do gramado). Radius: raio da ilha.
+	Regions = {
+		Commerce = { Name = "Ilha comercial", Center = Vector3.new(240, 0, 385), Radius = 52 },
+		Wild = { Name = "Ilha selvagem", Center = Vector3.new(240, 0, -228), Radius = 58 },
+		VisitTickSeconds = 1, -- intervalo da verificação de chegada às regiões
+		HomeRadius = 50, -- distância ao centro da própria ilha que conta como "voltou para casa"
+	},
+
+	Boat = {
+		WaterY = -2, -- superfície da água (Environment)
+		DockOffset = Vector3.new(7, 0, 50), -- ponto de surgimento do barco, relativo ao centro da ilha
+		BuyReachStuds = 14, -- distância máxima do ponto de compra no píer
+		-- Fora destes limites (ou muito abaixo/acima da água) o barco volta ao píer.
+		MinCorner = Vector2.new(-300, -300),
+		MaxCorner = Vector2.new(780, 460),
+	},
+
 	-- Expansões: geometria da área nova, relativa ao centro da ilha (X, Z). Custo: Economy.Expansions.
 	Expansions = {
 		E1 = {
@@ -104,6 +122,9 @@ local Gameplay = {
 		DeliverRefillPerSecond = 1,
 		StageCapacity = 2,
 		StageRefillPerSecond = 0.5,
+		-- Barco: comprar e chamar/recuperar.
+		BoatCapacity = 2,
+		BoatRefillPerSecond = 0.5,
 		-- Pedido do saldo inicial.
 		RequestCapacity = 3,
 		RequestRefillPerSecond = 1,

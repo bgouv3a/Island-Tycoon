@@ -1,12 +1,13 @@
 --!strict
 --[[
 	Interface e feedback da produção (Serraria, Pedreira, Carpintaria). Não decide nada: o cliente só
-	pede o recolhimento (HarvestProduction) e o saldo exibido é sempre o que o servidor envia.
+	pede o recolhimento (Harvest, chamado pelo painel de máquina) e o saldo exibido é sempre o que o
+	servidor envia.
 
 	Feedback: indicador sobre o telhado (entrada e saída nas máquinas que processam, barra, "Cheio!",
 	"Sem madeira"), animação de lâmina, roda, tora e peças com atributo Spin/Bob enquanto a máquina
 	trabalha (nem cheia, nem sem matéria-prima), serragem, popups e som ao recolher.
-	O indicador some enquanto um prompt da mesma máquina está visível (evita sobreposição).
+	O indicador some enquanto o prompt "MachinePrompt" da máquina está visível (evita sobreposição).
 	Tudo é local: peças e partículas criadas/movidas aqui não afetam o servidor.
 ]]
 
@@ -687,14 +688,10 @@ local function onHarvestResult(siteId: any, result: any, amount: any)
 	end
 end
 
-local function onPromptTriggered(prompt: ProximityPrompt, player: Player)
-	if player ~= Players.LocalPlayer or prompt.Name ~= "HarvestPrompt" then
-		return
-	end
-	local siteId = prompt:GetAttribute("SiteId")
-	if type(siteId) == "string" then
-		HarvestProduction:FireServer(siteId)
-	end
+-- Pede ao servidor o recolhimento da máquina do ponto `siteId` (usado pelo painel de máquina).
+-- Quem decide alcance e quantidade é o servidor; o resultado volta por HarvestResult.
+function ProductionController.Harvest(siteId: string)
+	HarvestProduction:FireServer(siteId)
 end
 
 -- Já recolheu produção nesta sessão (usado pela orientação).
@@ -712,7 +709,6 @@ function ProductionController.Init()
 	initialized = true
 
 	HarvestResult.OnClientEvent:Connect(onHarvestResult)
-	ProximityPromptService.PromptTriggered:Connect(onPromptTriggered)
 	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
 		setPromptShown(prompt, true)
 	end)

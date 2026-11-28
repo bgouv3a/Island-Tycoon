@@ -11,6 +11,7 @@
 	  WoodCollected começa no alvo do primeiro objetivo, para não pedir de novo o que já foi feito.
 	- v6: adiciona o estoque de entrada das máquinas que processam (Inputs), os pedidos comerciais
 	  (Orders, preenchidos pelo MarketService na primeira carga) e o estágio da ilha (Stage = 1).
+	- v7: adiciona os barcos comprados (Boats). Dados antigos recebem nenhum barco.
 ]]
 
 -- Alvo do primeiro objetivo (Config/Economy.Objectives[1]); repetido aqui para a migração não
@@ -60,6 +61,11 @@ local MIGRATIONS: { [number]: Migration } = {
 		end
 		if type(data.Stage) ~= "number" then
 			data.Stage = 1
+		end
+	end,
+	[7] = function(data: { [string]: any })
+		if type(data.Boats) ~= "table" then
+			data.Boats = {}
 		end
 	end,
 }

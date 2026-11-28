@@ -2,15 +2,25 @@
 --[[
 	Paleta visual do Island Tycoon: tropical, clara e consistente.
 	Usada pelo mundo (servidor) e pela interface (cliente). Só cores, sem lógica.
+
+	DIREÇÃO ARTÍSTICA: low-poly tropical estilizado e aconchegante, luz quente de fim de tarde.
+	- Cores: verdes saturados e levemente amarelados (folhas), areia creme, madeira mel, água turquesa
+	  que escurece para azul profundo; acentos quentes (terracota, ouro) e frios (turquesa) por função.
+	- Funções: residencial = creme + telhado terracota + flores; comercial = toldos turquesa/creme +
+	  placas douradas + pedra clara; produtiva = pátio de terra + laranja industrial + metal;
+	  selvagem = musgo, samambaia, pedra antiga e pátina de cobre.
+	- Materiais: SmoothPlastic nas formas; Neon só em luzes, veios e moedas. Sem texturas.
+	- Regras: poucas peças bem proporcionadas; detalhes pequenos sem sombra e sem colisão;
+	  silhuetas orgânicas (esferas achatadas, cunhas, inclinações leves) em vez de caixas retas.
 ]]
 
 local Palette = {
 	-- Mundo
-	Grass = Color3.fromRGB(124, 176, 98),
+	Grass = Color3.fromRGB(116, 172, 92),
 	GrassDark = Color3.fromRGB(92, 146, 78),
-	Sand = Color3.fromRGB(242, 218, 160),
+	Sand = Color3.fromRGB(244, 224, 170),
 	SandWet = Color3.fromRGB(222, 192, 132),
-	Water = Color3.fromRGB(40, 170, 200),
+	Water = Color3.fromRGB(34, 172, 204),
 	RockLight = Color3.fromRGB(176, 178, 184),
 	Rock = Color3.fromRGB(150, 154, 162),
 	RockDark = Color3.fromRGB(118, 124, 136),
@@ -38,6 +48,7 @@ local Palette = {
 	Marker = Color3.fromRGB(255, 236, 140),
 	MarkerRing = Color3.fromRGB(255, 196, 70),
 	Gold = Color3.fromRGB(246, 196, 64),
+	Copper = Color3.fromRGB(214, 120, 64),
 	Ore = Color3.fromRGB(255, 220, 120),
 	Awning = Color3.fromRGB(64, 178, 196),
 	-- Pátio de trabalho e destaque industrial (construções produtivas)
@@ -60,6 +71,29 @@ local Palette = {
 	WorkshopTrim = Color3.fromRGB(58, 124, 126),
 	PlankLight = Color3.fromRGB(226, 184, 128),
 	RopeFiber = Color3.fromRGB(222, 200, 150),
+
+	-- Direção de arte (passe 2): oceano, residencial, comercial, selvagem
+	SandShallow = Color3.fromRGB(250, 234, 190),
+	SeaDeep = Color3.fromRGB(30, 92, 128),
+	Terracotta = Color3.fromRGB(200, 90, 62),
+	TerracottaDark = Color3.fromRGB(164, 68, 48),
+	Cream = Color3.fromRGB(252, 242, 218),
+	TealDark = Color3.fromRGB(32, 118, 136),
+	StonePlaza = Color3.fromRGB(214, 207, 192),
+	StoneEdge = Color3.fromRGB(172, 164, 150),
+	Moss = Color3.fromRGB(110, 152, 76),
+	Fern = Color3.fromRGB(92, 170, 88),
+	FernDark = Color3.fromRGB(52, 128, 74),
+	Baobab = Color3.fromRGB(156, 118, 94),
+	BaobabDark = Color3.fromRGB(122, 90, 74),
+	RuinStone = Color3.fromRGB(184, 178, 158),
+	RuinStoneDark = Color3.fromRGB(140, 134, 118),
+	Vine = Color3.fromRGB(62, 130, 68),
+	CopperRock = Color3.fromRGB(128, 104, 96),
+	CopperRockLight = Color3.fromRGB(166, 138, 124),
+	CopperRockDark = Color3.fromRGB(92, 74, 70),
+	CopperVein = Color3.fromRGB(240, 138, 72),
+	Patina = Color3.fromRGB(90, 188, 158),
 
 	-- Interface
 	UiPanel = Color3.fromRGB(255, 249, 236),

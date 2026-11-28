@@ -4,6 +4,45 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-11-28 — Exploração marítima e evolução artística
+#### Adicionado
+- **Barco (`BoatService`, `Logic/Boats`):** comprado no píer da própria ilha, na Ilha produtiva, por 60 madeira + 20 tábuas + 150 moedas (**provisório**, D-048). Chamar e recuperar o barco. Só o dono pilota. O vigia devolve ao píer o barco fora do oceano, afundado, rápido demais ou teletransportado. Ao sair, o barco é destruído.
+- **Pilotagem no cliente (`Client/Boat/BoatController`):** aceleração até 36 studs/s, curva proporcional à velocidade, esteira e espuma. HUD com velocidade e botão Sair.
+- **Regiões compartilhadas (`RegionService`, `World/Regions`):**
+  - Ilha comercial: porto, praça, armazém, loja, farol, capitania e quadro de pedidos com entrega.
+  - Ilha selvagem: ruínas, arco, pilares, baobás, samambaias e 5 veios de cobre.
+- **Cobre (`Copper`):** coletável, com recuperação por jogador e salvo no perfil. Sem venda nem uso por enquanto (D-051).
+- **Objetivos 14 a 18:** barco, Ilha comercial, Ilha selvagem, cobre e voltar para casa. Marcos medidos pelo servidor (`Logic/Exploration`, D-050).
+- **Indicador de destinos marítimos** no cliente.
+- **Schema 7:** `Boats`, com migração v6 → v7 em `Logic/PlayerMigrations`.
+- Arquivos novos: `src/server/Services/{BoatService,RegionService}.luau`, `src/server/World/Regions.luau`, `src/shared/Logic/{Boats,Exploration}.luau`, `src/client/Boat/*`, `src/client/Machine/*`, `src/client/Prompts/PromptController.luau`, `src/client/UI/PanelState.luau`, `tests/Logic/Exploration.spec.luau`.
+
+#### Alterado
+- **Interface:** um prompt único por máquina (`MachinePrompt`, D-052). O painel contextual reúne recolher, abastecer e melhorar. As melhorias mostram a produção por minuto, e o nível máximo não tem botão. Os prompts são compactos, com estilo próprio. Ficam escondidos enquanto há painel aberto ou pilotagem.
+- **Arte:** direção low-poly tropical aconchegante (comentário em `Shared/Art/Palette`). Oceano com gradiente raso → profundo, fundo em lama azul e luz de fim de tarde. Palmeiras, rochas, arbustos e cabana redesenhados. Barco de 42 peças.
+- Bootstrap do servidor: Net, Data, Island, Build, Production, Region, Market, Boat, Expansion, Objective.
+
+#### Verificado
+- TestEZ: **160 aprovados, 0 falhas** (152 anteriores + 8 novos em `Exploration.spec` e `PlayerMigrations.spec`).
+- No Studio, pelos remotes reais:
+  - Compra do barco: longe `OutOfReach`; `Ok` cobrando uma vez; repetição `AlreadyOwned`; um barco só.
+  - Chamada com tempo mínimo recusada (`Cooldown`).
+  - Sentar no leme desancora o barco e dá a posse ao dono. Ao sair, ancora.
+  - Recuperação automática fora do oceano e por teletransporte.
+  - Pilotagem por teclado: 36 studs/s em ~3 s, casco estável na linha da água, curva de ~90° em 3 s.
+  - Chegada à Ilha comercial e entrega de pedido no quadro.
+  - Descoberta da Ilha selvagem.
+  - 5 de cobre; repetição imediata recusada.
+  - Volta para casa.
+  - Persistência após reabrir o Studio: barco recriado no píer, cobre e objetivos salvos.
+
+#### Não verificado
+- **Toque (celular) e gamepad reais.** O controle usa o vetor de movimento padrão. No Studio foi testado o caminho por `Humanoid.MoveDirection` (P-023).
+- **Dois jogadores ao mesmo tempo.**
+- **Aparência 3D:** aguardando capturas do dono (P-016).
+- **Som de ondas:** não implementado.
+- **Lint e tipos:** ferramentas não instaladas.
+
 ### 2026-11-27 — Cadeias produtivas, pedidos e Ilha produtiva
 #### Adicionado
 - **Pedreira e Carpintaria:** a Pedreira produz pedra. A Carpintaria transforma 2 madeira em 1 tábua, com entrada e saída. Ambas param sem madeira ou com a saída cheia. Ficam no `ProductionService` generalizado (`Production.StepConverter` e `Production.Supply`, D-041). Valores em D-042.

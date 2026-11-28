@@ -75,6 +75,11 @@ local nodeParts: { BasePart } = {}
 local padParts: { BasePart } = {}
 local marketParts: { BasePart } = {}
 local boardParts: { BasePart } = {}
+local dockParts: { BasePart } = {}
+-- Regiões compartilhadas (workspace.Regions): destinos marítimos e veios de cobre.
+local destinationParts: { BasePart } = {}
+local copperParts: { BasePart } = {}
+local lastRegionScan = -math.huge
 
 local function buildCard()
 	local gui = Instance.new("ScreenGui")
@@ -369,7 +374,7 @@ local function ensureBeam(): Beam
 	return guide
 end
 
-local function setGuide(target: BasePart?, root: BasePart?)
+local function setGuide(target: Vector3?, root: BasePart?)
 	local guide = ensureBeam()
 	local a0 = fromAttachment
 	local a1 = toAttachment
@@ -387,8 +392,8 @@ local function setGuide(target: BasePart?, root: BasePart?)
 		guide.Attachment0 = fresh
 		fromAttachment = fresh
 	end
-	a1.WorldPosition = target.Position + Vector3.new(0, 2, 0)
-	guide.Enabled = (root.Position - target.Position).Magnitude > HIDE_BEAM_DISTANCE
+	a1.WorldPosition = target + Vector3.new(0, 2, 0)
+	guide.Enabled = (root.Position - target).Magnitude > HIDE_BEAM_DISTANCE
 end
 
 local function rescan(island: Model)
@@ -396,9 +401,12 @@ local function rescan(island: Model)
 	table.clear(padParts)
 	table.clear(marketParts)
 	table.clear(boardParts)
+	table.clear(dockParts)
 	for _, descendant in island:GetDescendants() do
 		if descendant:IsA("BasePart") then
-			if descendant:GetAttribute("NodeKind") ~= nil then
+			if descendant:GetAttribute("BoatDock") == true then
+				table.insert(dockParts, descendant)
+			elseif descendant:GetAttribute("NodeKind") ~= nil then
 				table.insert(nodeParts, descendant)
 			elseif descendant:GetAttribute("SiteId") ~= nil then
 				table.insert(padParts, descendant)
@@ -411,6 +419,24 @@ local function rescan(island: Model)
 	end
 	scannedIsland = island
 	lastScan = os.clock()
+end
+
+local function rescanRegions()
+	table.clear(destinationParts)
+	table.clear(copperParts)
+	local regions = Workspace:FindFirstChild("Regions")
+	if regions ~= nil then
+		for _, descendant in regions:GetDescendants() do
+			if descendant:IsA("BasePart") then
+				if descendant:GetAttribute("Destination") ~= nil then
+					table.insert(destinationParts, descendant)
+				elseif descendant:GetAttribute("NodeKind") == "Copper" then
+					table.insert(copperParts, descendant)
+				end
+			end
+		end
+	end
+	lastRegionScan = os.clock()
 end
 
 local function nearest(list: { BasePart }, from: Vector3, accept: (BasePart) -> boolean): BasePart?
@@ -469,23 +495,44 @@ local function isBoardAvailable(board: BasePart): boolean
 	return true
 end
 
-local function findTarget(guide: string, guideKey: string?, island: Model, from: Vector3): BasePart?
+local function positionOf(part: BasePart?): Vector3?
+	return if part ~= nil then part.Position else nil
+end
+
+local function anyPart(): boolean
+	return true
+end
+
+local function findTarget(guide: string, guideKey: string?, island: Model, from: Vector3): Vector3?
 	if guide == "Tree" or guide == "Rock" then
-		return nearest(nodeParts, from, function(part: BasePart): boolean
+		return positionOf(nearest(nodeParts, from, function(part: BasePart): boolean
 			return part:GetAttribute("NodeKind") == guide and part:GetAttribute("Ready") == true
-		end)
+		end))
 	elseif guide == "Site" then
-		return nearest(padParts, from, function(part: BasePart): boolean
+		return positionOf(nearest(padParts, from, function(part: BasePart): boolean
 			return part:GetAttribute("Open") == true
-		end)
+		end))
 	elseif guide == "Producer" then
-		return nearestProducer(island, from, guideKey or "Sawmill")
+		return positionOf(nearestProducer(island, from, guideKey or "Sawmill"))
 	elseif guide == "Market" then
-		return nearest(marketParts, from, function(): boolean
-			return true
-		end)
+		return positionOf(nearest(marketParts, from, anyPart))
 	elseif guide == "Expansion" then
-		return nearest(boardParts, from, isBoardAvailable)
+		return positionOf(nearest(boardParts, from, isBoardAvailable))
+	elseif guide == "Boat" then
+		-- Já comprado: o próprio barco; senão, o ponto do barco no fim do píer.
+		local own = World.FindOwnBoat()
+		if own ~= nil and own.PrimaryPart ~= nil then
+			return own.PrimaryPart.Position
+		end
+		return positionOf(nearest(dockParts, from, anyPart))
+	elseif guide == "Commerce" or guide == "Wild" then
+		return positionOf(nearest(destinationParts, from, function(part: BasePart): boolean
+			return part:GetAttribute("Destination") == guide
+		end))
+	elseif guide == "Copper" then
+		return positionOf(nearest(copperParts, from, anyPart))
+	elseif guide == "Home" then
+		return island:GetPivot().Position
 	end
 	return nil
 end
@@ -500,6 +547,10 @@ local function updateGuide()
 	end
 	if island ~= scannedIsland or os.clock() - lastScan >= SCAN_SECONDS then
 		rescan(island)
+	end
+	local needsRegions = current.Guide == "Commerce" or current.Guide == "Wild" or current.Guide == "Copper"
+	if needsRegions and os.clock() - lastRegionScan >= SCAN_SECONDS then
+		rescanRegions()
 	end
 	setGuide(findTarget(current.Guide, current.GuideKey, island, root.Position), root)
 end

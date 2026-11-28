@@ -36,6 +36,16 @@ function World.IsOwn(instance: Instance): boolean
 	return false
 end
 
+-- Barco do próprio jogador (workspace.Boats.Barco_<UserId>), se existir.
+function World.FindOwnBoat(): Model?
+	local boats = Workspace:FindFirstChild("Boats")
+	local boat = if boats ~= nil then boats:FindFirstChild(`Barco_{Players.LocalPlayer.UserId}`) else nil
+	if boat ~= nil and boat:IsA("Model") then
+		return boat
+	end
+	return nil
+end
+
 function World.Root(): BasePart?
 	local character = Players.LocalPlayer.Character
 	local root = if character ~= nil then character:FindFirstChild("HumanoidRootPart") else nil

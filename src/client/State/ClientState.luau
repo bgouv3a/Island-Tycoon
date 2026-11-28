@@ -18,6 +18,7 @@ local ClientState = {}
 
 local stage: Stage? = nil
 local objectiveId: string? = nil
+local guide: string? = nil
 local changed = Instance.new("BindableEvent")
 
 local function parseStage(raw: any): Stage?
@@ -64,6 +65,7 @@ function ClientState.SetFromObjective(raw: any)
 		stage = parsed
 	end
 	objectiveId = if type(raw.Id) == "string" then raw.Id else nil
+	guide = if raw.Done ~= true and type(raw.Guide) == "string" then raw.Guide else nil
 	changed:Fire()
 end
 
@@ -81,6 +83,11 @@ end
 -- Identificador do objetivo atual (nil se concluídos ou desconhecido).
 function ClientState.ObjectiveId(): string?
 	return objectiveId
+end
+
+-- Guia do objetivo atual ("Boat", "Commerce", "Wild", "Home"...; nil se concluídos ou desconhecido).
+function ClientState.Guide(): string?
+	return guide
 end
 
 function ClientState.OnChanged(callback: () -> ()): RBXScriptConnection

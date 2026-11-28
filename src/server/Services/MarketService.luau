@@ -22,6 +22,7 @@ local Stages = require(Shared.Logic.Stages)
 local Validate = require(Shared.Logic.Validate)
 local DataService = require(script.Parent.DataService)
 local IslandService = require(script.Parent.IslandService)
+local RegionService = require(script.Parent.RegionService)
 local NetService = require(script.Parent.NetService)
 
 local MAX_ID_LENGTH = 32
@@ -118,7 +119,8 @@ local function handleDeliver(player: Player, slot: number, number: number)
 		TargetSlot = islandSlot or -1,
 		Slot = slot,
 		OrderNumber = number,
-		Distance = playerDistance(player, counter),
+		-- Entrega no mercado da própria ilha ou no quadro de pedidos da Ilha comercial.
+		Distance = math.min(playerDistance(player, counter), playerDistance(player, RegionService.GetCommerceBoard())),
 		Reach = Economy.Market.ReachStuds,
 		Bonus = 0,
 	}

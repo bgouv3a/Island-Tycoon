@@ -30,7 +30,7 @@ local NetService = require(script.Parent.NetService)
 local Environment = require(script.Parent.Parent.World.Environment)
 local IslandDecor = require(script.Parent.Parent.World.IslandDecor)
 
-type NodeKind = "Tree" | "Rock"
+type NodeKind = "Tree" | "Rock" | "Copper"
 
 type Node = {
 	Id: string,
@@ -40,6 +40,10 @@ type Node = {
 	Top: { BasePart }, -- copa (palmeira) ou blocos de cima (rocha): somem enquanto se recupera
 	Prompt: ProximityPrompt,
 	ReadyAt: number, -- instante (os.clock) em que o nó volta a dar recurso
+	-- Nós compartilhados (regiões do arquipélago): qualquer jogador coleta, com recuperação por
+	-- jogador (ReadyAtBy[UserId]); a aparência não muda, para não afetar os outros.
+	Shared: boolean?,
+	ReadyAtBy: { [number]: number }?,
 }
 
 type NodeSpot = { Kind: NodeKind, Offset: Vector2 }
@@ -76,8 +80,8 @@ local EXPANSION_NODES: { [string]: { NodeSpot } } = {
 		{ Kind = "Rock", Offset = Vector2.new(75, -6) },
 	},
 }
-local NODE_LETTER: { [NodeKind]: string } = { Tree = "T", Rock = "R" }
-local NODE_NAMES: { [NodeKind]: string } = { Tree = "Palmeira", Rock = "Rocha" }
+local NODE_LETTER: { [NodeKind]: string } = { Tree = "T", Rock = "R", Copper = "C" }
+local NODE_NAMES: { [NodeKind]: string } = { Tree = "Palmeira", Rock = "Rocha", Copper = "Veio de cobre" }
 
 local MAX_NODE_ID_LENGTH = 32
 local OCEAN_MARGIN = 320 -- água além das ilhas da borda, em studs
@@ -123,6 +127,8 @@ local function buildNode(slot: number, kind: NodeKind, id: string, offset: Vecto
 	local model: Model, base: BasePart, top: { BasePart }
 	if kind == "Tree" then
 		model, base, top = Models.PalmTree(CFrame.new(x, y - 0.3, z), seed)
+	elseif kind == "Copper" then
+		model, base, top = Models.CopperNode(CFrame.new(x, y - 0.2, z), seed)
 	else
 		model, base, top = Models.MineableRock(CFrame.new(x, y - 0.2, z), seed)
 	end
@@ -420,6 +426,11 @@ local function onPlayerAdded(player: Player)
 end
 
 local function onPlayerRemoving(player: Player)
+	for _, node in nodes do
+		if node.ReadyAtBy ~= nil then
+			node.ReadyAtBy[player.UserId] = nil
+		end
+	end
 	local slot = IslandAllocator.Release(allocator, player.UserId)
 	if slot == nil then
 		return
@@ -453,10 +464,13 @@ local function handleCollect(player: Player, nodeId: string)
 
 	local config = Economy.Nodes[node.Kind]
 	local now = os.clock()
+	local ownerSlot = IslandAllocator.GetSlot(allocator, player.UserId)
+	local readyAtBy = node.ReadyAtBy
 	local result = Collect.Evaluate({
-		OwnerSlot = IslandAllocator.GetSlot(allocator, player.UserId),
-		NodeSlot = node.Slot,
-		ReadyAt = node.ReadyAt,
+		OwnerSlot = ownerSlot,
+		-- Nó compartilhado: pertence a todos (a regra de dono vale só para nós de ilha).
+		NodeSlot = if node.Shared then ownerSlot or -1 else node.Slot,
+		ReadyAt = if node.Shared and readyAtBy ~= nil then readyAtBy[player.UserId] or 0 else node.ReadyAt,
 		Now = now,
 		Distance = ((root :: BasePart).Position - node.Base.Position).Magnitude,
 		Reach = config.ReachStuds,
@@ -478,13 +492,17 @@ local function handleCollect(player: Player, nodeId: string)
 	end
 
 	local cooldown = config.CooldownSeconds
-	node.ReadyAt = now + cooldown
-	setAvailable(node, false)
-	task.delay(cooldown, function()
-		if os.clock() >= node.ReadyAt and nodes[node.Id] == node then
-			setAvailable(node, true)
-		end
-	end)
+	if node.Shared and readyAtBy ~= nil then
+		readyAtBy[player.UserId] = now + cooldown
+	else
+		node.ReadyAt = now + cooldown
+		setAvailable(node, false)
+		task.delay(cooldown, function()
+			if os.clock() >= node.ReadyAt and nodes[node.Id] == node then
+				setAvailable(node, true)
+			end
+		end)
+	end
 
 	local collected = collectedRemote
 	if collected ~= nil then
@@ -525,6 +543,17 @@ function IslandService.GetExpansionSign(slot: number, area: string): BasePart?
 	local holder = signs[slot] and signs[slot][area]
 	local board = if holder ~= nil then holder:FindFirstChild("Board", true) else nil
 	return if board ~= nil and board:IsA("BasePart") then board else nil
+end
+
+-- Cria um nó de coleta compartilhado numa região do arquipélago (ex.: veio de cobre).
+-- `center` é o centro da região; `offset` é relativo a ele (X, Z). Devolve a base do nó.
+function IslandService.CreateSharedNode(kind: NodeKind, id: string, center: Vector3, offset: Vector2, parent: Instance, seed: number): BasePart
+	assert(nodes[id] == nil, `Nó repetido: {id}`)
+	local node = buildNode(0, kind, id, offset, center, parent, seed)
+	node.Shared = true
+	node.ReadyAtBy = {}
+	node.Base:SetAttribute("Shared", true)
+	return node.Base
 end
 
 function IslandService.IsExpansionShown(slot: number, area: string): boolean

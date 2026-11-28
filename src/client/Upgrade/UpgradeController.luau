@@ -1,12 +1,12 @@
 --!strict
 --[[
-	Painel de melhoria das construções produtivas (Serraria). O prompt "UpgradePrompt" (tecla F)
-	só abre o painel; a compra é o pedido UpgradeProducer(siteId). Custo, saldo, nível e alcance
-	são decididos pelo servidor: o painel só mostra o que a máquina publica (atributos) e a config.
+	Seção "Melhoria" do painel de máquina (MachineController) para as construções produtivas.
+	Mostra o nível, a produção POR MINUTO atual e a do próximo nível (Amount * 60 / IntervalSeconds),
+	a capacidade, o custo (tenho/preciso) e o botão. No nível máximo não há botão: só "Nível máximo".
+	A compra é o pedido UpgradeProducer(siteId); custo, saldo, nível e alcance são decididos pelo
+	servidor: aqui só se mostra o que a máquina publica (atributos) e a configuração.
 ]]
 
-local Players = game:GetService("Players")
-local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -18,16 +18,14 @@ local Theme = require(script.Parent.Parent.UI.Theme)
 local Components = require(script.Parent.Parent.UI.Components)
 local Effects = require(script.Parent.Parent.UI.Effects)
 local Format = require(script.Parent.Parent.UI.Format)
-local Panel = require(script.Parent.Parent.UI.Panel)
 local World = require(script.Parent.Parent.UI.World)
 local ResourceController = require(script.Parent.Parent.Resources.ResourceController)
+local MachineSection = require(script.Parent.Parent.Machine.MachineSection)
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local UpgradeProducer = Remotes:WaitForChild("UpgradeProducer") :: RemoteEvent
 local UpgradeResult = Remotes:WaitForChild("UpgradeResult") :: RemoteEvent
 
-local WIDTH = 430
-local HEIGHT = 330
 local PENDING_TIMEOUT = 3
 local WATCHED = { "Level", "MaxLevel", "Amount", "IntervalSeconds", "Capacity" }
 
@@ -47,11 +45,12 @@ local MESSAGES: { [string]: string } = {
 local UpgradeController = {}
 
 local initialized = false
-local panel: Panel.Panel? = nil
+local host: MachineSection.Host? = nil
+local block: Frame? = nil
+local titleLabel: TextLabel? = nil
 local production: TextLabel? = nil
 local capacity: TextLabel? = nil
 local costRow: Frame? = nil
-local statusLabel: TextLabel? = nil
 local action: TextButton? = nil
 local currentModel: Model? = nil
 local currentSite: string? = nil
@@ -60,10 +59,9 @@ local pending = false
 local pendingToken = 0
 
 local function setStatus(text: string, color: Color3?)
-	local label = statusLabel
-	if label ~= nil then
-		label.Text = text
-		label.TextColor3 = color or Palette.UiMuted
+	local current = host
+	if current ~= nil then
+		current.SetStatus(text, color)
 	end
 end
 
@@ -72,8 +70,15 @@ local function numberAttribute(model: Model, name: string, fallback: number): nu
 	return if type(value) == "number" then value else fallback
 end
 
-local function rateText(rule: LevelRule): string
-	return `{rule.Amount} a cada {rule.IntervalSeconds} s`
+-- Produção por minuto: Amount * 60 / IntervalSeconds ("12", "7,5").
+local function perMinute(amount: number, intervalSeconds: number): string
+	local value = if intervalSeconds > 0 then amount * 60 / intervalSeconds else 0
+	local rounded = math.floor(value * 10 + 0.5) / 10
+	if rounded == math.floor(rounded) then
+		return tostring(math.floor(rounded))
+	end
+	local text = string.gsub(string.format("%.1f", rounded), "%.", ",")
+	return text
 end
 
 local function clearCosts()
@@ -90,18 +95,27 @@ end
 
 -- Uma pastilha por recurso do custo: ícone e "tenho/preciso", verde se cobre, vermelha se não.
 local function addCostChip(row: Frame, resourceId: string, need: number, order: number)
-	local chip = Components.ResourceChip(row, resourceId, order, 126, 38)
+	local chip = Components.ResourceChip(row, resourceId, order, 108, 28)
 	chip.Set(math.floor(ResourceController.Get(resourceId)), need)
 end
 
 local function refresh()
-	local current = panel
 	local model = currentModel
+	local frame = block
+	local title = titleLabel
 	local productionLabel = production
 	local capacityLabel = capacity
 	local row = costRow
 	local button = action
-	if current == nil or model == nil or productionLabel == nil or capacityLabel == nil or row == nil or button == nil then
+	if
+		model == nil
+		or frame == nil
+		or title == nil
+		or productionLabel == nil
+		or capacityLabel == nil
+		or row == nil
+		or button == nil
+	then
 		return
 	end
 	local producerId = model:GetAttribute("Producer")
@@ -109,36 +123,36 @@ local function refresh()
 	if rule == nil then
 		return
 	end
-	local structure = STRUCTURES[producerId :: string]
-	local name = if structure ~= nil then structure.Name else "Máquina"
 	local maxLevel = numberAttribute(model, "MaxLevel", #rule.Levels)
 	local level = math.clamp(numberAttribute(model, "Level", 1), 1, maxLevel)
 	local now = rule.Levels[level]
 	local nextRule = if level < maxLevel then rule.Levels[level + 1] else nil
 
-	current.Title.Text = `{name} · Nível {level}/{maxLevel}`
-	local produced = Format.Name(rule.ResourceId):lower()
+	local nowAmount = numberAttribute(model, "Amount", now.Amount)
+	local nowInterval = numberAttribute(model, "IntervalSeconds", now.IntervalSeconds)
 	local nowCapacity = numberAttribute(model, "Capacity", now.Capacity)
-	local nowRate: LevelRule = {
-		Amount = numberAttribute(model, "Amount", now.Amount),
-		IntervalSeconds = numberAttribute(model, "IntervalSeconds", now.IntervalSeconds),
-		Capacity = nowCapacity,
-	}
+	local nowText = `{perMinute(nowAmount, nowInterval)}/min`
 	if nextRule ~= nil then
-		productionLabel.Text = `Produção ({produced}): {rateText(nowRate)}  →  {rateText(nextRule)}`
-		capacityLabel.Text = `Capacidade: {nowCapacity}  →  {nextRule.Capacity}`
+		title.Text = `Melhoria: nível {level} → {level + 1}`
+		productionLabel.Text = `Produção: {nowText} → {perMinute(nextRule.Amount, nextRule.IntervalSeconds)}/min`
+		capacityLabel.Text = `Capacidade: {nowCapacity} → {nextRule.Capacity}`
 	else
-		productionLabel.Text = `Produção ({produced}): {rateText(nowRate)}`
+		title.Text = `Nível máximo ({level}/{maxLevel})`
+		productionLabel.Text = `Produção: {nowText}`
 		capacityLabel.Text = `Capacidade: {nowCapacity}`
 	end
 
 	clearCosts()
 	if nextRule == nil then
-		button.Text = "Nível máximo"
-		button.Active = false
-		Theme.Recolor(button, Palette.UiNeutral, Palette.UiMuted)
+		-- Nível máximo: sem custo e sem botão.
+		row.Visible = false
+		button.Visible = false
+		title.TextColor3 = Palette.UiGoodDark
 		return
 	end
+	title.TextColor3 = Palette.UiText
+	row.Visible = true
+	button.Visible = true
 	local cost = nextRule.Cost or {}
 	local order = 0
 	local missing = false
@@ -174,18 +188,17 @@ local function disconnectAll()
 	table.clear(connections)
 end
 
-local function onClosed()
-	disconnectAll()
-	currentModel = nil
-	currentSite = nil
-	pending = false
+local function shake()
+	local current = host
+	if current ~= nil then
+		current.Shake()
+	end
 end
 
 local function press()
-	local current = panel
 	local model = currentModel
 	local site = currentSite
-	if current == nil or model == nil or site == nil or pending then
+	if model == nil or site == nil or pending then
 		return
 	end
 	local producerId = model:GetAttribute("Producer")
@@ -197,7 +210,7 @@ local function press()
 	local level = numberAttribute(model, "Level", 1)
 	if level >= maxLevel then
 		setStatus(MESSAGES.MaxLevel, Palette.UiBad)
-		current.Shake()
+		shake()
 		return
 	end
 	local cost = rule.Levels[level + 1].Cost or {}
@@ -208,7 +221,7 @@ local function press()
 	local lack = Format.Missing(cost, balances)
 	if lack ~= "" then
 		setStatus(`Faltam {lack} para melhorar.`, Palette.UiBad)
-		current.Shake()
+		shake()
 		return
 	end
 	pending = true
@@ -223,53 +236,6 @@ local function press()
 			refresh()
 		end
 	end)
-end
-
-local function buildPanel()
-	local built = Panel.Create({
-		Name = "UpgradePanel",
-		Title = "Melhoria",
-		Width = WIDTH,
-		Height = HEIGHT,
-		CloseDistance = Gameplay.Production.ReachStuds + 6,
-		OnClosed = onClosed,
-	})
-	local body = built.Body
-
-	local function line(text: string, y: number, height: number, color: Color3): TextLabel
-		local label = Theme.Label(body, text, Theme.BodyFont, color)
-		label.Position = UDim2.fromOffset(0, y)
-		label.Size = UDim2.new(1, 0, 0, height)
-		label.TextXAlignment = Enum.TextXAlignment.Left
-		return label
-	end
-
-	production = line("", 0, 30, Palette.UiText)
-	capacity = line("", 34, 28, Palette.UiText)
-	line("Custo da melhoria", 70, 22, Palette.UiMuted)
-
-	local row = Instance.new("Frame")
-	row.Name = "Cost"
-	row.BackgroundTransparency = 1
-	row.Position = UDim2.fromOffset(0, 94)
-	row.Size = UDim2.new(1, 0, 0, 40)
-	row.Parent = body
-	local layout = Instance.new("UIListLayout")
-	layout.FillDirection = Enum.FillDirection.Horizontal
-	layout.Padding = UDim.new(0, 8)
-	layout.SortOrder = Enum.SortOrder.LayoutOrder
-	layout.Parent = row
-	costRow = row
-
-	local button = Theme.Button(body, "Melhorar", Palette.UiGood, Palette.UiGoodDark)
-	button.Name = "Action"
-	button.Position = UDim2.fromOffset(0, 144)
-	button.Size = UDim2.new(1, 0, 0, 52)
-	button.Activated:Connect(press)
-	action = button
-
-	statusLabel = line("", 202, 24, Palette.UiMuted)
-	panel = built
 end
 
 local function findModelBySite(siteId: string): Model?
@@ -292,7 +258,6 @@ local function onUpgradeResult(siteId: any, result: any, level: any)
 	end
 	pending = false
 	pendingToken += 1
-	local current = panel
 	local model = if currentSite == siteId then currentModel else findModelBySite(siteId)
 
 	if result == "Ok" then
@@ -325,52 +290,89 @@ local function onUpgradeResult(siteId: any, result: any, level: any)
 			text = if lack ~= "" then `Faltam {lack} para melhorar.` else "Recursos insuficientes."
 		end
 		setStatus(text or "Não foi possível melhorar.", Palette.UiBad)
-		if current ~= nil then
-			current.Shake()
-		end
+		shake()
 	end
 	refresh()
 end
 
-local function onPromptTriggered(prompt: ProximityPrompt, player: Player)
-	if player ~= Players.LocalPlayer or prompt.Name ~= "UpgradePrompt" then
-		return
-	end
-	local current = panel
-	local siteId = prompt:GetAttribute("SiteId")
-	if current == nil or type(siteId) ~= "string" then
-		return
-	end
-	local node: Instance? = prompt.Parent
-	while node ~= nil and not (node:IsA("Model") and node:GetAttribute("Producer") ~= nil) do
-		node = node.Parent
-	end
-	local anchor = prompt.Parent
-	if node == nil or anchor == nil or not anchor:IsA("BasePart") or not World.IsOwn(node) then
-		return
-	end
-	local model = node :: Model
+-- Cria o bloco de melhoria dentro de `parent` (que o ocupa por inteiro) e devolve a seção.
+function UpgradeController.Attach(parent: Frame, machineHost: MachineSection.Host): MachineSection.Section
+	host = machineHost
+	local frame = Instance.new("Frame")
+	frame.Name = "UpgradeBlock"
+	frame.BackgroundTransparency = 1
+	frame.Size = UDim2.fromScale(1, 1)
+	frame.Parent = parent
+	block = frame
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 5)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Parent = frame
 
-	disconnectAll()
-	currentModel = model
-	currentSite = siteId
-	pending = false
-	for _, name in WATCHED do
-		table.insert(connections, model:GetAttributeChangedSignal(name):Connect(refresh))
+	local function line(name: string, order: number, font: Enum.Font, color: Color3, height: number, maxSize: number): TextLabel
+		local label = Components.Text(frame, "", font, color, maxSize)
+		label.Name = name
+		label.LayoutOrder = order
+		label.Size = UDim2.new(1, 0, 0, height)
+		label.TextXAlignment = Enum.TextXAlignment.Left
+		return label
 	end
-	table.insert(connections, ResourceController.OnChanged(refresh))
-	setStatus("Melhore para produzir mais e guardar mais.")
-	current.Open(anchor)
-	refresh()
+
+	titleLabel = line("Title", 1, Theme.TitleFont, Palette.UiText, 24, 19)
+	production = line("Production", 2, Theme.BodyFont, Palette.UiText, 20, 15)
+	capacity = line("Capacity", 3, Theme.BodyFont, Palette.UiText, 20, 15)
+
+	local row = Instance.new("Frame")
+	row.Name = "Cost"
+	row.LayoutOrder = 4
+	row.BackgroundTransparency = 1
+	row.Size = UDim2.new(1, 0, 0, 28)
+	row.AutomaticSize = Enum.AutomaticSize.Y
+	row.Parent = frame
+	local costLayout = Instance.new("UIListLayout")
+	costLayout.FillDirection = Enum.FillDirection.Horizontal
+	costLayout.Wraps = true
+	costLayout.Padding = UDim.new(0, 6)
+	costLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	costLayout.Parent = row
+	costRow = row
+
+	local button = Theme.Button(frame, "Melhorar", Palette.UiGood, Palette.UiGoodDark)
+	button.Name = "Action"
+	button.LayoutOrder = 5
+	button.Size = UDim2.new(1, 0, 0, 38)
+	button.Activated:Connect(press)
+	action = button
+
+	return {
+		Show = function(model: Model, siteId: string, _part: BasePart)
+			disconnectAll()
+			currentModel = model
+			currentSite = siteId
+			pending = false
+			for _, name in WATCHED do
+				table.insert(connections, model:GetAttributeChangedSignal(name):Connect(refresh))
+			end
+			table.insert(connections, ResourceController.OnChanged(refresh))
+			refresh()
+		end,
+		Hide = function()
+			disconnectAll()
+			currentModel = nil
+			currentSite = nil
+			pending = false
+		end,
+		Refresh = refresh,
+		SetVisible = function(visible: boolean)
+			frame.Visible = visible
+		end,
+	}
 end
 
 function UpgradeController.Init()
 	assert(not initialized, "UpgradeController.Init chamado mais de uma vez")
 	initialized = true
-
-	buildPanel()
 	UpgradeResult.OnClientEvent:Connect(onUpgradeResult)
-	ProximityPromptService.PromptTriggered:Connect(onPromptTriggered)
 end
 
 return UpgradeController

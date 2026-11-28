@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Painel do mercado do píer, com duas abas: "Vender" e "Pedidos". O prompt "SellPrompt" só abre o
-	painel. A venda é SellResource(recurso, quantidade) e a entrega é DeliverOrder(vaga, número do
+	painel; "OrdersPrompt" (quadro da Ilha comercial) abre só a aba Pedidos. A venda é SellResource(recurso, quantidade) e a entrega é DeliverOrder(vaga, número do
 	pedido); quem decide preço, saldo, alcance e recompensa é o servidor. SellResult e OrderResult
 	são a única fonte de verdade para as mensagens. A lista de pedidos vem de OrdersChanged.
 ]]
@@ -41,6 +41,7 @@ local PENDING_TIMEOUT = 3
 local TAB_SELL = 1
 local TAB_ORDERS = 2
 local DELIVER_OBJECTIVE = "DeliverOrder"
+local TAB_BAR_OFFSET = 40 -- barra de abas (34) + espaço (6) de Components.Tabs
 
 local MESSAGES: { [string]: string } = {
 	Insufficient = "Você não tem essa quantidade para vender.",
@@ -90,6 +91,7 @@ local orderEntries: { OrderEntry } = {}
 local orderBonus = 0
 local orderCards: { OrderCard } = {}
 local ordersLoaded = false
+local ordersOnlyMode = false
 
 local function setStatus(text: string, color: Color3?)
 	local label = status
@@ -483,8 +485,38 @@ local function buildPanel()
 	panel = built
 end
 
+-- Modo "só pedidos" (quadro da Ilha comercial): esconde a barra de abas e mostra só a lista de
+-- pedidos; vender lá não existe (o servidor responde OutOfReach). No balcão do píer volta ao normal.
+local function setOrdersOnly(only: boolean)
+	if only == ordersOnlyMode then
+		return
+	end
+	ordersOnlyMode = only
+	local current = panel
+	local created = tabs
+	local content = if current ~= nil then current.Body:FindFirstChild("Content") else nil
+	local bar = if content ~= nil then content:FindFirstChild("TabBar") else nil
+	if current == nil or created == nil or bar == nil or not bar:IsA("GuiObject") then
+		return
+	end
+	bar.Visible = not only
+	local page = created.Pages[TAB_ORDERS]
+	if only then
+		page.Position = UDim2.fromOffset(0, 0)
+		page.Size = UDim2.fromScale(1, 1)
+		created.Select(TAB_ORDERS)
+		created.Pages[TAB_SELL].Visible = false
+		current.Title.Text = "Quadro de pedidos"
+	else
+		page.Position = UDim2.fromOffset(0, TAB_BAR_OFFSET)
+		page.Size = UDim2.new(1, 0, 1, -TAB_BAR_OFFSET)
+		created.Select(TAB_SELL)
+		current.Title.Text = "Mercado do píer"
+	end
+end
+
 local function onPromptTriggered(prompt: ProximityPrompt, player: Player)
-	if player ~= Players.LocalPlayer or prompt.Name ~= "SellPrompt" then
+	if player ~= Players.LocalPlayer or (prompt.Name ~= "SellPrompt" and prompt.Name ~= "OrdersPrompt") then
 		return
 	end
 	local part = prompt.Parent
@@ -492,13 +524,20 @@ local function onPromptTriggered(prompt: ProximityPrompt, player: Player)
 	if part == nil or not part:IsA("BasePart") or current == nil then
 		return
 	end
-	if not World.IsOwn(part) then
+	local ordersOnly = prompt.Name == "OrdersPrompt"
+	-- O balcão é da ilha própria; o quadro da Ilha comercial é compartilhado.
+	if ordersOnly then
+		if part:GetAttribute("CommerceBoard") ~= true then
+			return
+		end
+	elseif not World.IsOwn(part) then
 		return
 	end
 	counter = part
 	setStatus("")
+	setOrdersOnly(ordersOnly)
 	local tab = tabs
-	if tab ~= nil and ClientState.ObjectiveId() == DELIVER_OBJECTIVE then
+	if not ordersOnly and tab ~= nil and ClientState.ObjectiveId() == DELIVER_OBJECTIVE then
 		tab.Select(TAB_ORDERS)
 	end
 	if not ordersLoaded then

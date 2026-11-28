@@ -11,7 +11,7 @@ local Palette = require(script.Parent.Palette)
 
 local Models = {}
 
-type Options = {
+export type Options = {
 	Shape: Enum.PartType?,
 	Wedge: boolean?,
 	Transparency: number?,
@@ -54,11 +54,15 @@ local function make(parent: Instance, name: string, size: Vector3, cframe: CFram
 	return part
 end
 
+-- Criador de peças compartilhado (usado também pelo cenário das regiões).
+Models.Make = make
+
 local CYLINDER_UP = CFrame.Angles(0, 0, math.pi / 2) -- cilindro do Roblox tem o eixo em X
 local BALL = Enum.PartType.Ball
 local CYLINDER = Enum.PartType.Cylinder
 
--- Palmeira: tronco esguio e afunilado com curva suave, copa com folhas longas em arco e cocos.
+-- Palmeira: tronco esguio com base alargada e curva suave, copa de folhas longas que arqueiam e caem,
+-- cocos em cacho. Cada semente varia inclinação, número e comprimento das folhas.
 -- Devolve o modelo, a peça base do tronco (usada como nó de coleta) e as peças da copa.
 function Models.PalmTree(base: CFrame, seed: number): (Model, BasePart, { BasePart })
 	local rng = Random.new(seed)
@@ -67,17 +71,16 @@ function Models.PalmTree(base: CFrame, seed: number): (Model, BasePart, { BasePa
 
 	local crown: { BasePart } = {}
 	local cursor = base * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
-	local lean = rng:NextNumber(0.05, 0.09) -- curvatura por segmento (acumula, forma o arco)
+	local lean = rng:NextNumber(0.07, 0.13) -- curvatura por segmento (acumula, forma o arco)
 	local trunk: BasePart? = nil
-	local segments = 6
-	local length = 1.75
+	local segments = 5
+	local length = 2.0
 
 	for index = 1, segments do
-		local diameter = 1.15 - index * 0.085 -- afunila de baixo para cima
+		local diameter = (if index == 1 then 1.4 else 1.1) - index * 0.09 -- base alargada, afunila para cima
 		if index > 1 then
-			cursor = cursor * CFrame.Angles(lean * (0.6 + index * 0.12), 0, 0)
+			cursor = cursor * CFrame.Angles(lean * (0.7 + index * 0.1), 0, 0)
 		end
-		-- Anéis sutis: tons próximos alternados.
 		local color = if index % 2 == 0 then Palette.TrunkMid else Palette.Trunk
 		local segment = make(
 			model,
@@ -85,7 +88,7 @@ function Models.PalmTree(base: CFrame, seed: number): (Model, BasePart, { BasePa
 			Vector3.new(length + 0.2, diameter, diameter),
 			cursor * CFrame.new(0, length / 2, 0) * CYLINDER_UP,
 			color,
-			{ Shape = CYLINDER }
+			{ Shape = CYLINDER, Shadow = index <= 2 }
 		)
 		if index == 1 then
 			trunk = segment
@@ -96,30 +99,33 @@ function Models.PalmTree(base: CFrame, seed: number): (Model, BasePart, { BasePa
 	local top = CFrame.new(cursor.Position)
 	table.insert(
 		crown,
-		make(model, "Hub", Vector3.new(1.3, 1.3, 1.3), top, Palette.LeafDark, { Shape = BALL, CanCollide = false })
+		make(model, "Hub", Vector3.new(1.3, 1.1, 1.3), top, Palette.LeafDark, { Shape = BALL, CanCollide = false })
 	)
 
-	-- Folhas longas e finas: três segmentos por folha, subindo e caindo em arco.
+	-- Folhas: três segmentos por folha, sobem e depois caem em arco; larguras e tons variados.
 	local leafColors = { Palette.Leaf, Palette.LeafLight, Palette.LeafDark }
-	local leaves = 8
-	local widths = { 1.0, 0.8, 0.5 }
-	local lengths = { 2.2, 2.2, 1.9 }
-	local pitches = { 0.3, -0.5, -0.6 }
+	local leaves = rng:NextInteger(7, 8)
+	local widths = { 1.1, 0.9, 0.5 }
+	local lengths = { 2.1, 2.2, 1.9 }
+	local pitches = { 0.45, -0.4, -0.8 }
 	for index = 1, leaves do
-		local yaw = (index / leaves) * math.pi * 2 + rng:NextNumber(-0.15, 0.15)
+		local yaw = (index / leaves) * math.pi * 2 + rng:NextNumber(-0.18, 0.18)
 		local color = leafColors[(index % 3) + 1]
-		local leafCursor = top * CFrame.Angles(0, yaw, 0) * CFrame.Angles(rng:NextNumber(-0.1, 0.1), 0, 0)
+		local droop = rng:NextNumber(0.8, 1.25)
+		local reach = rng:NextNumber(0.85, 1.15)
+		local leafCursor = top * CFrame.Angles(0, yaw, 0) * CFrame.Angles(rng:NextNumber(-0.12, 0.12), 0, 0)
 		for step = 1, 3 do
-			leafCursor = leafCursor * CFrame.Angles(pitches[step], 0, 0)
-			local len = lengths[step]
+			local pitch = if step == 1 then pitches[step] else pitches[step] * droop
+			leafCursor = leafCursor * CFrame.Angles(pitch, 0, 0)
+			local len = lengths[step] * reach
 			table.insert(
 				crown,
 				make(
 					model,
 					"Leaf",
-					Vector3.new(widths[step], 0.18, len),
+					Vector3.new(widths[step], 0.16, len),
 					leafCursor * CFrame.new(0, 0, -len / 2),
-					color,
+					if step == 3 then Palette.LeafLight else color,
 					{ CanCollide = false, Shadow = step == 1 }
 				)
 			)
@@ -128,11 +134,11 @@ function Models.PalmTree(base: CFrame, seed: number): (Model, BasePart, { BasePa
 	end
 
 	-- Cocos agrupados sob a copa.
-	for index = 1, 4 do
-		local spot = top * CFrame.Angles(0, index * 1.57 + 0.4, 0) * CFrame.new(0, -0.75, -0.5)
+	for index = 1, 3 do
+		local spot = top * CFrame.Angles(0, index * 2.1 + 0.4, 0) * CFrame.new(0, -0.7, -0.45)
 		table.insert(
 			crown,
-			make(model, "Coconut", Vector3.new(0.7, 0.7, 0.7), spot, Palette.Coconut, { Shape = BALL, CanCollide = false })
+			make(model, "Coconut", Vector3.new(0.65, 0.65, 0.65), spot, Palette.Coconut, { Shape = BALL, CanCollide = false, Shadow = false })
 		)
 	end
 
@@ -179,7 +185,7 @@ local function buildCabin(origin: CFrame, model: Model)
 		"RoofFront",
 		Vector3.new(7.8, 2.4, 3.6),
 		origin * CFrame.new(0, 5.8, -1.8),
-		Palette.Roof,
+		Palette.Terracotta,
 		{ Wedge = true }
 	)
 	make(
@@ -187,10 +193,11 @@ local function buildCabin(origin: CFrame, model: Model)
 		"RoofBack",
 		Vector3.new(7.8, 2.4, 3.6),
 		origin * CFrame.new(0, 5.8, 1.8) * CFrame.Angles(0, math.pi, 0),
-		Palette.RoofDark,
+		Palette.TerracottaDark,
 		{ Wedge = true }
 	)
-	make(model, "Ridge", Vector3.new(8, 0.4, 0.5), origin * CFrame.new(0, 7.05, 0), Palette.RoofDark)
+	make(model, "Ridge", Vector3.new(8, 0.4, 0.5), origin * CFrame.new(0, 7.05, 0), Palette.TerracottaDark)
+	make(model, "Eave", Vector3.new(8, 0.25, 0.3), origin * CFrame.new(0, 4.65, -3.55), Palette.Cream, { CanCollide = false, Shadow = false })
 	make(model, "Door", Vector3.new(1.6, 2.6, 0.2), origin * CFrame.new(0, 1.9, -2.85), Palette.Door)
 	make(model, "Knob", Vector3.new(0.25, 0.25, 0.25), origin * CFrame.new(0.5, 1.9, -2.98), Palette.FlowerYellow, { Shape = BALL, Shadow = false })
 	for _, x in { -2, 2 } do
@@ -198,6 +205,15 @@ local function buildCabin(origin: CFrame, model: Model)
 		make(model, "Window", Vector3.new(1.1, 1.1, 0.22), origin * CFrame.new(x, 2.9, -2.86), Palette.Window, { Shadow = false })
 	end
 	make(model, "Step", Vector3.new(2.2, 0.35, 0.9), origin * CFrame.new(0, 0.18, -3.7), Palette.Plank)
+	-- Venezianas turquesa nas janelas e canteiro de flores ao lado (jardim).
+	for _, x in { -2.95, -1.05, 1.05, 2.95 } do
+		make(model, "Shutter", Vector3.new(0.45, 1.4, 0.12), origin * CFrame.new(x, 2.9, -2.9), Palette.Awning, { CanCollide = false, Shadow = false })
+	end
+	make(model, "GardenBed", Vector3.new(1.8, 0.4, 1.3), origin * CFrame.new(-5.3, 0.2, -1.4), Palette.PlankDark, { CanCollide = false })
+	make(model, "GardenLeaves", Vector3.new(1.6, 0.7, 1.1), origin * CFrame.new(-5.3, 0.6, -1.4), Palette.Bush, { Shape = BALL, CanCollide = false, Shadow = false })
+	for index, color in { Palette.FlowerPink, Palette.FlowerYellow, Palette.FlowerWhite } do
+		make(model, "GardenFlower", Vector3.new(0.4, 0.4, 0.4), origin * CFrame.new(-5.8 + index * 0.5, 1.05, -1.5 + (index % 2) * 0.35), color, { Shape = BALL, CanCollide = false, Shadow = false })
+	end
 	make(model, "Chimney", Vector3.new(0.9, 2.2, 0.9), origin * CFrame.new(2.2, 6.6, 1.4), Palette.RockDark)
 	-- Toque doméstico: jardineiras com flores, varanda, tapete, caminho de pedras e lanterna.
 	local blooms = { Palette.FlowerPink, Palette.FlowerYellow, Palette.FlowerWhite }
@@ -230,6 +246,8 @@ local function buildCabin(origin: CFrame, model: Model)
 	make(model, "LanternPost", Vector3.new(0.2, 1.7, 0.2), origin * CFrame.new(3.4, 0.85, -4.4), Palette.PlankDark, { CanCollide = false })
 	make(model, "Lantern", Vector3.new(0.55, 0.55, 0.55), origin * CFrame.new(3.4, 1.9, -4.4), Palette.Marker, { Shape = BALL, CanCollide = false, Shadow = false, Material = Enum.Material.Neon })
 end
+
+local DECO_NOSHADOW = { CanCollide = false, Shadow = false }
 
 -- Serraria: plataforma de tábuas, galpão aberto, bancada com tora, lâmina, manivela, pilha e caixote.
 -- Contrato com o cliente (ProductionController): Blade e Wheel giram no eixo X local, Log oscila
@@ -347,6 +365,10 @@ local function buildSawmill(origin: CFrame, model: Model)
 		{ CanCollide = false }
 	)
 	wheel:SetAttribute("BaseCFrame", wheel.CFrame)
+
+	-- Acentos laranja industrial: faixa de segurança na plataforma e friso no telhado.
+	make(model, "SafetyStripe", Vector3.new(9, 0.12, 0.4), origin * CFrame.new(0, 0.55, -3.8), Palette.Industrial, DECO_NOSHADOW)
+	make(model, "RoofTrimFront", Vector3.new(9.8, 0.25, 0.3), origin * CFrame.new(0, 5.1, zc - 3), Palette.Industrial, DECO_NOSHADOW)
 
 	-- Serragem sob a lâmina.
 	make(
@@ -724,35 +746,39 @@ function Models.BuildMarker(origin: CFrame): (Model, BasePart)
 	return model, pad
 end
 
--- Pedra facetada: bloco base enterrado, bloco girado e duas cunhas, em três tons.
+-- Pedra facetada: bloco base enterrado e achatado, bloco girado, duas cunhas e, às vezes, musgo no topo.
+-- Proporções e tons variam por semente (mais larga ou mais alta, mais clara ou mais escura).
 function Models.Rock(origin: CFrame, scale: number, seed: number): Model
 	local rng = Random.new(seed)
 	local model = Instance.new("Model")
 	model.Name = "Pedra"
 	local root = origin * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+	local width = rng:NextNumber(2, 2.8)
+	local height = rng:NextNumber(1.2, 1.9)
+	local depth = rng:NextNumber(1.8, 2.5)
 	make(
 		model,
 		"Rock",
-		Vector3.new(rng:NextNumber(2, 2.6), rng:NextNumber(1.4, 1.8), rng:NextNumber(1.8, 2.4)) * scale,
+		Vector3.new(width, height, depth) * scale,
 		root
-			* CFrame.new(0, 0.45 * scale, 0)
+			* CFrame.new(0, (height * 0.32) * scale, 0)
 			* CFrame.Angles(rng:NextNumber(-0.15, 0.15), rng:NextNumber(0, 0.6), rng:NextNumber(-0.15, 0.15)),
-		Palette.Rock
+		if rng:NextNumber() < 0.5 then Palette.Rock else Palette.RockLight
 	)
 	make(
 		model,
 		"Rock",
-		Vector3.new(rng:NextNumber(1.2, 1.6), rng:NextNumber(1.2, 1.6), rng:NextNumber(1.2, 1.6)) * scale,
+		Vector3.new(rng:NextNumber(1.1, 1.6), rng:NextNumber(1.1, 1.5), rng:NextNumber(1.1, 1.6)) * scale,
 		root
-			* CFrame.new(rng:NextNumber(0.5, 0.9) * scale, 1.2 * scale, rng:NextNumber(-0.4, 0.4) * scale)
+			* CFrame.new(rng:NextNumber(0.5, 0.9) * scale, (height * 0.65) * scale, rng:NextNumber(-0.4, 0.4) * scale)
 			* CFrame.Angles(rng:NextNumber(-0.5, 0.5), rng:NextNumber(0, math.pi), rng:NextNumber(-0.5, 0.5)),
 		Palette.RockDark
 	)
 	make(
 		model,
 		"RockWedge",
-		Vector3.new(1.6, 1.3, 1.8) * scale,
-		root * CFrame.new(-1.3 * scale, 0.6 * scale, 0.3 * scale) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0),
+		Vector3.new(1.6, rng:NextNumber(1, 1.5), 1.8) * scale,
+		root * CFrame.new(-1.3 * scale, 0.5 * scale, 0.3 * scale) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0),
 		Palette.RockLight,
 		{ Wedge = true }
 	)
@@ -760,29 +786,56 @@ function Models.Rock(origin: CFrame, scale: number, seed: number): Model
 		model,
 		"RockWedge",
 		Vector3.new(1.1, 0.9, 1.2) * scale,
-		root * CFrame.new(0.2 * scale, 0.4 * scale, 1.3 * scale) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0),
+		root * CFrame.new(0.2 * scale, 0.35 * scale, 1.3 * scale) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0),
 		Palette.RockDark,
 		{ Wedge = true }
 	)
+	if rng:NextNumber() < 0.6 then
+		make(
+			model,
+			"Moss",
+			Vector3.new(width * 0.75, 0.5, depth * 0.7) * scale,
+			root * CFrame.new(-0.1 * scale, (height * 0.32 + height * 0.45) * scale, 0),
+			Palette.Moss,
+			{ Shape = BALL, CanCollide = false, Shadow = false }
+		)
+	end
 	return model
 end
 
--- Arbusto: três esferas.
+-- Arbusto: três ou quatro esferas achatadas em tons variados, com flores em alguns.
 function Models.Bush(origin: CFrame, scale: number, seed: number): Model
 	local rng = Random.new(seed)
 	local model = Instance.new("Model")
 	model.Name = "Arbusto"
-	for index = 1, 3 do
-		local radius = rng:NextNumber(1.4, 2.1) * scale
-		local offset = Vector3.new(rng:NextNumber(-1, 1), radius * 0.35, rng:NextNumber(-1, 1)) * scale
+	local tones = { Palette.Bush, Palette.GrassDark, Palette.LeafLight, Palette.Bush }
+	local count = rng:NextInteger(3, 4)
+	for index = 1, count do
+		local radius = rng:NextNumber(1.3, 2) * scale
+		local offset = Vector3.new(rng:NextNumber(-1, 1), radius * 0.3, rng:NextNumber(-1, 1)) * scale
 		make(
 			model,
 			"Bush",
-			Vector3.new(radius, radius, radius),
+			Vector3.new(radius * rng:NextNumber(1, 1.25), radius * 0.78, radius * rng:NextNumber(1, 1.2)),
 			origin * CFrame.new(offset),
-			if index == 2 then Palette.GrassDark else Palette.Bush,
-			{ Shape = BALL, CanCollide = false }
+			tones[index],
+			{ Shape = BALL, CanCollide = false, Shadow = index == 1 }
 		)
+	end
+	if rng:NextNumber() < 0.5 then
+		local blooms = { Palette.FlowerPink, Palette.FlowerYellow, Palette.FlowerWhite }
+		local pick = blooms[rng:NextInteger(1, 3)]
+		for _ = 1, 3 do
+			local angle = rng:NextNumber(0, math.pi * 2)
+			make(
+				model,
+				"Bloom",
+				Vector3.new(0.4, 0.4, 0.4),
+				origin * CFrame.new(math.cos(angle) * 0.9 * scale, 1.1 * scale, math.sin(angle) * 0.9 * scale),
+				pick,
+				{ Shape = BALL, CanCollide = false, Shadow = false }
+			)
+		end
 	end
 	return model
 end
@@ -836,31 +889,44 @@ function Models.Sign(origin: CFrame): Model
 	return model
 end
 
--- Píer de tábuas que avança para -Z a partir de `origin` (que fica na borda da praia).
-function Models.Dock(origin: CFrame, length: number): Model
+-- Píer de tábuas que avança para -Z a partir de `origin` (que fica na borda da praia): tábuas, vigas
+-- laterais, estacas e postes de lanterna no fim. `width` opcional (padrão 4.6).
+function Models.Dock(origin: CFrame, length: number, width: number?): Model
 	local model = Instance.new("Model")
 	model.Name = "Pier"
+	local w = width or 4.6
 	local planks = math.floor(length / 1.25)
 	for index = 0, planks - 1 do
 		make(
 			model,
 			"Plank",
-			Vector3.new(4.6, 0.35, 1.1),
+			Vector3.new(w, 0.35, 1.1),
 			origin * CFrame.new(0, 0, -index * 1.25),
-			if index % 2 == 0 then Palette.Plank else Palette.PlankDark
+			if index % 2 == 0 then Palette.Plank else Palette.PlankLight,
+			{ Shadow = false }
 		)
 	end
+	local half = w / 2 + 0.1
+	for _, side in { -1, 1 } do
+		make(model, "Stringer", Vector3.new(0.35, 0.5, length), origin * CFrame.new(side * half, -0.1, -length / 2 + 0.6), Palette.PlankDark, { CanCollide = false, Shadow = false })
+	end
 	for _, z in { 0, -length / 2, -length + 1 } do
-		for _, x in { -2.4, 2.4 } do
+		for _, side in { -1, 1 } do
 			make(
 				model,
 				"Pile",
 				Vector3.new(5, 0.6, 0.6),
-				origin * CFrame.new(x, -2.2, z) * CYLINDER_UP,
+				origin * CFrame.new(side * half, -2.2, z) * CYLINDER_UP,
 				Palette.PlankDark,
 				{ Shape = CYLINDER }
 			)
 		end
+	end
+	-- Postes com lanterna na ponta do píer.
+	local endZ = -(planks - 1) * 1.25
+	for _, side in { -1, 1 } do
+		make(model, "LampPost", Vector3.new(0.3, 2.4, 0.3), origin * CFrame.new(side * half, 1.4, endZ), Palette.PlankDark, { CanCollide = false })
+		make(model, "Lantern", Vector3.new(0.55, 0.55, 0.55), origin * CFrame.new(side * half, 2.8, endZ), Palette.Marker, { Shape = BALL, CanCollide = false, Shadow = false, Material = Enum.Material.Neon })
 	end
 	return model
 end
@@ -1063,6 +1129,174 @@ function Models.Buoy(origin: CFrame): Model
 	make(model, "Float", Vector3.new(1.4, 1.4, 1.4), origin, Palette.Awning, { Shape = BALL, CanCollide = false })
 	make(model, "Band", Vector3.new(0.5, 1.5, 1.5), origin * CYLINDER_UP, Palette.UiPanel, { Shape = CYLINDER, CanCollide = false, Shadow = false })
 	make(model, "Top", Vector3.new(0.5, 0.5, 0.5), origin * CFrame.new(0, 0.85, 0), Palette.BuoyRed, { Shape = BALL, CanCollide = false, Shadow = false })
+	return model
+end
+
+-- Veio de cobre: afloramento de rocha avermelhada-escura, com veios laranja brilhantes e manchas de
+-- pátina verde-azulada (oxidação), claramente diferente da rocha de pedra/minério.
+-- Mesmo contrato da MineableRock: devolve modelo, base (nó de coleta) e peças de cima (somem na recuperação).
+function Models.CopperNode(origin: CFrame, seed: number): (Model, BasePart, { BasePart })
+	local rng = Random.new(seed)
+	local model = Instance.new("Model")
+	model.Name = "VeioCobre"
+	local root = origin * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+	local base = make(model, "Base", Vector3.new(4.6, 1.3, 4), root * CFrame.new(0, 0.45, 0) * CFrame.Angles(0.04, -0.4, 0.05), Palette.CopperRockDark)
+	local top: { BasePart } = {}
+	local function add(part: BasePart): BasePart
+		table.insert(top, part)
+		return part
+	end
+	local glow = { CanCollide = false, Shadow = false, Material = Enum.Material.Neon }
+	local soft = { CanCollide = false, Shadow = false }
+
+	-- Massa de rocha: bloco alto com cunhas (silhueta de afloramento inclinado).
+	local main = add(make(model, "Chunk", Vector3.new(3, 2.8, 2.6), root * CFrame.new(0.2, 2, 0) * CFrame.Angles(0.08, -0.5, 0.12), Palette.CopperRock))
+	local side = add(make(model, "Chunk", Vector3.new(1.9, 1.7, 1.9), root * CFrame.new(-1.6, 1.6, 0.6) * CFrame.Angles(0.2, 0.9, -0.3), Palette.CopperRockLight))
+	add(make(model, "ChunkWedge", Vector3.new(1.8, 1.6, 2), root * CFrame.new(1.8, 1.5, -0.8) * CFrame.Angles(0, 2.6, 0), Palette.CopperRockDark, { Wedge = true }))
+	add(make(model, "ChunkWedge", Vector3.new(1.4, 1.2, 1.6), root * CFrame.new(-0.4, 3.6, -0.2) * CFrame.Angles(0, 0.4, 0), Palette.CopperRockLight, { Wedge = true }))
+	-- Veios laranja: faixas finas e brilhantes cruzando as faces.
+	add(make(model, "Vein", Vector3.new(0.14, 1.9, 0.35), main.CFrame * CFrame.new(1.52, 0.1, 0.3) * CFrame.Angles(0, 0, 0.55), Palette.CopperVein, glow))
+	add(make(model, "Vein", Vector3.new(0.14, 1.2, 0.3), main.CFrame * CFrame.new(1.52, -0.5, -0.6) * CFrame.Angles(0, 0, -0.35), Palette.CopperVein, glow))
+	add(make(model, "Vein", Vector3.new(0.4, 1.6, 0.14), main.CFrame * CFrame.new(-0.4, 0.2, 1.32) * CFrame.Angles(0, 0, -0.6), Palette.CopperVein, glow))
+	add(make(model, "Vein", Vector3.new(0.14, 1.1, 0.4), side.CFrame * CFrame.new(-0.97, 0, 0.1) * CFrame.Angles(0, 0, 0.4), Palette.CopperVein, glow))
+	-- Pátina verde-azulada: manchas achatadas escorrendo do alto.
+	add(make(model, "Patina", Vector3.new(1.5, 0.45, 1.3), main.CFrame * CFrame.new(-0.2, 1.4, 0), Palette.Patina, { Shape = BALL, CanCollide = false, Shadow = false }))
+	add(make(model, "Patina", Vector3.new(0.14, 1.1, 0.8), main.CFrame * CFrame.new(-1.52, 0.5, 0.3), Palette.Patina, soft))
+	add(make(model, "Patina", Vector3.new(0.8, 0.7, 0.14), side.CFrame * CFrame.new(0.2, 0.2, 0.97), Palette.Patina, soft))
+	-- Pepitas de cobre polidas no topo.
+	for index = 1, 3 do
+		local nugget = 0.45 - index * 0.05
+		add(make(model, "Nugget", Vector3.new(nugget, nugget, nugget), root * CFrame.new(0.4 + index * 0.35, 3.75 + (index % 2) * 0.1, -0.6 + index * 0.3) * CFrame.Angles(index, index * 2, 0), Palette.Copper, { Shape = BALL, CanCollide = false, Shadow = false }))
+	end
+	-- Cascalho (permanece visível).
+	local gravelColors = { Palette.CopperRock, Palette.CopperRockLight, Palette.Patina }
+	for index = 1, 3 do
+		local angle = (index / 3) * math.pi * 2 + rng:NextNumber(0, 1)
+		local radius = rng:NextNumber(2.7, 3.2)
+		local size = rng:NextNumber(0.45, 0.8)
+		make(
+			model,
+			"Gravel",
+			Vector3.new(size, size * 0.7, size),
+			root * CFrame.new(math.cos(angle) * radius, size * 0.25, math.sin(angle) * radius) * CFrame.Angles(rng:NextNumber(0, 1), rng:NextNumber(0, 3), rng:NextNumber(0, 1)),
+			gravelColors[index],
+			{ CanCollide = false, Shadow = false }
+		)
+	end
+	model.PrimaryPart = base
+	return model, base, top
+end
+
+-- Quadro de pedidos do porto: dois postes, quadro com pedidos de papel pregados, telhado de duas
+-- águas com friso dourado e lanterna. PrimaryPart = "Board" (recebe o prompt). Frente aponta para -Z.
+function Models.OrderBoard(origin: CFrame): Model
+	local model = Instance.new("Model")
+	model.Name = "QuadroPedidos"
+	for _, x in { -2.3, 2.3 } do
+		make(model, "Post", Vector3.new(0.45, 5.2, 0.45), origin * CFrame.new(x, 2.6, 0), Palette.PlankDark)
+		make(model, "PostCap", Vector3.new(0.7, 0.3, 0.7), origin * CFrame.new(x, 5.3, 0), Palette.Gold, { CanCollide = false, Shadow = false })
+	end
+	local board = make(model, "Board", Vector3.new(4.6, 3, 0.3), origin * CFrame.new(0, 3, -0.1), Palette.Plank)
+	for _, y in { 4.55, 1.45 } do
+		make(model, "Frame", Vector3.new(4.9, 0.25, 0.4), origin * CFrame.new(0, y, -0.12), Palette.PlankDark, { CanCollide = false, Shadow = false })
+	end
+	for _, x in { -2.45, 2.45 } do
+		make(model, "Frame", Vector3.new(0.25, 3.1, 0.4), origin * CFrame.new(x, 3, -0.12), Palette.PlankDark, { CanCollide = false, Shadow = false })
+	end
+	-- Papéis de pedido (levemente tortos) com alfinetes vermelhos.
+	local papers = {
+		{ -1.5, 3.7, 0.08, Palette.Cream },
+		{ -0.2, 3.9, -0.06, Palette.Marker },
+		{ 1.3, 3.6, 0.1, Palette.Cream },
+		{ -1.1, 2.3, -0.1, Palette.Marker },
+		{ 0.4, 2.4, 0.07, Palette.FlowerWhite },
+		{ 1.6, 2.2, -0.08, Palette.Cream },
+	}
+	for _, paper in papers do
+		local at = origin * CFrame.new(paper[1] :: number, paper[2] :: number, -0.3) * CFrame.Angles(0, 0, paper[3] :: number)
+		make(model, "Paper", Vector3.new(1, 1.25, 0.06), at, paper[4] :: Color3, { CanCollide = false, Shadow = false })
+		make(model, "Pin", Vector3.new(0.2, 0.2, 0.2), at * CFrame.new(0, 0.5, -0.05), Palette.BuoyRed, { Shape = BALL, CanCollide = false, Shadow = false })
+	end
+	-- Telhado de duas águas em terracota, com friso e lanterna.
+	for _, side in { -1, 1 } do
+		make(model, "Roof", Vector3.new(5.6, 0.25, 1.1), origin * CFrame.new(0, 5.75, side * 0.45) * CFrame.Angles(-side * 0.5, 0, 0), if side < 0 then Palette.Terracotta else Palette.TerracottaDark, { CanCollide = false })
+	end
+	make(model, "Ridge", Vector3.new(5.7, 0.2, 0.25), origin * CFrame.new(0, 6.05, 0), Palette.Gold, { CanCollide = false, Shadow = false })
+	make(model, "LampArm", Vector3.new(0.15, 0.15, 0.9), origin * CFrame.new(2.3, 4.6, -0.5), Palette.PlankDark, { CanCollide = false, Shadow = false })
+	make(model, "Lantern", Vector3.new(0.5, 0.5, 0.5), origin * CFrame.new(2.3, 4.3, -0.95), Palette.Marker, { Shape = BALL, CanCollide = false, Shadow = false, Material = Enum.Material.Neon })
+	-- Caixa de pedidos aos pés do quadro.
+	make(model, "OrderCrate", Vector3.new(1.4, 0.8, 1), origin * CFrame.new(-1.2, 0.4, -1), Palette.PlankLight, { CanCollide = false })
+	model.PrimaryPart = board
+	return model
+end
+
+-- Barco de madeira tropical (~42 peças). Contrato: PrimaryPart = "Hull" (raiz física, colisão ligada);
+-- VehicleSeat "Helm" perto da popa; peça "Stern" na popa (esteira); proa em -Z. O servidor solda as
+-- demais peças ao casco e as deixa sem massa; toda a decoração fica sem colisão.
+function Models.Boat(origin: CFrame): Model
+	local model = Instance.new("Model")
+	model.Name = "Barco"
+	local deco = { CanCollide = false }
+	local fine = { CanCollide = false, Shadow = false }
+	local hull = make(model, "Hull", Vector3.new(5, 1.4, 11), origin * CFrame.new(0, 0.7, 0), Palette.PlankDark)
+	-- Proa: duas cunhas formam a ponta; roda de proa elevada com lanterna.
+	for _, side in { -1, 1 } do
+		make(model, "BowWedge", Vector3.new(1.4, 2.5, 3), origin * CFrame.new(side * 1.25, 0.7, -7) * CFrame.Angles(0, 0, -side * math.pi / 2), Palette.PlankDark, { Wedge = true, CanCollide = false })
+	end
+	make(model, "Prow", Vector3.new(0.45, 2.7, 0.45), origin * CFrame.new(0, 2.5, -8.15) * CFrame.Angles(-0.4, 0, 0), Palette.Trunk, deco)
+	make(model, "ProwLantern", Vector3.new(0.55, 0.55, 0.55), origin * CFrame.new(0, 3.95, -8.75), Palette.Marker, { Shape = BALL, CanCollide = false, Shadow = false, Material = Enum.Material.Neon })
+	-- Popa e espelho.
+	make(model, "Stern", Vector3.new(4.6, 1.2, 0.4), origin * CFrame.new(0, 0.9, 5.6), Palette.Trunk, deco)
+	make(model, "SternRail", Vector3.new(4.8, 0.6, 0.4), origin * CFrame.new(0, 2.0, 5.4), Palette.Cream, fine)
+	-- Faixas coloridas do casco (turquesa + creme) dos dois lados.
+	for _, side in { -1, 1 } do
+		make(model, "StripeTeal", Vector3.new(0.12, 0.4, 10.8), origin * CFrame.new(side * 2.53, 0.95, 0), Palette.Awning, fine)
+		make(model, "StripeCream", Vector3.new(0.12, 0.2, 10.8), origin * CFrame.new(side * 2.53, 0.55, 0), Palette.Cream, fine)
+	end
+	-- Convés de tábuas e borda (amurada) até a proa.
+	for index, x in { -1.45, 0, 1.45 } do
+		make(model, "Deck", Vector3.new(1.45, 0.2, 10), origin * CFrame.new(x, 1.5, 0), if index == 2 then Palette.PlankLight else Palette.Plank, fine)
+	end
+	for _, side in { -1, 1 } do
+		make(model, "Gunwale", Vector3.new(0.3, 0.7, 10.6), origin * CFrame.new(side * 2.35, 1.8, 0), Palette.Cream, deco)
+		make(model, "BowGunwale", Vector3.new(0.3, 0.7, 3.6), origin * CFrame.new(side * 1.15, 1.8, -6.9) * CFrame.Angles(0, side * 0.69, 0), Palette.Cream, deco)
+	end
+	-- Leme: assento, coluna e roda.
+	local seat = Instance.new("VehicleSeat")
+	seat.Name = "Helm"
+	seat.Size = Vector3.new(2, 0.6, 2)
+	seat.CFrame = origin * CFrame.new(0, 1.9, 3)
+	seat.Color = Palette.Terracotta
+	seat.Material = Enum.Material.SmoothPlastic
+	seat.Anchored = true
+	seat.Parent = model
+	make(model, "WheelPost", Vector3.new(0.2, 1.1, 0.2), origin * CFrame.new(0, 2.2, 1.7), Palette.PlankDark, fine)
+	make(model, "Wheel", Vector3.new(0.12, 1, 1), origin * CFrame.new(0, 3, 1.7) * CFrame.Angles(0, math.pi / 2, 0), Palette.Trunk, { Shape = CYLINDER, CanCollide = false, Shadow = false })
+	-- Toldo de popa listrado sobre o leme.
+	for _, x in { -2.1, 2.1 } do
+		for _, z in { 1, 4.8 } do
+			make(model, "CanopyPost", Vector3.new(0.25, 3.4, 0.25), origin * CFrame.new(x, 3.3, z), Palette.PlankDark, fine)
+		end
+	end
+	for index, x in { -1.8, -0.6, 0.6, 1.8 } do
+		make(model, "Canopy", Vector3.new(1.2, 0.18, 4.8), origin * CFrame.new(x, 5.1, 2.9), if index % 2 == 1 then Palette.Awning else Palette.Cream, deco)
+	end
+	-- Mastro, vela triangular à frente do mastro, retranca e flâmula.
+	make(model, "Mast", Vector3.new(0.4, 7, 0.4), origin * CFrame.new(0, 5.1, -1.5), Palette.Trunk, deco)
+	make(model, "Sail", Vector3.new(0.1, 5, 3.4), origin * CFrame.new(0, 5.1, -3.2), Palette.Cream, { Wedge = true, CanCollide = false })
+	make(model, "Boom", Vector3.new(0.2, 0.2, 3.5), origin * CFrame.new(0, 2.6, -3.2), Palette.Trunk, fine)
+	make(model, "Pennant", Vector3.new(0.06, 0.6, 1.2), origin * CFrame.new(0, 8.4, -2.1), Palette.BuoyRed, fine)
+	-- Remos pelos lados e boias salva-vidas.
+	for _, side in { -1, 1 } do
+		make(model, "Oar", Vector3.new(0.15, 0.15, 3.4), origin * CFrame.new(side * 2.75, 1.95, 0.8) * CFrame.Angles(0, side * 0.12, 0), Palette.Plank, fine)
+		make(model, "OarBlade", Vector3.new(0.12, 0.6, 1), origin * CFrame.new(side * 2.9, 1.95, 2.55) * CFrame.Angles(0, side * 0.12, 0), Palette.Terracotta, fine)
+		make(model, "Lifebuoy", Vector3.new(0.2, 1.1, 1.1), origin * CFrame.new(side * 2.55, 1.5, 3.8), Palette.BuoyRed, { Shape = CYLINDER, CanCollide = false, Shadow = false })
+	end
+	-- Carga: dois caixotes e um barril na proa.
+	make(model, "Crate", Vector3.new(1.2, 1.1, 1.2), origin * CFrame.new(-1.3, 2.15, -3.9), Palette.PlankLight, deco)
+	make(model, "Crate", Vector3.new(0.9, 0.9, 0.9), origin * CFrame.new(-1.2, 3.1, -3.9) * CFrame.Angles(0, 0.4, 0), Palette.Plank, fine)
+	make(model, "Barrel", Vector3.new(1.2, 1.0, 1.0), origin * CFrame.new(1.4, 2.1, -3.8) * CYLINDER_UP, Palette.TrunkDark, { Shape = CYLINDER, CanCollide = false })
+	model.PrimaryPart = hull
 	return model
 end
 

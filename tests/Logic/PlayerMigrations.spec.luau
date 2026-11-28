@@ -149,4 +149,16 @@ return function()
 			expect(data.SchemaVersion).to.equal(6)
 		end)
 	end)
+
+	describe("PlayerMigrations (v6 → v7: barcos)", function()
+		it("adiciona os barcos sem alterar o perfil v6", function()
+			local data: { [string]: any } = { SchemaVersion = 6, Resources = { Coins = 222 }, Stage = 2, Orders = { Next = 6 }, Inputs = { B8 = 1 } }
+			SchemaMigrator.Apply(data, 6, 7, PlayerMigrations)
+			expect(data.SchemaVersion).to.equal(7)
+			expect(type(data.Boats)).to.equal("table")
+			expect(next(data.Boats)).to.equal(nil)
+			expect(data.Stage).to.equal(2)
+			expect(data.Orders.Next).to.equal(6)
+		end)
+	end)
 end

@@ -14,6 +14,7 @@ local Workspace = game:GetService("Workspace")
 local Palette = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").Art.Palette)
 local Theme = require(script.Parent.Theme)
 local World = require(script.Parent.World)
+local PanelState = require(script.Parent.PanelState)
 
 local CHECK_SECONDS = 0.25
 local HEADER = 44
@@ -110,6 +111,7 @@ function Panel.Create(config: Config): Panel
 		end
 		open = false
 		holder.Visible = false
+		PanelState.Set(config.Name, false)
 		anchor = nil
 		if watch ~= nil then
 			watch:Disconnect()
@@ -127,6 +129,7 @@ function Panel.Create(config: Config): Panel
 		if not open then
 			open = true
 			holder.Visible = true
+			PanelState.Set(config.Name, true)
 			local scale = Theme.Scale(panel)
 			scale.Scale = 0.88
 			TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })

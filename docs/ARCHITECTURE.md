@@ -55,7 +55,7 @@ Regras de dependência:
 - `Logic` não acessa serviços do Roblox, para que os testes rodem sem o jogo.
 
 ## 3. Bootstrap
-- **Servidor** (`src/server/init.server.luau`): ordem `NetService` → `DataService` → `IslandService` → `BuildService` → `ProductionService` → `MarketService` → `ExpansionService` → `ObjectiveService`. Novos serviços entram aqui, e não em outros scripts.
+- **Servidor** (`src/server/init.server.luau`): ordem `NetService` → `DataService` → `IslandService` → `BuildService` → `ProductionService` → `RegionService` → `MarketService` → `BoatService` → `ExpansionService` → `ObjectiveService`. Novos serviços entram aqui, e não em outros scripts.
 - **Cliente** (`src/client/init.client.luau`): inicia `InputModeController`.
 
 ## 4. Serviços do servidor
@@ -147,6 +147,19 @@ Remotes de saída (servidor → cliente) são criados por `NetService.CreateOutg
 - **Cliente:** `Client/Supply` (painel de abastecimento), `Client/Stage` (painel de estágio), `Client/State/ClientState` (estado recebido do servidor), `Client/WorldGui` (placa da ilha e indicadores) e `Client/UI/Components` (componentes reutilizáveis). O mercado tem abas Vender e Pedidos em `Client/Market`. O cliente só envia intenções.
 - **Expansão:** ao liberar a ilha, a expansão é apagada por inteiro, com área e faixa de areia (D-047).
 
+### 4.2h Barco, regiões e exploração (2026-11-28, D-048 a D-052)
+- **`BoatService`:** barco por jogador, comprado no píer da Ilha produtiva (`BuyBoat` → `BoatResult`). `CallBoat` chama ou recupera o barco, com intervalo mínimo entre chamadas. O perfil guarda só a posse (`Boats`, schema 7). A posição nunca é salva. O barco é destruído ao sair. Um vigia devolve ao píer o barco fora do oceano, afundado, rápido demais ou teletransportado. Regras puras em `Logic/Boats`.
+- **Pilotagem:** só o dono pilota. Ao sentar no leme, o servidor desancora o barco e dá a posse ao dono.
+- **`RegionService` e `World/Regions`:** Ilha comercial e Ilha selvagem, compartilhadas e fora da grade de ilhas. Nada nas regiões pertence a um jogador. Veios de cobre são nós do `IslandService` com recuperação por jogador. Pedidos podem ser entregues no quadro da Ilha comercial.
+- **Exploração (`Logic/Exploration`):** marcos de objetivos 14 a 18, medidos pelo servidor em um relógio único de 1 s.
+- **Cobre (`Copper`):** entra no saldo e no perfil, sem preço de venda nem uso por enquanto (D-051).
+- **Cliente:**
+  - `Client/Boat/*`: pilotagem (`BoatController`), painel do barco e destinos marítimos.
+  - `Client/Machine/*`: painel contextual das máquinas, aberto pelo prompt único (D-052).
+  - `Client/Prompts/PromptController`: prompts `OrdersPrompt`, `BoatPrompt` e `MachinePrompt`. Ficam escondidos enquanto há painel aberto ou pilotagem.
+  - `Client/UI/PanelState`: estado dos painéis.
+- Pedidos ao servidor continuam separados e validados. O cliente só envia intenções.
+
 ### 4.3 Serviços previstos (fases seguintes, sem implementação ainda)
 | Serviço | Fase | Responsabilidade |
 |---|---|---|
@@ -180,7 +193,7 @@ Remotes de saída (servidor → cliente) são criados por `NetService.CreateOutg
 ## 8. Persistência — resumo
 - Uma chave por jogador: `Player_<UserId>`, em um DataStore por ambiente.
 - Lock de sessão, salvamento automático pelo ProfileStore, `EndSession` ao sair e salvamento no fechamento do servidor.
-- Versão do schema em `PlayerData.SchemaVersion` (atual: 6; v2 adicionou `Resources`, ver D-024; v3 adicionou `Buildings`, ver D-026; v4 adicionou `Storage` (ponto → quantidade), ver D-031; v5 adicionou `Levels` (nível por ponto), `Expansions`, `Stats` (estatísticas para objetivos) e `Objective` (objetivos concluídos), ver D-036; v6 adicionou `Inputs`, `Orders` e `Stage`, ver D-041 a D-045; migrações em `Logic/PlayerMigrations`). Mudar o schema exige: incrementar `Persistence.SchemaVersion`, registrar a migração em `DataService` (`MIGRATIONS`) e adicionar teste em `tests/Logic`.
+- Versão do schema em `PlayerData.SchemaVersion` (atual: 7; v2 adicionou `Resources`, ver D-024; v3 adicionou `Buildings`, ver D-026; v4 adicionou `Storage` (ponto → quantidade), ver D-031; v5 adicionou `Levels` (nível por ponto), `Expansions`, `Stats` (estatísticas para objetivos) e `Objective` (objetivos concluídos), ver D-036; v6 adicionou `Inputs`, `Orders` e `Stage`, ver D-041 a D-045; migrações em `Logic/PlayerMigrations`). Mudar o schema exige: incrementar `Persistence.SchemaVersion`, registrar a migração em `DataService` (`MIGRATIONS`) e adicionar teste em `tests/Logic`.
 
 ## 9. Ilhas — decisão aprovada (D-006)
 - **Lotes individuais no mesmo servidor.** Cada jogador tem uma ilha própria dentro do mapa compartilhado.

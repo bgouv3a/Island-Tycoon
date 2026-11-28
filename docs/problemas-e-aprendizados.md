@@ -134,6 +134,18 @@ Registrar aqui bugs, armadilhas e lições. Para cada item: sintoma, causa, solu
 - **Solução:** D-047. A expansão é apagada por inteiro (área e faixa), e a ilha principal é moldada de novo com a mesma semente, voltando ao original.
 - **Como evitar:** ao criar terreno dinâmico, registrar todas as partes criadas, não só a área principal, para que a limpeza cubra tudo.
 
+### P-023 — Studio sem `PlayerModule.GetControls` (contornado)
+- **Sintoma:** no Studio, a pilotagem do barco não podia ler o vetor de movimento pelo ControlModule.
+- **Causa:** o ControlModule do `PlayerModule` clássico não estava disponível no ambiente de teste.
+- **Solução:** `Client/Boat/BoatController` usa `GetControls` quando existe e, sem ele, `Humanoid.MoveDirection` (classificado no espaço do barco). Testado por esse caminho.
+- **Como evitar:** não depender só de `GetControls`. Testar o caminho de fallback. Toque e gamepad reais ainda não foram verificados (ver `CHANGELOG.md`, 2026-11-28).
+
+### P-024 — Rojo encerrado por falta de memória e Studio reaberto sem o código não salvo
+- **Sintoma:** o `rojo serve` foi encerrado por falta de memória. Ao reabrir o Studio, o código que estava só no Studio não estava mais lá.
+- **Causa:** o processo do Rojo caiu, e o lugar aberto no Studio não foi salvo.
+- **Solução:** reconectar o plugin do Rojo (botão Connect). O lugar não é salvo de propósito: o repositório é a fonte, e o Rojo recria os scripts.
+- **Como evitar:** conferir a conexão do Rojo antes de cada teste (ver P-015). Não guardar código só no Studio. Manter memória livre durante as sessões de teste.
+
 ## Aprendizados
 - O repositório começou sem commits. Fazer o primeiro commit antes de depender do histórico Git para revisar mudanças.
 - Versões de dependências devem ser verificadas nas fontes oficiais (índice do Wally, releases do GitHub) e registradas com hash.

@@ -31,7 +31,9 @@ export type Objective = {
 	Key: string?, -- estatística (Stat), área (Expansion) ou estrutura (Structure)
 	Target: number,
 	Reward: Cost,
-	Guide: "Tree" | "Site" | "Producer" | "Rock" | "Market" | "Expansion" | "Stage", -- alvo do feixe-guia no cliente
+	-- Alvo do feixe-guia no cliente. Boat = píer da própria ilha; Commerce/Wild = regiões compartilhadas;
+	-- Home = a própria ilha.
+	Guide: "Tree" | "Site" | "Producer" | "Rock" | "Market" | "Expansion" | "Stage" | "Boat" | "Commerce" | "Wild" | "Copper" | "Home",
 	GuideKey: string?, -- estrutura alvo quando Guide = Producer (padrão: Sawmill)
 }
 
@@ -45,12 +47,15 @@ local Economy = {
 		Wood = { Name = "Madeira", Order = 2 },
 		Stone = { Name = "Pedra", Order = 3 },
 		Planks = { Name = "Tábuas", Order = 4 }, -- material processado (Carpintaria: 2 madeira → 1 tábua)
+		Copper = { Name = "Cobre", Order = 5 }, -- só na Ilha selvagem; sem venda nem uso ainda (uso futuro)
 	},
 
 	-- Recursos coletáveis à mão (palmeiras e rochas da ilha).
 	Nodes = {
 		Tree = { ResourceId = "Wood", Amount = 2, CooldownSeconds = 6, ReachStuds = 14 },
 		Rock = { ResourceId = "Stone", Amount = 2, CooldownSeconds = 12, ReachStuds = 14 },
+		-- Veios compartilhados da Ilha selvagem: o tempo de recuperação é por jogador.
+		Copper = { ResourceId = "Copper", Amount = 1, CooldownSeconds = 8, ReachStuds = 14 },
 	},
 
 	-- Mercado no píer: venda de recursos por moedas.
@@ -78,6 +83,19 @@ local Economy = {
 	},
 
 	-- Estágios da ilha. O estágio 2 é liberado pelo jogador (botão) quando os requisitos são cumpridos.
+	-- Barcos. O barco comprado fica salvo (Boats); a posição não é salva: ele aparece no píer.
+	Boats = {
+		Skiff = {
+			Name = "Barco",
+			Price = { Wood = 60, Planks = 20, Coins = 150 } :: Cost,
+			RequiredStage = 2, -- Ilha produtiva
+			MaxSpeed = 36, -- studs/s
+			Acceleration = 14, -- studs/s²
+			TurnSpeed = 1.5, -- rad/s em velocidade máxima
+			RecoverCooldownSeconds = 5,
+		},
+	},
+
 	Stages = {
 		{ Name = "Ilha inicial" },
 		{
@@ -148,6 +166,11 @@ local Economy = {
 		{ Id = "MakePlanks", Text = "Abasteça a Carpintaria e produza 5 tábuas", Kind = "Stat", Key = "PlanksProduced", Target = 5, Reward = { Wood = 10 }, Guide = "Producer", GuideKey = "Workshop" },
 		{ Id = "DeliverOrder", Text = "Entregue um pedido no mercado do píer", Kind = "Stat", Key = "OrdersDelivered", Target = 1, Reward = { Stone = 5 }, Guide = "Market" },
 		{ Id = "ProductiveIsland", Text = "Torne-se uma Ilha produtiva", Kind = "Stage", Target = 2, Reward = { Coins = 50 }, Guide = "Stage" },
+		{ Id = "BuildBoat", Text = "Construa seu barco no píer", Kind = "Stat", Key = "BoatsBought", Target = 1, Reward = { Planks = 5 }, Guide = "Boat" },
+		{ Id = "SailCommerce", Text = "Navegue até a Ilha comercial", Kind = "Stat", Key = "VisitedCommerce", Target = 1, Reward = { Coins = 30 }, Guide = "Commerce" },
+		{ Id = "DiscoverWild", Text = "Descubra a Ilha selvagem", Kind = "Stat", Key = "VisitedWild", Target = 1, Reward = { Coins = 30 }, Guide = "Wild" },
+		{ Id = "CollectCopper", Text = "Colete 4 de cobre nos veios da Ilha selvagem", Kind = "Stat", Key = "CopperCollected", Target = 4, Reward = { Stone = 10 }, Guide = "Copper" },
+		{ Id = "ReturnHome", Text = "Volte para a sua ilha", Kind = "Stat", Key = "ReturnedHome", Target = 1, Reward = { Coins = 40 }, Guide = "Home" },
 	} :: { Objective },
 }
 

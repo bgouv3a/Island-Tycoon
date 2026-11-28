@@ -181,6 +181,7 @@ function DataService.Init()
 		Inputs = {},
 		Orders = {},
 		Stage = 1,
+		Boats = {},
 	})
 
 	local requested = Workspace:GetAttribute(Persistence.StudioFreshProfileAttribute)

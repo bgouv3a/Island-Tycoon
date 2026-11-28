@@ -118,15 +118,17 @@ local function findNode(nodeId: string): BasePart?
 	if cached ~= nil and cached.Parent ~= nil then
 		return cached
 	end
-	local islands = Workspace:FindFirstChild("Islands")
-	if islands == nil then
-		return nil
-	end
-	for _, descendant in islands:GetDescendants() do
-		if descendant:IsA("BasePart") then
-			local id = descendant:GetAttribute("NodeId")
-			if type(id) == "string" then
-				nodes[id] = descendant
+	-- Nós das ilhas e veios compartilhados das regiões (Ilha selvagem).
+	for _, containerName in { "Islands", "Regions" } do
+		local container = Workspace:FindFirstChild(containerName)
+		if container ~= nil then
+			for _, descendant in container:GetDescendants() do
+				if descendant:IsA("BasePart") then
+					local id = descendant:GetAttribute("NodeId")
+					if type(id) == "string" then
+						nodes[id] = descendant
+					end
+				end
 			end
 		end
 	end
@@ -197,9 +199,19 @@ local function onResourcesChanged(resources: any)
 end
 
 local function playCollect(node: BasePart, amount: number, resourceId: string, cooldown: number)
-	local isTree = node:GetAttribute("NodeKind") ~= "Rock"
-	Popup.Show(node, `+{amount} {Format.Name(resourceId)}`, if isTree then nil else Palette.RockLight)
-	if isTree then
+	local kind = node:GetAttribute("NodeKind")
+	local isTree = kind ~= "Rock" and kind ~= "Copper"
+	local isCopper = kind == "Copper"
+	Popup.Show(
+		node,
+		`+{amount} {Format.Name(resourceId)}`,
+		if isTree then nil elseif isCopper then Palette.CopperVein else Palette.RockLight
+	)
+	if isCopper then
+		-- Veio compartilhado: a aparência não some; a contagem é só do jogador local.
+		Effects.Burst(node.Position + Vector3.new(0, 2, 0), Palette.CopperVein, 14, "Chips")
+		Effects.Burst(node.Position + Vector3.new(0, 1, 0), Palette.CopperRockLight, 8, "Chips")
+	elseif isTree then
 		Effects.Burst(node.Position + Vector3.new(0, 8, 0), Palette.LeafLight, 14, "Chips")
 		Effects.Burst(node.Position + Vector3.new(0, 2, 0), Palette.Trunk, 10, "Chips")
 	else

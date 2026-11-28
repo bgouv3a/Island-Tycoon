@@ -224,6 +224,12 @@ function Theme.ResourceIcon(parent: GuiObject, resourceId: string): Frame
 		Theme.Stroke(big, Palette.RockDark, 2)
 		local small = piece(UDim2.fromScale(0.68, 0.4), UDim2.fromScale(0.38, 0.32), Palette.RockLight, UDim.new(0.3, 0), 12)
 		Theme.Stroke(small, Palette.RockDark, 2)
+	elseif resourceId == "Copper" then
+		-- Dois lingotes de cobre empilhados.
+		local lower = piece(UDim2.fromScale(0.5, 0.64), UDim2.fromScale(0.74, 0.3), Palette.Copper, UDim.new(0.25, 0), 0)
+		Theme.Stroke(lower, Palette.CopperRockDark, 1.5)
+		local upper = piece(UDim2.fromScale(0.46, 0.34), UDim2.fromScale(0.6, 0.28), Palette.CopperVein, UDim.new(0.25, 0), -6)
+		Theme.Stroke(upper, Palette.CopperRockDark, 1.5)
 	elseif resourceId == "Planks" then
 		-- Pilha de três tábuas, a do meio deslocada.
 		local colors = { Palette.PlankDark, Palette.Plank, Palette.PlankLight }

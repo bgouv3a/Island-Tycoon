@@ -17,7 +17,7 @@ local Persistence = {
 	-- e não lê nem grava nenhum DataStore. Serve para testar a experiência de jogador novo.
 	StudioFreshProfileAttribute = "FreshProfile",
 
-	SchemaVersion = 6,
+	SchemaVersion = 7,
 }
 
 return Persistence

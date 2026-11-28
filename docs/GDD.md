@@ -21,11 +21,11 @@ Coletar recursos → Processar/vender → Comprar ou construir → Automatizar �
 | Sistema | Fase | Descrição resumida |
 |---|---|---|
 | Base técnica (bootstrap, persistência, rede, validação) | 1 | Sem gameplay visível |
-| Recursos e coleta | 2 | Nós de recursos no mundo que reaparecem após um tempo |
+| Recursos e coleta | 2 | Nós de recursos no mundo que reaparecem após um tempo. **Provisório (2026-11-28):** cobre coletável nos veios da Ilha selvagem, sem venda nem uso ainda (D-051) |
 | Inventário | 2 | Itens do jogador, com limite e validação no servidor |
 | Economia | 2 | Moedas ganhas e gastas, validadas no servidor. **Provisória (2026-11-27):** Pedra, moedas, mercado no píer, melhorias da Serraria, primeira expansão, objetivos iniciais, cadeias produtivas (Pedreira, Carpintaria e tábuas), pedidos comerciais e estágio 2 (Ilha produtiva). Valores em D-034 e D-042 (sujeitos a balanceamento) |
 | Construção | 3 | Colocação de estruturas na ilha, com regras de espaço e custo |
-| Ilhas | 3 | Um lote por jogador, com área delimitada |
+| Ilhas | 3 | Um lote por jogador, com área delimitada. **Provisório (2026-11-28):** arquipélago com Ilha comercial e Ilha selvagem, compartilhadas (D-050), e barco para navegar entre elas (D-048) |
 | Automação | 4 | Máquinas que produzem itens em intervalos próprios. Começou antecipadamente com a Serraria (D-031), seguida por Pedreira e Carpintaria (D-041, D-042) |
 | Progressão | 5 | Desbloqueios ligados a metas de coleta, construção e automação. Estágio 2 (Ilha produtiva) antecipado como provisório (D-044) |
 | Social | 6 | Visitar ilhas de outros jogadores |

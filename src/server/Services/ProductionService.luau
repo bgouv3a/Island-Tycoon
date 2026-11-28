@@ -102,21 +102,18 @@ local function publish(model: Model, stored: number, input: number, rule: Produc
 		model:SetAttribute("Level", level)
 		Models.ApplyLevel(model, level)
 	end
-	local part = outputPart(model)
-	local prompt = if part ~= nil then part:FindFirstChild("HarvestPrompt") else nil
-	if prompt ~= nil and prompt:IsA("ProximityPrompt") then
-		prompt.Enabled = stored > 0
-		prompt.ActionText = `Recolher {stored} de {Economy.Resources[rule.ResourceId].Name}`
-	end
-	local hopper = model:FindFirstChild("Input", true)
-	local supply = if hopper ~= nil then hopper:FindFirstChild("SupplyPrompt") else nil
-	if supply ~= nil and supply:IsA("ProximityPrompt") and rule.InputCapacity ~= nil then
-		supply.Enabled = input < rule.InputCapacity
-	end
+	-- Prompt único da máquina: o texto resume a ação mais útil agora; o painel do cliente
+	-- oferece recolher, abastecer e melhorar.
 	local base = model.PrimaryPart
-	local upgrade = if base ~= nil then base:FindFirstChild("UpgradePrompt") else nil
-	if upgrade ~= nil and upgrade:IsA("ProximityPrompt") then
-		upgrade.ActionText = if level >= maxLevel then "Nível máximo" else `Melhorar (nível {level + 1})`
+	local prompt = if base ~= nil then base:FindFirstChild("MachinePrompt") else nil
+	if prompt ~= nil and prompt:IsA("ProximityPrompt") then
+		if stored > 0 then
+			prompt.ActionText = `Recolher {stored} · Gerenciar`
+		elseif rule.InputId ~= nil and input < (rule.InputAmount or 0) then
+			prompt.ActionText = "Abastecer · Gerenciar"
+		else
+			prompt.ActionText = "Gerenciar"
+		end
 	end
 end
 
@@ -155,30 +152,12 @@ local function onPlaced(slot: number, siteId: string, structureId: string, model
 	model:SetAttribute("Producer", structureId)
 	local name = Gameplay.Build.Structures[structureId].Name
 
-	local part = outputPart(model)
-	if part ~= nil and part:FindFirstChild("HarvestPrompt") == nil then
-		local prompt = addPrompt(part, "HarvestPrompt", name, siteId)
-		prompt.ActionText = "Recolher"
-		prompt.Enabled = false
-	end
-	-- Melhoria: o prompt só abre o painel no cliente; a compra é o pedido UpgradeProducer.
+	-- Um único prompt por máquina (na base). Coleta, abastecimento e melhoria são pedidos
+	-- separados (HarvestProduction, SupplyProducer, UpgradeProducer), feitos pelo painel do cliente.
 	local base = model.PrimaryPart
-	if base ~= nil and base:FindFirstChild("UpgradePrompt") == nil then
-		local prompt = addPrompt(base, "UpgradePrompt", name, siteId)
-		prompt.ActionText = "Melhorar"
-		prompt.KeyboardKeyCode = Enum.KeyCode.F
-		prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
-		prompt.UIOffset = Vector2.new(0, 72)
-	end
-
-	-- Abastecimento: o prompt abre o painel no cliente; o pedido é SupplyProducer.
-	local hopper = model:FindFirstChild("Input", true)
-	if producer.Input ~= nil and hopper ~= nil and hopper:IsA("BasePart") and hopper:FindFirstChild("SupplyPrompt") == nil then
-		local prompt = addPrompt(hopper, "SupplyPrompt", name, siteId)
-		prompt.ActionText = `Abastecer com {Economy.Resources[producer.Input.ResourceId].Name}`
-		prompt.KeyboardKeyCode = Enum.KeyCode.G
-		prompt.GamepadKeyCode = Enum.KeyCode.ButtonX
-		prompt.UIOffset = Vector2.new(0, -72)
+	if base ~= nil and base:FindFirstChild("MachinePrompt") == nil then
+		local prompt = addPrompt(base, "MachinePrompt", name, siteId)
+		prompt.ActionText = "Gerenciar"
 	end
 
 	publish(model, 0, 0, Upgrade.RuleFor(producer, 1), 1, #producer.Levels)
@@ -313,7 +292,11 @@ local function handleHarvest(player: Player, siteId: string)
 		OwnerSlot = slot,
 		TargetSlot = slot or -1, -- o ponto sempre é da ilha do próprio jogador
 		SiteId = siteId,
-		Distance = playerDistance(player, if model ~= nil then outputPart(model) else nil),
+		-- O painel abre pelo prompt na base: vale a menor distância (base ou caixote de saída).
+		Distance = math.min(
+			playerDistance(player, if model ~= nil then outputPart(model) else nil),
+			playerDistance(player, if model ~= nil then model.PrimaryPart else nil)
+		),
 		Reach = Gameplay.Production.ReachStuds,
 	}
 
@@ -365,7 +348,10 @@ local function handleSupply(player: Player, siteId: string, amount: number)
 		TargetSlot = slot or -1,
 		SiteId = siteId,
 		Amount = amount,
-		Distance = playerDistance(player, if hopper ~= nil and hopper:IsA("BasePart") then hopper else nil),
+		Distance = math.min(
+			playerDistance(player, if hopper ~= nil and hopper:IsA("BasePart") then hopper else nil),
+			playerDistance(player, if model ~= nil then model.PrimaryPart else nil)
+		),
 		Reach = Gameplay.Production.ReachStuds,
 	}
 
