@@ -12,6 +12,10 @@
 	- v6: adiciona o estoque de entrada das máquinas que processam (Inputs), os pedidos comerciais
 	  (Orders, preenchidos pelo MarketService na primeira carga) e o estágio da ilha (Stage = 1).
 	- v7: adiciona os barcos comprados (Boats). Dados antigos recebem nenhum barco.
+	- v8 (Gameplay 2.0): adiciona as reconstruções (Projects). Quem já construiu algo já tinha o píer
+	  e o mercado improvisado (pier); quem tinha a Enseada Leste ou o antigo estágio 2 já tinha também
+	  caminhos, jardim e mercado (trail, garden, market). O antigo estágio 2 vira o novo estágio 3.
+	  Objective volta a 0: a lista mudou e o servidor recalcula em silêncio (sem recompensas).
 ]]
 
 -- Alvo do primeiro objetivo (Config/Economy.Objectives[1]); repetido aqui para a migração não
@@ -67,6 +71,26 @@ local MIGRATIONS: { [number]: Migration } = {
 		if type(data.Boats) ~= "table" then
 			data.Boats = {}
 		end
+	end,
+	[8] = function(data: { [string]: any })
+		if type(data.Projects) ~= "table" then
+			data.Projects = {}
+		end
+		local built = type(data.Buildings) == "table" and next(data.Buildings) ~= nil
+		local expanded = type(data.Expansions) == "table" and data.Expansions.E1 == true
+		local oldStage = if type(data.Stage) == "number" then data.Stage else 1
+		if built or expanded or oldStage >= 2 then
+			data.Projects.pier = true
+		end
+		if expanded or oldStage >= 2 then
+			data.Projects.trail = true
+			data.Projects.garden = true
+			data.Projects.market = true
+		end
+		if oldStage >= 2 then
+			data.Stage = 3
+		end
+		data.Objective = 0
 	end,
 }
 

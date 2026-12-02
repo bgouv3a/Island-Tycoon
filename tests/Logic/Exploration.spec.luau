@@ -52,10 +52,10 @@ return function()
 			expect(data.Boats).to.equal(nil)
 		end)
 
-		it("o barco da configuração custa madeira, tábuas e moedas e exige o estágio 2", function()
+		it("o barco da configuração custa madeira, tábuas e moedas e exige a Vila tropical", function()
 			local skiff = Economy.Boats.Skiff
 			expect(skiff.Price.Wood ~= nil and skiff.Price.Planks ~= nil and skiff.Price.Coins ~= nil).to.equal(true)
-			expect(skiff.RequiredStage).to.equal(2)
+			expect(skiff.RequiredStage).to.equal(3)
 		end)
 	end)
 

@@ -14,6 +14,7 @@ local Market = {}
 
 export type Config = {
 	CurrencyId: string,
+	RequiredProject: string?, -- reconstrução que abre o mercado (ex.: "pier")
 	MaxLot: number,
 	Prices: { [string]: number },
 }
@@ -27,7 +28,7 @@ export type SellRequest = {
 	Reach: number,
 }
 
-export type Result = "Ok" | "NoIsland" | "NotOwner" | "NotSellable" | "InvalidAmount" | "OutOfReach" | "Insufficient" | "Invalid"
+export type Result = "Closed" | "Ok" | "NoIsland" | "NotOwner" | "NotSellable" | "InvalidAmount" | "OutOfReach" | "Insufficient" | "Invalid"
 
 function Market.Sell(data: { [string]: any }, request: SellRequest, config: Config): (Result, number)
 	if request.OwnerSlot == nil then
@@ -35,6 +36,12 @@ function Market.Sell(data: { [string]: any }, request: SellRequest, config: Conf
 	end
 	if request.OwnerSlot ~= request.TargetSlot then
 		return "NotOwner", 0
+	end
+	if config.RequiredProject ~= nil then
+		local projects = data.Projects
+		if type(projects) ~= "table" or projects[config.RequiredProject] ~= true then
+			return "Closed", 0
+		end
 	end
 	local price = config.Prices[request.ResourceId]
 	if type(price) ~= "number" or request.ResourceId == config.CurrencyId then

@@ -29,6 +29,7 @@ local DataService = require(script.Parent.DataService)
 local NetService = require(script.Parent.NetService)
 local Environment = require(script.Parent.Parent.World.Environment)
 local IslandDecor = require(script.Parent.Parent.World.IslandDecor)
+local ProgressVisuals = require(script.Parent.Parent.World.ProgressVisuals)
 local NatureLibrary = require(script.Parent.Parent.World.NatureLibrary)
 
 type NodeKind = "Tree" | "Rock" | "Copper"
@@ -59,26 +60,21 @@ type ExpansionState = {
 -- Palmeiras dentro da ilha (X, Z), relativas ao centro: no fundo e nas laterais, longe da
 -- clareira de construção. A altura vem do terreno. A ordem define os identificadores (S1T1...).
 local TREE_OFFSETS: { Vector2 } = {
-	Vector2.new(-22, -14),
-	Vector2.new(-11, -23),
-	Vector2.new(3, -25),
-	Vector2.new(17, -21),
-	Vector2.new(25, -13),
-	Vector2.new(-27, 8),
+	-- Gameplay 2.0: ilha inicial com 3 palmeiras nas bordas (docs/gameplay-2.0.md).
+	Vector2.new(-27, 20),
+	Vector2.new(28, 18),
+	Vector2.new(-10, -38),
 }
--- Rochas coletáveis da ilha principal (S1R1...), na borda da clareira e nas praias laterais.
-local ROCK_OFFSETS: { Vector2 } = {
-	Vector2.new(-3, -19),
-	Vector2.new(29, 6),
-	Vector2.new(-31, -6),
-}
+-- Rochas coletáveis da ilha principal: nenhuma. A pedra aparece com a Enseada Leste.
+local ROCK_OFFSETS: { Vector2 } = {}
 -- Nós de cada expansão (S1E1T1, S1E1R1...).
 local EXPANSION_NODES: { [string]: { NodeSpot } } = {
 	E1 = {
-		{ Kind = "Tree", Offset = Vector2.new(51, 4) },
-		{ Kind = "Tree", Offset = Vector2.new(73, 2) },
-		{ Kind = "Rock", Offset = Vector2.new(60, -18) },
-		{ Kind = "Rock", Offset = Vector2.new(75, -6) },
+		{ Kind = "Tree", Offset = Vector2.new(74, 10) },
+		{ Kind = "Tree", Offset = Vector2.new(102, 4) },
+		{ Kind = "Rock", Offset = Vector2.new(76, -24) },
+		{ Kind = "Rock", Offset = Vector2.new(98, -24) },
+		{ Kind = "Rock", Offset = Vector2.new(110, -6) },
 	},
 }
 -- Variações de palmeira da biblioteca de natureza (Shared/Art/NatureAssets).
@@ -87,7 +83,7 @@ local NODE_LETTER: { [NodeKind]: string } = { Tree = "T", Rock = "R", Copper = "
 local NODE_NAMES: { [NodeKind]: string } = { Tree = "Palmeira", Rock = "Rocha", Copper = "Veio de cobre" }
 
 local MAX_NODE_ID_LENGTH = 32
-local OCEAN_MARGIN = 320 -- água além das ilhas da borda, em studs
+local OCEAN_MARGIN = 420 -- água além das ilhas da borda (inclui as regiões compartilhadas), em studs
 local RISE_STEP_SECONDS = 0.35 -- intervalo entre as etapas da subida da área nova
 
 local allocator = IslandAllocator.new(Gameplay.Islands.MaxPerServer)
@@ -99,6 +95,7 @@ local markets: { [number]: BasePart } = {}
 local signs: { [number]: { [string]: Model } } = {} -- slot → expansão → placa e boias
 local expansions: { [number]: { [string]: ExpansionState } } = {}
 local nodes: { [string]: Node } = {}
+local projectPoints: { [number]: { [string]: BasePart } } = {} -- slot → reconstruções disponíveis
 local nodesBySlot: { [number]: { Node } } = {}
 local collectedRemote: RemoteEvent? = nil
 local changedRemote: RemoteEvent? = nil
@@ -261,40 +258,6 @@ local function setTeaserVisible(slot: number, area: string, visible: boolean)
 	holder:SetAttribute("Unlocked", not visible)
 end
 
-local function buildMarket(slot: number, origin: Vector3, model: Model)
-	local offset = Gameplay.Market.Offset
-	local x, z = origin.X + offset.X, origin.Z + offset.Y
-	local y = Environment.GroundY(x, z, origin.Y)
-	-- Balcão de frente para o caminho do píer (x = 0).
-	local cframe = CFrame.lookAt(Vector3.new(x, y, z), Vector3.new(origin.X, y, z))
-	-- Barraca do mercado: modelo da biblioteca (balcão "Counter") ou o antigo, como reserva.
-	local stall: Model, counter: BasePart
-	local libStall = NatureLibrary.Spawn("mercado", cframe)
-	local libCounter = if libStall ~= nil then libStall:FindFirstChild("Counter") else nil
-	if libStall ~= nil and libCounter ~= nil and libCounter:IsA("BasePart") then
-		stall, counter = libStall, libCounter
-	else
-		if libStall ~= nil then
-			libStall:Destroy()
-		end
-		stall, counter = Models.MarketStall(cframe)
-	end
-	counter:SetAttribute("Market", true)
-	counter:SetAttribute("IslandSlot", slot)
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "SellPrompt"
-	prompt.ObjectText = "Mercado do píer"
-	prompt.ActionText = "Vender recursos"
-	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = Economy.Market.ReachStuds
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = counter
-
-	stall.Parent = model
-	markets[slot] = counter
-end
-
 local function buildIsland(slot: number, parent: Folder)
 	-- Altura real do chão na clareira (o Terrain arredonda a superfície).
 	local grid = originFor(slot)
@@ -322,8 +285,9 @@ local function buildIsland(slot: number, parent: Folder)
 	end
 	nodesBySlot[slot] = list
 
-	buildMarket(slot, origin, model)
 	buildExpansionTeasers(slot, origin, model)
+	-- Ilha sem dono: abandonada (píer quebrado, sem mercado).
+	ProgressVisuals.Apply(slot, origin, model, nil)
 
 	model.Parent = parent
 end
@@ -475,6 +439,14 @@ local function onPlayerRemoving(player: Player)
 	for area in expansions[slot] or {} do
 		lockExpansion(slot, area)
 	end
+	-- A ilha volta a ficar abandonada para o próximo dono.
+	local origin = origins[slot]
+	local islandModel = models[slot]
+	markets[slot] = nil
+	projectPoints[slot] = nil
+	if origin ~= nil and islandModel ~= nil then
+		ProgressVisuals.Apply(slot, origin, islandModel, nil)
+	end
 	local model = models[slot]
 	if model ~= nil then
 		model:SetAttribute("OwnerUserId", nil)
@@ -566,6 +538,50 @@ end
 
 function IslandService.GetIsland(slot: number): Model?
 	return models[slot]
+end
+
+-- Atualiza o visual de progresso da ilha do jogador (píer, mercado, caminhos, jardim, pontos de
+-- reconstrução) e a placa de expansão (só a partir do Acampamento). Chamado ao carregar o perfil,
+-- ao concluir uma reconstrução e ao mudar de estágio.
+function IslandService.RefreshProgress(player: Player)
+	local slot = IslandAllocator.GetSlot(allocator, player.UserId)
+	local origin = if slot ~= nil then origins[slot] else nil
+	local model = if slot ~= nil then models[slot] else nil
+	if slot == nil or origin == nil or model == nil then
+		return
+	end
+	local state = DataService.Read(player, function(data)
+		local projects: { [string]: boolean } = {}
+		if type(data.Projects) == "table" then
+			for id, done in data.Projects do
+				projects[id] = done == true
+			end
+		end
+		return { Projects = projects, Stage = if type(data.Stage) == "number" then data.Stage else 1 }
+	end)
+	if state == nil then
+		return
+	end
+	local result = ProgressVisuals.Apply(slot, origin, model, state)
+	markets[slot] = result.Market
+	projectPoints[slot] = result.ProjectPoints
+	-- Placa de expansão: a compra só existe a partir do estágio 2.
+	for area, holder in signs[slot] or {} do
+		local stateArea = expansions[slot] and expansions[slot][area]
+		if stateArea ~= nil and not stateArea.Unlocked then
+			for _, descendant in holder:GetDescendants() do
+				if descendant:IsA("ProximityPrompt") then
+					descendant.Enabled = state.Stage >= 2
+				end
+			end
+		end
+	end
+end
+
+-- Peça do ponto de reconstrução disponível na ilha (mede o alcance do pedido), ou nil.
+function IslandService.GetProjectPoint(slot: number, projectId: string): BasePart?
+	local points = projectPoints[slot]
+	return if points ~= nil then points[projectId] else nil
 end
 
 -- Balcão do mercado da ilha (mede o alcance da venda).
@@ -699,6 +715,7 @@ function IslandService.Init()
 	})
 
 	DataService.OnLoaded(sendSnapshot)
+	-- O visual de progresso é montado pelo ObjectiveService, depois da migração e do estágio.
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	Players.PlayerRemoving:Connect(onPlayerRemoving)
 	for _, player in Players:GetPlayers() do

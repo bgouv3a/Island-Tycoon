@@ -308,12 +308,12 @@ local function buildHudButton()
 	gui.Name = "BoatHudButton"
 	gui.ResetOnSpawn = false
 	gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
-	-- Lateral direita, logo abaixo do cartão de objetivos.
+	-- Lateral direita, abaixo do cartão de objetivos, à esquerda do botão "Ilhas".
 	local button = Theme.Button(gui, "Barco", Palette.UiAccent, Palette.UiAccentDark)
 	button.Name = "Boat"
 	button.AnchorPoint = Vector2.new(1, 0)
-	button.Position = UDim2.new(1, -12, 0.36, 82)
-	button.Size = UDim2.fromOffset(92, 32)
+	button.Position = UDim2.new(1, -112, 0.36, 82)
+	button.Size = UDim2.fromOffset(92, 36)
 	button.Visible = false
 	button.Activated:Connect(call)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")

@@ -55,7 +55,7 @@ Regras de dependência:
 - `Logic` não acessa serviços do Roblox, para que os testes rodem sem o jogo.
 
 ## 3. Bootstrap
-- **Servidor** (`src/server/init.server.luau`): ordem `NetService` → `DataService` → `IslandService` → `BuildService` → `ProductionService` → `RegionService` → `MarketService` → `BoatService` → `ExpansionService` → `ObjectiveService`. Novos serviços entram aqui, e não em outros scripts.
+- **Servidor** (`src/server/init.server.luau`): ordem `NetService` → `DataService` → `IslandService` → `BuildService` → `ProductionService` → `RegionService` → `MarketService` → `BoatService` → `ProjectService` → `VisitService` → `ExpansionService` → `ObjectiveService`. Novos serviços entram aqui, e não em outros scripts.
 - **Cliente** (`src/client/init.client.luau`): inicia `InputModeController`.
 
 ## 4. Serviços do servidor
@@ -95,7 +95,7 @@ Os remotes ficam em `ReplicatedStorage/Remotes`, criados pelo servidor.
 Remotes de saída (servidor → cliente) são criados por `NetService.CreateOutgoing` (D-025).
 
 ### 4.2b IslandService (Fase 2, primeiro ciclo jogável)
-- Cria 8 ilhas (`Workspace/Islands`, limite em `Config/Gameplay`). Cada ilha tem 4 árvores com `ProximityPrompt`.
+- Cria 8 ilhas (`Workspace/Islands`, limite em `Config/Gameplay`). Cada ilha tem 3 palmeiras coletáveis com `ProximityPrompt` (Gameplay 2.0; pedra só na Enseada Leste).
 - Ao entrar, o jogador recebe a primeira ilha livre (`Logic/IslandAllocator`); ao sair, a ilha é liberada e as árvores reiniciadas. Sem ilha livre, o jogador é desconectado com aviso.
 - Coleta (`CollectResource`, via `NetService`): o servidor valida o ID, o dono da ilha, o cooldown e o alcance (`Logic/Collect`), depois soma o saldo com `DataService.Mutate` (`Logic/ResourceLedger`).
 - O servidor envia `ResourcesChanged` (saldo) e `ResourceCollected(nodeId, amount, resourceId, cooldown)` (confirmação para o efeito visual). `RequestResources` pede o saldo inicial.
@@ -160,6 +160,15 @@ Remotes de saída (servidor → cliente) são criados por `NetService.CreateOutg
   - `Client/UI/PanelState`: estado dos painéis.
 - Pedidos ao servidor continuam separados e validados. O cliente só envia intenções.
 
+### 4.2i Gameplay 2.0: reconstruções, estágios e visitas (2026-12-02, D-060 a D-064)
+Números e regras em `docs/gameplay-2.0.md`.
+- **`ProjectService` e `Logic/Projects`:** reconstruções únicas (`pier`, `trail`, `garden`, `market`). `BuildProject(projectId)` responde com `ProjectResult`. Custo, estágio e pagamento são decididos por `Projects.Apply` numa única `DataService.Mutate`. Persistidas em `Projects` (`id → true`).
+- **Estágios (`Logic/Stages`, D-061):** avançam automaticamente no servidor. Estágios 4 e 5 são planejados e ainda não liberam nada.
+- **`World/ProgressVisuals`:** monta o visual da ilha (píer, caminhos, jardim e balcão do mercado) a partir de `Projects` e `Stage`. Usado por `IslandService` ao criar e ao restaurar a ilha. Não guarda estado próprio.
+- **`VisitService`:** `VisitIsland(userId)` leva o personagem à chegada da ilha de outro jogador presente. `ReturnHome()` volta à chegada da própria ilha. Respostas em `VisitResult`. Intervalo mínimo de 3 s. O visitante não ganha permissões na ilha alheia (D-064).
+- **Cliente:** `Client/Project/ProjectController` (botão "Reconstruir"), `Client/Visit/VisitController` (painel "Ilhas") e `Client/State/ClientState`. Só enviam intenções.
+- **Schema 8:** `Projects = {}`, com migração v7 → v8 em `Logic/PlayerMigrations`. Nada é removido.
+
 ### 4.3 Serviços previstos (fases seguintes, sem implementação ainda)
 | Serviço | Fase | Responsabilidade |
 |---|---|---|
@@ -193,11 +202,12 @@ Remotes de saída (servidor → cliente) são criados por `NetService.CreateOutg
 ## 8. Persistência — resumo
 - Uma chave por jogador: `Player_<UserId>`, em um DataStore por ambiente.
 - Lock de sessão, salvamento automático pelo ProfileStore, `EndSession` ao sair e salvamento no fechamento do servidor.
-- Versão do schema em `PlayerData.SchemaVersion` (atual: 7; v2 adicionou `Resources`, ver D-024; v3 adicionou `Buildings`, ver D-026; v4 adicionou `Storage` (ponto → quantidade), ver D-031; v5 adicionou `Levels` (nível por ponto), `Expansions`, `Stats` (estatísticas para objetivos) e `Objective` (objetivos concluídos), ver D-036; v6 adicionou `Inputs`, `Orders` e `Stage`, ver D-041 a D-045; migrações em `Logic/PlayerMigrations`). Mudar o schema exige: incrementar `Persistence.SchemaVersion`, registrar a migração em `DataService` (`MIGRATIONS`) e adicionar teste em `tests/Logic`.
+- Versão do schema em `PlayerData.SchemaVersion` (atual: 8; v8 adicionou `Projects` (reconstruções, Gameplay 2.0, D-062); v7 adicionou `Boats` (D-048); v2 adicionou `Resources`, ver D-024; v3 adicionou `Buildings`, ver D-026; v4 adicionou `Storage` (ponto → quantidade), ver D-031; v5 adicionou `Levels` (nível por ponto), `Expansions`, `Stats` (estatísticas para objetivos) e `Objective` (objetivos concluídos), ver D-036; v6 adicionou `Inputs`, `Orders` e `Stage`, ver D-041 a D-045; migrações em `Logic/PlayerMigrations`). Mudar o schema exige: incrementar `Persistence.SchemaVersion`, registrar a migração em `DataService` (`MIGRATIONS`) e adicionar teste em `tests/Logic`.
 
 ## 9. Ilhas — decisão aprovada (D-006)
 - **Lotes individuais no mesmo servidor.** Cada jogador tem uma ilha própria dentro do mapa compartilhado.
-- Visitas e interações entre jogadores ficam previstas na arquitetura, sem implementação antes da Fase 6.
+- Espaçamento da grade de ilhas: 320 studs (D-063). Extensão e zonas de cada ilha em `docs/gameplay-2.0.md`.
+- Visitas simples entre ilhas (`VisitService`, D-064) já existem no Gameplay 2.0. Interações sociais além disso continuam na Fase 6.
 - O limite de jogadores por servidor é **definido por testes de desempenho**. Por isso, o código não assume um número fixo: limites vêm de `Config`.
 - `StreamingEnabled` será avaliado na Fase 3, com o layout real das ilhas.
 

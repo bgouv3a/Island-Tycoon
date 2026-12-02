@@ -27,13 +27,13 @@ export type OrderTemplate = { Id: string, Name: string, Needs: Cost, Reward: num
 export type Objective = {
 	Id: string,
 	Text: string,
-	Kind: "Stat" | "Buildings" | "Producers" | "Level" | "Expansion" | "Structure" | "Stage",
+	Kind: "Stat" | "Buildings" | "Producers" | "Level" | "Expansion" | "Structure" | "Stage" | "Project",
 	Key: string?, -- estatística (Stat), área (Expansion) ou estrutura (Structure)
 	Target: number,
 	Reward: Cost,
 	-- Alvo do feixe-guia no cliente. Boat = píer da própria ilha; Commerce/Wild = regiões compartilhadas;
 	-- Home = a própria ilha.
-	Guide: "Tree" | "Site" | "Producer" | "Rock" | "Market" | "Expansion" | "Stage" | "Boat" | "Commerce" | "Wild" | "Copper" | "Home",
+	Guide: "Tree" | "Site" | "Producer" | "Rock" | "Market" | "Expansion" | "Stage" | "Boat" | "Commerce" | "Wild" | "Copper" | "Home" | "Project",
 	GuideKey: string?, -- estrutura alvo quando Guide = Producer (padrão: Sawmill)
 }
 
@@ -88,7 +88,7 @@ local Economy = {
 		Skiff = {
 			Name = "Barco",
 			Price = { Wood = 60, Planks = 20, Coins = 150 } :: Cost,
-			RequiredStage = 2, -- Ilha produtiva
+			RequiredStage = 3, -- Vila tropical
 			MaxSpeed = 36, -- studs/s
 			Acceleration = 14, -- studs/s²
 			TurnSpeed = 1.5, -- rad/s em velocidade máxima
@@ -96,30 +96,50 @@ local Economy = {
 		},
 	},
 
+	-- Estágios da ilha (Gameplay 2.0). O servidor avança sozinho quando os requisitos são cumpridos.
+	-- Estágios com Planned = true são a continuação planejada (ainda sem requisitos jogáveis).
 	Stages = {
-		{ Name = "Ilha inicial" },
+		{ Name = "Ilha abandonada" },
 		{
-			Name = "Ilha produtiva",
+			Name = "Acampamento",
 			Requirements = {
-				{ Kind = "Expansion", Key = "E1", Target = 1, Text = "Liberar a Enseada Leste" },
-				{ Kind = "Stat", Key = "PlanksProduced", Target = 20, Text = "Produzir 20 tábuas" },
-				{ Kind = "Stat", Key = "OrdersDelivered", Target = 2, Text = "Entregar 2 pedidos" },
+				{ Kind = "Project", Key = "pier", Target = 1, Text = "Reconstruir o píer" },
+				{ Kind = "Structure", Key = "Cabin", Target = 1, Text = "Construir uma cabana" },
 			},
-			Reward = { Coins = 100 } :: Cost,
-			OrderBonus = 0.25, -- pedidos pagam 25% a mais
-			Benefits = { "+1 máquina de cada tipo", "Pedidos pagam 25% a mais", "100 moedas" },
+			Reward = { Coins = 15 } :: Cost,
+			Benefits = { "Serraria", "Caminhos e jardim", "Expansão: Enseada Leste" },
 		},
+		{
+			Name = "Vila tropical",
+			Requirements = {
+				{ Kind = "Expansion", Key = "E1", Target = 1, Text = "Expandir para a Enseada Leste" },
+				{ Kind = "Structure", Key = "Sawmill", Target = 1, Text = "Construir uma Serraria" },
+			},
+			Reward = { Coins = 25 } :: Cost,
+			Benefits = { "Pedreira e Carpintaria", "Mercado do porto e pedidos", "Barco e outras ilhas" },
+		},
+		{ Name = "Ilha desenvolvida", Planned = true, OrderBonus = 0.25, Benefits = { "Em breve" } },
+		{ Name = "Paraíso tropical", Planned = true, Benefits = { "Em breve" } },
+	},
+
+	-- Reconstruções: projetos únicos que mudam o visual da ilha (posições em Gameplay.Projects).
+	Projects = {
+		pier = { Name = "Reconstruir o píer", Stage = 1, Cost = { Wood = 5 } :: Cost },
+		trail = { Name = "Abrir caminhos", Stage = 2, Cost = { Wood = 10, Coins = 10 } :: Cost },
+		garden = { Name = "Jardim da praça", Stage = 2, Cost = { Coins = 15 } :: Cost },
+		market = { Name = "Mercado do porto", Stage = 3, Cost = { Coins = 40, Wood = 20 } :: Cost },
 	},
 
 	-- Estruturas: custo em recursos. MaxPerIsland limita quantas o jogador pode ter (opcional).
 	Structures = {
-		Fence = { Name = "Cerca", Cost = 2, Kind = "Decor" },
-		Cabin = { Name = "Cabana", Cost = 5, Kind = "Home" },
+		-- RequiredStage: estágio da ilha que libera a estrutura (Gameplay 2.0).
+		Fence = { Name = "Cerca", Cost = 2, Kind = "Decor", RequiredStage = 2, MaxPerStage = { 0, 2, 4, 6, 8 } },
+		Cabin = { Name = "Cabana", Cost = 8, Kind = "Home", RequiredStage = 1, MaxPerStage = { 1, 2, 3, 4, 5 } },
 		-- MaxPerStage: limite por estágio da ilha (índice = estágio).
-		Sawmill = { Name = "Serraria", Cost = 15, Kind = "Producer", MaxPerIsland = 2, MaxPerStage = { 2, 3 } },
+		Sawmill = { Name = "Serraria", Cost = 15, Kind = "Producer", RequiredStage = 2, MaxPerIsland = 2, MaxPerStage = { 0, 1, 2, 2, 3 } },
 		-- Price: custo com vários recursos (substitui Cost em madeira).
-		Quarry = { Name = "Pedreira", Cost = 0, Price = { Wood = 20, Coins = 30 } :: Cost, Kind = "Producer", MaxPerIsland = 1, MaxPerStage = { 1, 2 } },
-		Workshop = { Name = "Carpintaria", Cost = 0, Price = { Wood = 40, Stone = 10, Coins = 50 } :: Cost, Kind = "Producer", MaxPerIsland = 1, MaxPerStage = { 1, 2 } },
+		Quarry = { Name = "Pedreira", Cost = 0, Price = { Wood = 20, Coins = 30 } :: Cost, Kind = "Producer", RequiredStage = 3, MaxPerIsland = 1, MaxPerStage = { 0, 0, 1, 2, 2 } },
+		Workshop = { Name = "Carpintaria", Cost = 0, Price = { Wood = 40, Stone = 10, Coins = 50 } :: Cost, Kind = "Producer", RequiredStage = 3, MaxPerIsland = 1, MaxPerStage = { 0, 0, 1, 2, 2 } },
 	},
 
 	-- Melhorias das construções produtivas, por estrutura. O índice é o nível.
@@ -148,29 +168,25 @@ local Economy = {
 
 	-- Expansões territoriais. Os pontos de construção de cada área estão em Config/Gameplay.
 	Expansions = {
-		E1 = { Name = "Enseada Leste", Cost = { Coins = 120, Wood = 40, Stone = 20 } :: Cost },
+		E1 = { Name = "Enseada Leste", Cost = { Coins = 40, Wood = 20 } :: Cost, RequiredStage = 2 },
 	},
 
 	-- Objetivos iniciais, em ordem. Recompensas moderadas, entregues pelo servidor ao concluir.
 	Objectives = {
-		{ Id = "CollectWood", Text = "Colete 6 de madeira nas palmeiras", Kind = "Stat", Key = "WoodCollected", Target = 6, Reward = { Wood = 4 }, Guide = "Tree" },
-		{ Id = "FirstBuild", Text = "Construa uma cerca ou cabana", Kind = "Buildings", Target = 1, Reward = { Wood = 6 }, Guide = "Site" },
-		{ Id = "BuildSawmill", Text = "Construa a Serraria (15 de madeira)", Kind = "Producers", Target = 1, Reward = { Coins = 10 }, Guide = "Site" },
+		{ Id = "CollectWood", Text = "Colete madeira nas palmeiras", Kind = "Stat", Key = "WoodCollected", Target = 4, Reward = { Wood = 2 }, Guide = "Tree" },
+		{ Id = "RebuildPier", Text = "Reconstrua o píer (5 madeira)", Kind = "Project", Key = "pier", Target = 1, Reward = { Coins = 5 }, Guide = "Project", GuideKey = "pier" },
+		{ Id = "SellWood", Text = "Venda madeira no mercado do píer", Kind = "Stat", Key = "CoinsEarned", Target = 5, Reward = { Wood = 3 }, Guide = "Market" },
+		{ Id = "FirstCabin", Text = "Construa sua cabana (8 madeira)", Kind = "Structure", Key = "Cabin", Target = 1, Reward = { Coins = 10 }, Guide = "Site" },
+		{ Id = "BuildSawmill", Text = "Construa a Serraria (15 madeira)", Kind = "Structure", Key = "Sawmill", Target = 1, Reward = { Coins = 10 }, Guide = "Site" },
 		{ Id = "Harvest", Text = "Recolha a madeira da Serraria", Kind = "Stat", Key = "Harvested", Target = 1, Reward = { Wood = 5 }, Guide = "Producer" },
-		{ Id = "CollectStone", Text = "Colete 4 de pedra nas rochas", Kind = "Stat", Key = "StoneCollected", Target = 4, Reward = { Coins = 10 }, Guide = "Rock" },
-		{ Id = "Sell", Text = "Ganhe 10 moedas vendendo no píer", Kind = "Stat", Key = "CoinsEarned", Target = 10, Reward = { Coins = 15 }, Guide = "Market" },
-		{ Id = "Upgrade", Text = "Melhore a Serraria para o nível 2", Kind = "Level", Target = 2, Reward = { Stone = 6 }, Guide = "Producer" },
-		{ Id = "Expand", Text = "Expanda a ilha para a Enseada Leste", Kind = "Expansion", Key = "E1", Target = 1, Reward = { Coins = 40 }, Guide = "Expansion" },
+		{ Id = "Expand", Text = "Expanda a ilha: Enseada Leste", Kind = "Expansion", Key = "E1", Target = 1, Reward = { Coins = 20 }, Guide = "Expansion" },
+		{ Id = "CollectStone", Text = "Colete pedra na Enseada Leste", Kind = "Stat", Key = "StoneCollected", Target = 4, Reward = { Coins = 10 }, Guide = "Rock" },
+		{ Id = "OpenTrails", Text = "Abra os caminhos da ilha", Kind = "Project", Key = "trail", Target = 1, Reward = { Wood = 5 }, Guide = "Project", GuideKey = "trail" },
 		{ Id = "BuildQuarry", Text = "Construa uma Pedreira", Kind = "Structure", Key = "Quarry", Target = 1, Reward = { Wood = 10 }, Guide = "Site" },
 		{ Id = "BuildWorkshop", Text = "Construa uma Carpintaria", Kind = "Structure", Key = "Workshop", Target = 1, Reward = { Coins = 20 }, Guide = "Site" },
-		{ Id = "MakePlanks", Text = "Abasteça a Carpintaria e produza 5 tábuas", Kind = "Stat", Key = "PlanksProduced", Target = 5, Reward = { Wood = 10 }, Guide = "Producer", GuideKey = "Workshop" },
-		{ Id = "DeliverOrder", Text = "Entregue um pedido no mercado do píer", Kind = "Stat", Key = "OrdersDelivered", Target = 1, Reward = { Stone = 5 }, Guide = "Market" },
-		{ Id = "ProductiveIsland", Text = "Torne-se uma Ilha produtiva", Kind = "Stage", Target = 2, Reward = { Coins = 50 }, Guide = "Stage" },
+		{ Id = "MakePlanks", Text = "Produza 5 tábuas na Carpintaria", Kind = "Stat", Key = "PlanksProduced", Target = 5, Reward = { Wood = 10 }, Guide = "Producer", GuideKey = "Workshop" },
+		{ Id = "PortMarket", Text = "Reconstrua o mercado do porto", Kind = "Project", Key = "market", Target = 1, Reward = { Stone = 5 }, Guide = "Project", GuideKey = "market" },
 		{ Id = "BuildBoat", Text = "Construa seu barco no píer", Kind = "Stat", Key = "BoatsBought", Target = 1, Reward = { Planks = 5 }, Guide = "Boat" },
-		{ Id = "SailCommerce", Text = "Navegue até a Ilha comercial", Kind = "Stat", Key = "VisitedCommerce", Target = 1, Reward = { Coins = 30 }, Guide = "Commerce" },
-		{ Id = "DiscoverWild", Text = "Descubra a Ilha selvagem", Kind = "Stat", Key = "VisitedWild", Target = 1, Reward = { Coins = 30 }, Guide = "Wild" },
-		{ Id = "CollectCopper", Text = "Colete 4 de cobre nos veios da Ilha selvagem", Kind = "Stat", Key = "CopperCollected", Target = 4, Reward = { Stone = 10 }, Guide = "Copper" },
-		{ Id = "ReturnHome", Text = "Volte para a sua ilha", Kind = "Stat", Key = "ReturnedHome", Target = 1, Reward = { Coins = 40 }, Guide = "Home" },
 	} :: { Objective },
 }
 

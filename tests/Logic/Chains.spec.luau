@@ -182,23 +182,40 @@ return function()
 	describe("Stages", function()
 		local stages: { Stages.Stage } = Economy.Stages :: any
 
-		it("só avança com todos os requisitos e paga a recompensa uma vez", function()
-			local data: { [string]: any } = { Resources = {}, Expansions = { E1 = true }, Stats = { PlanksProduced = 20, OrdersDelivered = 1 } }
+		it("Gameplay 2.0: avança da Ilha abandonada ao Acampamento e à Vila tropical, pagando cada recompensa uma vez", function()
+			local data: { [string]: any } = { Resources = {}, Buildings = {}, Projects = {} }
 			expect((Stages.Advance(data, stages))).to.equal("NotReady")
-			expect(data.Stage).to.equal(nil)
-			data.Stats.OrdersDelivered = 2
+			data.Projects.pier = true
+			expect((Stages.Advance(data, stages))).to.equal("NotReady")
+			data.Buildings.B1 = "Cabin"
 			local result, stage = Stages.Advance(data, stages)
 			expect(result).to.equal("Ok")
 			expect(stage).to.equal(2)
-			expect(data.Resources.Coins).to.equal(100)
+			expect(data.Resources.Coins).to.equal(15)
+			data.Expansions = { E1 = true }
+			data.Buildings.B2 = "Sawmill"
+			local reached = Stages.AdvanceAll(data, stages, true)
+			expect(#reached).to.equal(1)
+			expect(data.Stage).to.equal(3)
+			expect(data.Resources.Coins).to.equal(40)
+			-- Estágios 4 e 5 são planejados: não avançam.
 			expect((Stages.Advance(data, stages))).to.equal("MaxStage")
-			expect(data.Resources.Coins).to.equal(100)
+			expect(#Stages.AdvanceAll(data, stages, true)).to.equal(0)
+			expect(data.Resources.Coins).to.equal(40)
 		end)
 
-		it("estágio salvo inválido conta como 1 e o bônus vale a partir do estágio 2", function()
+		it("perfil antigo avança em silêncio, sem recompensa", function()
+			local data: { [string]: any } = { Resources = {}, Buildings = { B1 = "Cabin", B5 = "Sawmill" }, Projects = { pier = true }, Expansions = { E1 = true } }
+			local reached = Stages.AdvanceAll(data, stages, false)
+			expect(#reached).to.equal(2)
+			expect(data.Stage).to.equal(3)
+			expect(data.Resources.Coins).to.equal(nil)
+		end)
+
+		it("estágio salvo inválido conta como 1 e o bônus de pedidos vem do estágio 4", function()
 			expect(Stages.Current({ Stage = 0 / 0 }, stages)).to.equal(1)
-			expect(Stages.OrderBonus({ Stage = 1 }, stages)).to.equal(0)
-			expect(Stages.OrderBonus({ Stage = 2 }, stages)).to.equal(0.25)
+			expect(Stages.OrderBonus({ Stage = 3 }, stages)).to.equal(0)
+			expect(Stages.OrderBonus({ Stage = 4 }, stages)).to.equal(0.25)
 		end)
 	end)
 

@@ -31,6 +31,7 @@ local LEDGER_LIMIT = 1000 -- maior quantidade por operação aceita pelo Resourc
 local CONFIG: Market.Config = {
 	CurrencyId = Economy.CurrencyId,
 	MaxLot = Economy.Market.MaxLot,
+	RequiredProject = "pier", -- Gameplay 2.0: o mercado abre com o píer reconstruído
 	Prices = Economy.Market.Prices,
 }
 
@@ -128,6 +129,12 @@ local function handleDeliver(player: Player, slot: number, number: number)
 	local reward = 0
 	local saved = DataService.Mutate(player, function(data)
 		request.Bonus = Stages.OrderBonus(data :: any, STAGES)
+		-- Pedidos comerciais abrem com o mercado do porto (reconstrução "market").
+		local projects = (data :: any).Projects
+		if type(projects) ~= "table" or projects.market ~= true then
+			result, reward = "Closed", 0
+			return
+		end
 		result, reward = Orders.Deliver(data :: any, request, ORDERS)
 	end)
 	if not saved then

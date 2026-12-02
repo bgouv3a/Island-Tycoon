@@ -7,9 +7,9 @@ Plataformas: PC e mobile no MVP; arquitetura preparada para consoles. Jogo gratu
 Você atua como engenheiro de software principal: planeja a arquitetura, escreve código Luau modular, revisa segurança e desempenho, cria documentação e testa.
 
 ## Estado atual
-- **Fase 1 (base técnica) em andamento. Sem gameplay.** A arquitetura foi aprovada (ver `docs/decisoes.md`).
-- Não implementar sistemas de gameplay (coleta, economia, construção, automação etc.) antes da aprovação da fase correspondente em `docs/ROADMAP.md`.
-- Pendências de validação: testes no Studio e checagem `--!strict` (ver `docs/ROADMAP.md`).
+- **Fase 2 (loop de coleta) em andamento, iniciada por pedido do dono.** Gameplay 2.0 (`docs/gameplay-2.0.md`) concluído funcionalmente e **aguardando playtest do dono**: não implementar novas funcionalidades até o retorno dele.
+- Fase 1 (base técnica) tem pendências de validação no Studio: expulsão, falhas de carregamento, dois clientes e separação produção/teste (ver `docs/ROADMAP.md`).
+- Não implementar sistemas fora do que já foi aprovado em `docs/ROADMAP.md` e `docs/GDD.md` sem aprovação explícita.
 
 ## Regras obrigatórias
 1. Não modificar sistemas importantes sem aprovação explícita do dono do projeto.

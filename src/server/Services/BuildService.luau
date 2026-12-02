@@ -51,8 +51,11 @@ local CATALOG: Build.Catalog = {
 	Structures = STRUCTURES,
 	CurrencyId = Gameplay.Resources.WoodId,
 	SiteAreas = Gameplay.Build.SiteAreas,
+	SiteStages = Gameplay.Build.SiteStages,
 }
 local SITE_AREAS: { [string]: string } = Gameplay.Build.SiteAreas
+local SITE_STAGES: { [string]: number } = Gameplay.Build.SiteStages
+local ownerStage: { [number]: number } = {} -- slot → estágio do dono (nil = ilha sem dono)
 
 local BuildService = {}
 
@@ -92,6 +95,12 @@ local function setMarkerOpen(slot: number, siteId: string, open: boolean)
 	local marker = markers[slot] and markers[slot][siteId]
 	if marker == nil then
 		return
+	end
+	-- Gameplay 2.0: só aparecem os pontos liberados pelo estágio do dono (ilha sem dono: nenhum).
+	local stage = ownerStage[slot]
+	local siteStage = SITE_STAGES[siteId] or 1
+	if stage == nil or stage < siteStage then
+		open = false
 	end
 	-- Ponto de expansão ainda não liberada fica sempre fechado.
 	local area = SITE_AREAS[siteId]
@@ -235,6 +244,14 @@ local function spawnStructure(slot: number, siteId: string, structureId: string)
 end
 
 -- Remove as estruturas e reabre os pontos da ilha (os de expansão voltam a ficar bloqueados).
+-- Reabre ou fecha os pontos livres da ilha conforme o estágio atual do dono.
+local function refreshMarkers(slot: number)
+	for _, siteId in siteIds do
+		local slotPlaced = placed[slot]
+		setMarkerOpen(slot, siteId, slotPlaced == nil or slotPlaced[siteId] == nil)
+	end
+end
+
 local function clearIsland(slot: number)
 	for _, structure in placed[slot] or {} do
 		structure:Destroy()
@@ -254,6 +271,11 @@ local function restoreFor(player: Player)
 	end
 	clearIsland(slot)
 	activeSlot[player] = slot
+	local stageData = DataService.Read(player, function(data)
+		return if type(data.Stage) == "number" then data.Stage else 1
+	end)
+	ownerStage[slot] = stageData or 1
+	refreshMarkers(slot)
 
 	local data = DataService.GetData(player)
 	if data == nil then
@@ -272,6 +294,7 @@ local function onPlayerRemoving(player: Player)
 	local slot = activeSlot[player]
 	activeSlot[player] = nil
 	if slot ~= nil then
+		ownerStage[slot] = nil
 		clearIsland(slot)
 	end
 end
@@ -364,6 +387,19 @@ function BuildService.UnlockArea(slot: number, area: string)
 			setMarkerOpen(slot, siteId, slotPlaced == nil or slotPlaced[siteId] == nil)
 		end
 	end
+end
+
+-- Atualiza o estágio do dono (ao avançar de estágio): novos pontos de construção aparecem.
+function BuildService.RefreshStage(player: Player)
+	local slot = activeSlot[player]
+	if slot == nil then
+		return
+	end
+	local stage = DataService.Read(player, function(data)
+		return if type(data.Stage) == "number" then data.Stage else 1
+	end)
+	ownerStage[slot] = stage or 1
+	refreshMarkers(slot)
 end
 
 -- Estrutura construída em um ponto da ilha, ou nil.

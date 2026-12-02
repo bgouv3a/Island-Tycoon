@@ -23,6 +23,7 @@ local Objectives = require(Shared.Logic.Objectives)
 local Stages = require(Shared.Logic.Stages)
 local DataService = require(script.Parent.DataService)
 local IslandService = require(script.Parent.IslandService)
+local BuildService = require(script.Parent.BuildService)
 local NetService = require(script.Parent.NetService)
 
 local DEFINITIONS: { Objectives.Definition } = Economy.Objectives :: any
@@ -67,11 +68,22 @@ end
 local function snapshot(data: { [string]: any }): { [string]: any }
 	local definition, index = Objectives.Current(data, DEFINITIONS)
 	local stage = stageState(data)
+	-- Reconstruções concluídas: o cliente decide o que mostrar (moedas, pedidos, mercado).
+	local projects: { string } = {}
+	if type(data.Projects) == "table" then
+		for id, done in data.Projects do
+			if done == true then
+				table.insert(projects, id)
+			end
+		end
+	end
+	table.sort(projects)
 	if definition == nil then
-		return { Index = index, Total = #DEFINITIONS, Done = true, Stage = stage }
+		return { Index = index, Total = #DEFINITIONS, Done = true, Stage = stage, Projects = projects }
 	end
 	return {
 		Stage = stage,
+		Projects = projects,
 		GuideKey = (definition :: any).GuideKey,
 		Index = index,
 		Total = #DEFINITIONS,
@@ -86,7 +98,7 @@ local function snapshot(data: { [string]: any }): { [string]: any }
 end
 
 local function send(player: Player, state: { [string]: any }, completed: { Completed }?)
-	local parts = { `{state.Index}:{state.Current}:{state.Stage.Current}:{state.Stage.Ready}` }
+	local parts = { `{state.Index}:{state.Current}:{state.Stage.Current}:{state.Stage.Ready}:{table.concat(state.Projects, "+")}` }
 	for _, requirement in state.Stage.Requirements do
 		table.insert(parts, tostring(requirement.Current))
 	end
@@ -101,10 +113,36 @@ local function send(player: Player, state: { [string]: any }, completed: { Compl
 	end
 end
 
+-- Estágio automático (Gameplay 2.0): quando os requisitos são cumpridos, o servidor avança, paga a
+-- recompensa na mesma mutação e a ilha muda (novos pontos, reconstruções, expansão).
+local function advanceStage(player: Player)
+	local isReady = DataService.Read(player, function(data)
+		return Stages.IsReady(data, STAGES)
+	end)
+	if not isReady then
+		return
+	end
+	local reached: { number } = {}
+	local saved = DataService.Mutate(player, function(data)
+		reached = Stages.AdvanceAll(data :: any, STAGES, true)
+	end)
+	if not saved or #reached == 0 then
+		return
+	end
+	IslandService.SendSnapshot(player)
+	IslandService.RefreshProgress(player)
+	BuildService.RefreshStage(player)
+	local remote = stageRemote
+	if remote ~= nil then
+		remote:FireClient(player, "Ok", reached[#reached])
+	end
+end
+
 local function evaluate(player: Player)
 	if not ready[player] then
 		return
 	end
+	advanceStage(player)
 	local finished = DataService.Read(player, function(data)
 		local definition = Objectives.Current(data, DEFINITIONS)
 		return definition ~= nil and Objectives.Progress(definition, data, CONTEXT) >= definition.Target
@@ -138,7 +176,10 @@ local function onLoaded(player: Player)
 	-- Perfil antigo: marca o que já foi feito, sem recompensa.
 	DataService.Mutate(player, function(data)
 		Objectives.Advance(data :: any, DEFINITIONS, CONTEXT, false)
+		Stages.AdvanceAll(data :: any, STAGES, false) -- perfil antigo: estágio em silêncio
 	end)
+	IslandService.RefreshProgress(player)
+	BuildService.RefreshStage(player)
 	if player.Parent ~= Players then
 		return
 	end

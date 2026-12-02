@@ -71,6 +71,9 @@ function Objectives.Progress(definition: Definition, data: { [string]: any }, co
 		value = count(data.Buildings, function(id)
 			return id == key
 		end)
+	elseif kind == "Project" and definition.Key ~= nil then
+		local projects = data.Projects
+		value = if type(projects) == "table" and projects[definition.Key] == true then 1 else 0
 	elseif kind == "Stage" then
 		local stage = data.Stage
 		value = if type(stage) == "number" and stage == stage then stage else 1

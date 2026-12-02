@@ -4,6 +4,42 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-12-02 — Gameplay 2.0: reconstrução, estágios e visitas
+Fonte dos números: `docs/gameplay-2.0.md`. Decisões D-060 a D-064.
+
+#### Adicionado
+- **Ilha inicial abandonada:** 3 palmeiras nas bordas, píer quebrado e decoração esparsa. Grade de ilhas com espaçamento 320 e regiões compartilhadas reposicionadas.
+- **Reconstruções (`ProjectService`, `Logic/Projects`, `World/ProgressVisuals`):** píer, caminhos, jardim e mercado do porto. Cada projeto é único e persistido em `Projects`. O visual vem do estado salvo.
+- **Estágios 1 a 3 automáticos** (Ilha abandonada, Acampamento, Vila tropical), com comemoração. Estágios 4 e 5 estão planejados ("em breve").
+- **Pontos de construção e estruturas liberados por estágio.** Pedra só na Enseada Leste (maior, raio 24), junto com a expansão E1.
+- **Visitas (`VisitService`, painel "Ilhas"):** lista de jogadores do servidor, "Visitar" e "Voltar para casa".
+- **Objetivos reescritos (14).**
+
+#### Alterado
+- Mercado abre com o píer. Pedidos passam a depender do mercado do porto (est. 3).
+- Expansão E1 a partir do Acampamento: 40 moedas + 20 madeira.
+- HUD mostra só recursos liberados. Painel de reconstrução. Prompts de ilhas alheias ficam ocultos para visitantes.
+- Bootstrap do servidor: `ProjectService` e `VisitService` depois de `BoatService`.
+- **Schema 8:** `Projects = {}`. Perfis que já construíram recebem `pier`. Perfis com Enseada ou estágio antigo 2 recebem também `trail`, `garden` e `market`. Estágio antigo 2 vira 3. Objetivo recalculado em silêncio, sem recompensas. Nada é removido.
+- Remotes: `BuildProject`/`ProjectResult`, `VisitIsland`/`ReturnHome`/`VisitResult`.
+
+#### Verificado
+- TestEZ: **174 aprovados** (164 anteriores + 10 novos em `Rebuild.spec` e estágios).
+- Teste de ritmo no Studio com `FreshProfile` por script, pelos remotes reais. Caminhada simulada a 16 studs/s, descontados ~60 s de intervalos entre chamadas da ferramenta:
+  - primeira coleta ~3 s; píer ~15 s; primeiras moedas ~30 s;
+  - Acampamento ~45 s; Serraria ~1 min 30 s; expansão e Vila tropical ~2 min.
+
+#### Não verificado
+- **Aparência:** sem capturas (P-016).
+- **Visitas com dois jogadores.**
+- **Celular.**
+- **Ocultação de prompts de ilha alheia.**
+
+#### Checkpoint
+- Commit de checkpoint do Gameplay 2.0 na branch `fase-1-base-tecnica`, autorizado pelo dono antes do playtest. Estado: 174 testes TestEZ aprovados; pendentes as validações acima (aparência, visitas com dois jogadores, celular, ocultação de prompts) e o playtest do dono.
+- `CLAUDE.md`: seção "Estado atual" atualizada para a Fase 2 e o Gameplay 2.0 aguardando playtest.
+- Conferido: nenhum arquivo de lugar (`.rbxl`/`.rbxlx`), atributo `FreshProfile` ou objeto temporário do Studio versionado; o `FreshProfile` aparece só como nome de atributo em `Config/Persistence` e na documentação.
+
 ### 2026-12-01 — Evolução Artística 2.0
 - Terreno: grama dominante, caminhos de terra, praia só na borda, pequenas elevações; oceano azul-esverdeado e luz de fim de tarde (Environment/IslandDecor/Regions).
 - Biblioteca Arte 2.0 (Blender): 23 modelos, 22 enviados por Open Cloud e aprovados (rede de pesca adiada). Integrados: máquinas (níveis e animações), cabana, mercado do píer, armazém, loja, capitania e farol; reserva nos modelos antigos (D-058).

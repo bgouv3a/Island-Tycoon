@@ -14,7 +14,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Palette = require(ReplicatedStorage:WaitForChild("Shared").Art.Palette)
-local Gameplay = require(ReplicatedStorage:WaitForChild("Shared").Config.Gameplay)
 
 local Environment = {}
 
@@ -131,7 +130,9 @@ function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 end
 
 -- Relevo de uma ilha centrada em `origin` (topo da grama em y = origin.Y).
--- A frente da ilha (píer e chegada) fica em +Z. Construção em clareira de areia no centro.
+-- Gameplay 2.0: gramado de raio ~46 e praia até ~56 (≈ 112 de largura). A frente da ilha (píer e
+-- chegada) fica em +Z, com praia natural. Relevo só no fundo e nas laterais, longe dos pontos de
+-- construção (área plana de ~8 studs em volta de cada ponto, da chegada e do píer).
 function Environment.ShapeIsland(origin: Vector3, rng: Random)
 	local terrain = Workspace.Terrain
 	local function cylinder(offset: Vector3, height: number, radius: number, material: Enum.Material)
@@ -139,11 +140,11 @@ function Environment.ShapeIsland(origin: Vector3, rng: Random)
 	end
 
 	-- Encosta submersa e praia (contorno irregular com bolhas ao redor).
-	cylinder(Vector3.new(0, -12, 0), 12, 46, Enum.Material.Sand)
-	cylinder(Vector3.new(0, -8, 0), 14, 37, Enum.Material.Sand)
-	for index = 1, 6 do
-		local angle = index / 6 * math.pi * 2 + rng:NextNumber(-0.3, 0.3)
-		local distance = rng:NextNumber(30, 33)
+	cylinder(Vector3.new(0, -12, 0), 12, 66, Enum.Material.Sand)
+	cylinder(Vector3.new(0, -8, 0), 14, 56, Enum.Material.Sand)
+	for index = 1, 8 do
+		local angle = index / 8 * math.pi * 2 + rng:NextNumber(-0.25, 0.25)
+		local distance = rng:NextNumber(48, 51)
 		cylinder(
 			Vector3.new(math.cos(angle) * distance, -8, math.sin(angle) * distance),
 			14,
@@ -152,41 +153,37 @@ function Environment.ShapeIsland(origin: Vector3, rng: Random)
 		)
 	end
 
-	-- Grama dominante, também com borda irregular. A praia de borda fica só nos últimos studs.
-	cylinder(Vector3.new(0, -3, 0), 6, 31, GRASS)
-	for index = 1, 5 do
-		local angle = math.pi + index / 6 * math.pi + rng:NextNumber(-0.2, 0.2) -- metade de trás (-Z)
-		local distance = rng:NextNumber(20, 24)
-		cylinder(
-			Vector3.new(math.cos(angle) * distance, -3, math.sin(angle) * distance),
-			6,
-			rng:NextNumber(7, 10),
-			GRASS
-		)
+	-- Grama dominante, com borda irregular. Sem lóbulos na frente (cone de ±45° em +Z): ali fica a
+	-- praia natural do píer e do mercado.
+	cylinder(Vector3.new(0, -3, 0), 6, 48, GRASS)
+	for index = 1, 9 do
+		local angle = index / 9 * math.pi * 2 + rng:NextNumber(-0.2, 0.2)
+		local distance = rng:NextNumber(44, 48)
+		local radius = rng:NextNumber(5, 8)
+		if not (math.sin(angle) > 0.7 and math.abs(math.cos(angle)) < 0.7) then
+			cylinder(Vector3.new(math.cos(angle) * distance, -3, math.sin(angle) * distance), 6, radius, GRASS)
+		end
 	end
 
-	-- Colina no fundo à esquerda, rochas no fundo à direita e elevações suaves de grama nas
-	-- laterais e no fundo, longe dos pontos (só passam do gramado a menos de ~6 studs do centro).
-	terrain:FillBall(origin + Vector3.new(-17, -6, -19), 11, GRASS)
-	terrain:FillBall(origin + Vector3.new(24, -3, -20), 5, Enum.Material.Rock)
-	for _, bump in { Vector3.new(-24, -8, 18), Vector3.new(24, -8, 20), Vector3.new(10, -8, -29) } do
-		terrain:FillBall(origin + bump, 10, GRASS)
+	-- Relevo: colina no fundo à esquerda, rochas no fundo à direita e elevações suaves de grama nas
+	-- laterais e no fundo. Todos a mais de ~15 studs dos pontos B1-B8 e das palmeiras.
+	terrain:FillBall(origin + Vector3.new(-28, -6, -34), 9, GRASS)
+	terrain:FillBall(origin + Vector3.new(30, -3, -36), 5, Enum.Material.Rock)
+	for _, bump in { Vector3.new(-40, -5, 16), Vector3.new(40, -5, 20), Vector3.new(14, -5, -40) } do
+		terrain:FillBall(origin + bump, 8, GRASS)
 	end
 
-	-- Topo: grama, terra batida nos caminhos e clareiras (ClearingMaterial), areia só na borda e
+	-- Topo: grama; areia na frente (praia do píer) e uma trilha de terra discreta da chegada à praça;
 	-- areia úmida junto à água. A altura não muda: só o material da célula do topo.
-	Environment.PaintIsland(origin, 52, origin.Y, GRASS, function(x: number, z: number): Enum.Material?
+	Environment.PaintIsland(origin, 68, origin.Y, GRASS, function(x: number, z: number): Enum.Material?
 		return Environment.ClearingMaterial(x - origin.X, z - origin.Z)
 	end)
 end
 
--- Caminhos naturais (X, Z relativos ao centro da ilha): chegada -> praça -> máquinas -> píer.
-local PATHS: { { Vector2 } } = {
-	{ Vector2.new(0, 27), Vector2.new(1.5, 23), Vector2.new(-1, 18), Vector2.new(0.5, 13), Vector2.new(0, 8), Vector2.new(0, 2), Vector2.new(0, -3) },
-	{ Vector2.new(0, -1), Vector2.new(-7, -3), Vector2.new(-13, -1), Vector2.new(-18, -5), Vector2.new(-23, -3) },
-	{ Vector2.new(0, -1), Vector2.new(7, -3), Vector2.new(13, -1), Vector2.new(18, -5), Vector2.new(23, -3) },
-	{ Vector2.new(0, 13), Vector2.new(-7, 14), Vector2.new(-13, 12) },
-	{ Vector2.new(0, 13), Vector2.new(7, 14), Vector2.new(13, 12) },
+-- Trilha discreta (X, Z relativos ao centro da ilha): chegada -> praça. Só ela é pintada no início;
+-- os caminhos de pedra vêm do projeto "trail" (ProgressVisuals).
+local TRAIL: { Vector2 } = {
+	Vector2.new(0, 30), Vector2.new(1.5, 23), Vector2.new(-1, 16), Vector2.new(0.5, 9), Vector2.new(0, 2),
 }
 
 local function segmentDistance(p: Vector2, a: Vector2, b: Vector2): number
@@ -196,26 +193,15 @@ local function segmentDistance(p: Vector2, a: Vector2, b: Vector2): number
 end
 
 -- Material do topo para um ponto (X, Z) relativo ao centro de uma ilha, dentro do gramado:
--- Ground (terra batida) nos caminhos, praça e clareiras dos pontos de construção; Sand na praia do
--- píer; nil = gramado. Só muda o material (a área continua plana).
+-- Sand na praia da frente (píer e mercado), Ground na trilha; nil = gramado. Só muda o material.
 function Environment.ClearingMaterial(dx: number, dz: number): Enum.Material?
 	local p = Vector2.new(dx, dz)
-	if dz >= 27.5 and dx >= -16 and dx <= 10 then
+	if dz >= 41 and dx >= -22 and dx <= 22 then
 		return Enum.Material.Sand -- praia do píer e do mercado
 	end
-	if (p - Vector2.new(0, -3)).Magnitude <= 5.5 then
-		return Enum.Material.Ground -- praça central
-	end
-	for _, site in Gameplay.Build.Sites do
-		if (p - site).Magnitude <= 5 then
-			return Enum.Material.Ground -- clareira de construção
-		end
-	end
-	for _, path in PATHS do
-		for index = 1, #path - 1 do
-			if segmentDistance(p, path[index], path[index + 1]) <= 2.3 then
-				return Enum.Material.Ground
-			end
+	for index = 1, #TRAIL - 1 do
+		if segmentDistance(p, TRAIL[index], TRAIL[index + 1]) <= 1.8 then
+			return Enum.Material.Ground
 		end
 	end
 	return nil
@@ -314,7 +300,7 @@ function Environment.ShapeExpansion(origin: Vector3, shape: ExpansionShape, rng:
 	local bridgeEnd = center.X - shape.Radius + 2
 	terrain:FillBlock(
 		CFrame.new((bridgeStart + bridgeEnd) / 2, origin.Y - 2.5, center.Z),
-		Vector3.new(bridgeEnd - bridgeStart, 5, 9),
+		Vector3.new(bridgeEnd - bridgeStart, 5, 12),
 		Enum.Material.Sand
 	)
 	if not proceed() then
@@ -328,7 +314,7 @@ function Environment.ShapeExpansion(origin: Vector3, shape: ExpansionShape, rng:
 		terrain:FillCylinder(
 			CFrame.new(center + Vector3.new(0, top - 3, 0)),
 			6,
-			shape.Radius * (0.6 + 0.4 * index / stages),
+			shape.Radius * (0.88 + 0.12 * index / stages) + (if index == stages then 4 else 0), -- sem encolher: o topo precisa de grama por baixo
 			GRASS
 		)
 		if not proceed() then
@@ -346,12 +332,17 @@ function Environment.ShapeExpansion(origin: Vector3, shape: ExpansionShape, rng:
 			GRASS
 		)
 	end
-	-- Topo: gramado dominante, terra batida no caminho e nas clareiras, praia só na borda.
+	-- Personalidade da Enseada Leste: bosque com uma pequena colina ao norte e uma enseada de pedras
+	-- na praia sudeste. Longe de X1-X3 e dos nós de coleta (área plana de ~8 studs).
+	terrain:FillBall(center + Vector3.new(0, -4.5, -21), 7, GRASS)
+	terrain:FillBall(center + Vector3.new(22, -2, 18), 4, Enum.Material.Rock)
+	terrain:FillBall(center + Vector3.new(16, -2, 23), 4, Enum.Material.Rock)
+	-- Topo: gramado dominante, trilha de terra estreita da faixa de areia até o centro.
 	Environment.PaintIsland(center, shape.Radius + 18, origin.Y, GRASS, function(x: number, z: number): Enum.Material?
-		if math.abs(z - center.Z) <= 3.2 and x >= bridgeEnd - 2 and x <= center.X then
+		if math.abs(z - center.Z) <= 1.8 and x >= bridgeEnd - 2 and x <= center.X then
 			return Enum.Material.Ground
 		end
-		return Environment.ClearingMaterial(x - origin.X, z - origin.Z)
+		return nil
 	end)
 	return true
 end
@@ -367,7 +358,11 @@ function Environment.ClearExpansion(origin: Vector3, shape: ExpansionShape)
 	local half = shape.Radius + 12
 	local sizeX = maxX - minX
 	local midX = (minX + maxX) / 2
-	terrain:FillBlock(CFrame.new(midX, origin.Y + 4, center.Z), Vector3.new(sizeX, 24, half * 2), Enum.Material.Air)
+	-- Esvazia do fundo do mar até acima do gramado: a água só preenche o que está vazio, então a encosta
+	-- submersa de areia também precisa sair para o oceano voltar igual ao original.
+	local bottom = WATER_TOP - WATER_DEPTH - SEABED_DEPTH - 2
+	local top = origin.Y + 16
+	terrain:FillBlock(CFrame.new(midX, (bottom + top) / 2, center.Z), Vector3.new(sizeX, top - bottom, half * 2), Enum.Material.Air)
 	terrain:FillBlock(
 		CFrame.new(midX, WATER_TOP - WATER_DEPTH / 2, center.Z),
 		Vector3.new(sizeX, WATER_DEPTH, half * 2),

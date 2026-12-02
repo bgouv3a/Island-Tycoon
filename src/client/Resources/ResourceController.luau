@@ -3,8 +3,8 @@
 	Interface e feedback da coleta e do saldo. Não decide nada: o cliente só pede a coleta
 	(CollectResource), e o saldo exibido é sempre o que o servidor envia (ResourcesChanged).
 
-	HUD compacto com um recurso por linha (Moedas e Madeira sempre; Pedra depois da primeira
-	vez que o jogador a tiver). Feedback de coleta: popup "+N Recurso", lascas, som e contagem
+	HUD compacto com um recurso por linha (Madeira sempre; Moedas após o píer; Pedra no estágio 3;
+	Tábuas e Cobre quando o jogador tiver). Feedback de coleta: popup "+N Recurso", lascas, som e contagem
 	de recuperação sobre o nó coletado.
 
 	API para outros controllers: Get(id), OnChanged(callback).
@@ -23,6 +23,7 @@ local Popup = require(script.Parent.Parent.UI.Popup)
 local Theme = require(script.Parent.Parent.UI.Theme)
 local Effects = require(script.Parent.Parent.UI.Effects)
 local Format = require(script.Parent.Parent.UI.Format)
+local ClientState = require(script.Parent.Parent.State.ClientState)
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local CollectResource = Remotes:WaitForChild("CollectResource") :: RemoteEvent
@@ -30,7 +31,6 @@ local RequestResources = Remotes:WaitForChild("RequestResources") :: RemoteEvent
 local ResourcesChanged = Remotes:WaitForChild("ResourcesChanged") :: RemoteEvent
 local ResourceCollected = Remotes:WaitForChild("ResourceCollected") :: RemoteEvent
 
-local ALWAYS_VISIBLE: { [string]: boolean } = { Coins = true, Wood = true }
 local ROW_WIDTH = 150
 local ROW_HEIGHT = 30
 local RETRY_SECONDS = 0.3
@@ -53,7 +53,7 @@ local function buildRow(parent: Frame, resourceId: string, order: number): Row
 	frame.LayoutOrder = order
 	frame.Size = UDim2.fromOffset(ROW_WIDTH, ROW_HEIGHT)
 	frame.BackgroundColor3 = Palette.UiPanel
-	frame.Visible = ALWAYS_VISIBLE[resourceId] == true
+	frame.Visible = resourceId == "Wood"
 	frame.Parent = parent
 	Theme.Corner(frame, UDim.new(0.5, 0))
 	Theme.Stroke(frame, Palette.UiWood, 2.5)
@@ -177,6 +177,25 @@ local function showRegrow(node: BasePart, seconds: number, isTree: boolean)
 	end)
 end
 
+-- Só mostra o que já está liberado: menos números na tela para quem está começando.
+local function isUnlocked(id: string): boolean
+	local owned = seenPositive[id] == true
+	if id == "Wood" then
+		return true
+	elseif id == "Coins" then
+		return owned or ClientState.HasProject("pier")
+	elseif id == "Stone" then
+		return owned or ClientState.StageIndex() >= 3
+	end
+	return owned
+end
+
+function ResourceController.UpdateVisibility()
+	for id, row in rows do
+		row.Frame.Visible = isUnlocked(id)
+	end
+end
+
 local function onResourcesChanged(resources: any)
 	if type(resources) ~= "table" then
 		return
@@ -186,15 +205,15 @@ local function onResourcesChanged(resources: any)
 		local amount = if type(value) == "number" then value else 0
 		local previous = balances[id]
 		balances[id] = amount
-		if amount > 0 and not seenPositive[id] then
+		if amount > 0 then
 			seenPositive[id] = true
-			row.Frame.Visible = true
 		end
 		row.Amount.Text = tostring(amount)
 		if previous ~= nil and amount ~= previous then
 			Theme.Pop(row.Frame, if amount > previous then 0.16 else 0.07)
 		end
 	end
+	ResourceController.UpdateVisibility()
 	changedEvent:Fire(balances)
 end
 
@@ -274,6 +293,7 @@ function ResourceController.Init()
 	initialized = true
 
 	buildHud()
+	ClientState.OnChanged(ResourceController.UpdateVisibility)
 	ResourcesChanged.OnClientEvent:Connect(onResourcesChanged)
 	ResourceCollected.OnClientEvent:Connect(onResourceCollected)
 	ProximityPromptService.PromptTriggered:Connect(onPromptTriggered)

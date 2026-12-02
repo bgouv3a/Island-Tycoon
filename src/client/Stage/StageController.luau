@@ -1,8 +1,8 @@
 --!strict
 --[[
-	Painel do estágio da ilha. Mostra os requisitos do próximo estágio (barras), os benefícios e o
-	botão "Avançar". O estado vem do servidor (ObjectiveChanged, via ClientState); o avanço é o
-	pedido AdvanceStage() e StageResult é a única fonte de verdade para o resultado.
+	Painel INFORMATIVO do estágio da ilha: requisitos do próximo estágio (barras) e o que ele libera;
+	estágios planejados aparecem como "Em breve". O estágio avança sozinho no servidor (não há botão):
+	StageResult("Ok", novoEstágio) só dispara a comemoração, uma vez por estágio.
 	Abre pelo selo do cartão de objetivos (StageController.Open).
 ]]
 
@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Audio = require(Shared.Config.Audio)
+local Economy = require(Shared.Config.Economy)
 local Palette = require(Shared.Art.Palette)
 local Theme = require(script.Parent.Parent.UI.Theme)
 local Components = require(script.Parent.Parent.UI.Components)
@@ -20,18 +21,10 @@ local World = require(script.Parent.Parent.UI.World)
 local ClientState = require(script.Parent.Parent.State.ClientState)
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
-local AdvanceStage = Remotes:WaitForChild("AdvanceStage") :: RemoteEvent
 local StageResult = Remotes:WaitForChild("StageResult") :: RemoteEvent
 
-local WIDTH = 420
-local HEIGHT = 390
-local PENDING_TIMEOUT = 3
-
-local MESSAGES: { [string]: string } = {
-	NotReady = "Ainda faltam requisitos.",
-	MaxStage = "A ilha já está no último estágio.",
-	NotLoaded = "Seus dados ainda estão carregando. Tente em instantes.",
-}
+local WIDTH = 400
+local HEIGHT = 340
 
 local StageController = {}
 
@@ -39,19 +32,7 @@ local initialized = false
 local panel: Panel.Panel? = nil
 local subtitle: TextLabel? = nil
 local list: ScrollingFrame? = nil
-local action: TextButton? = nil
-local statusLabel: TextLabel? = nil
-local pending = false
-local pendingToken = 0
 local lastStage = 0
-
-local function setStatus(text: string, color: Color3?)
-	local label = statusLabel
-	if label ~= nil then
-		label.Text = text
-		label.TextColor3 = color or Palette.UiMuted
-	end
-end
 
 local function clearList()
 	local scroll = list
@@ -65,37 +46,38 @@ local function clearList()
 	end
 end
 
-local function addHeading(scroll: ScrollingFrame, text: string, order: number)
-	local label = Components.Text(scroll, text, Theme.TitleFont, Palette.UiAccentDark, 18)
+local function addLine(scroll: ScrollingFrame, text: string, order: number, color: Color3, font: Enum.Font, size: number)
+	local label = Components.Text(scroll, text, font, color, size)
 	label.LayoutOrder = order
-	label.Size = UDim2.new(1, -8, 0, 22)
+	label.Size = UDim2.new(1, -8, 0, size + 8)
 	label.TextXAlignment = Enum.TextXAlignment.Left
 end
 
 local function refresh()
 	local current = panel
 	local scroll = list
-	local button = action
 	local sub = subtitle
 	local stage = ClientState.GetStage()
-	if current == nil or scroll == nil or button == nil or sub == nil or not current.IsOpen() then
+	if current == nil or scroll == nil or sub == nil or not current.IsOpen() then
 		return
 	end
 	clearList()
 	if stage == nil then
 		sub.Text = "Carregando..."
-		button.Text = "Avançar"
-		button.Active = false
-		Theme.Recolor(button, Palette.UiNeutral, Palette.UiMuted)
 		return
 	end
 	local nextName = stage.NextName
-	sub.Text = if nextName ~= nil then `{stage.Name}  →  {nextName}` else `{stage.Name} (último estágio)`
+	local nextDefinition: any = (Economy.Stages :: any)[stage.Current + 1]
+	local planned = nextDefinition ~= nil and nextDefinition.Planned == true
+	sub.Text = `Agora: {stage.Name}`
 
 	local order = 0
-	if nextName ~= nil then
+	if nextName ~= nil and planned then
+		addLine(scroll, `Próximo: {nextName}`, 1, Palette.UiAccentDark, Theme.TitleFont, 22)
+		addLine(scroll, "Em breve!", 2, Palette.UiText, Theme.BodyFont, 18)
+	elseif nextName ~= nil then
 		order += 1
-		addHeading(scroll, "Requisitos", order)
+		addLine(scroll, `Próximo: {nextName}`, order, Palette.UiAccentDark, Theme.TitleFont, 22)
 		for _, requirement in stage.Requirements do
 			order += 1
 			local card = Components.Card(scroll, 50, order)
@@ -115,74 +97,25 @@ local function refresh()
 		end
 		if #stage.Benefits > 0 then
 			order += 1
-			addHeading(scroll, "Benefícios", order)
+			addLine(scroll, "Libera:", order, Palette.UiWood, Theme.TitleFont, 18)
 			for _, benefit in stage.Benefits do
 				order += 1
-				local line = Components.Text(scroll, `• {benefit}`, Theme.BodyFont, Palette.UiText, 16)
-				line.LayoutOrder = order
-				line.Size = UDim2.new(1, -8, 0, 22)
-				line.TextXAlignment = Enum.TextXAlignment.Left
+				addLine(scroll, `• {benefit}`, order, Palette.UiText, Theme.BodyFont, 16)
 			end
 		end
 	else
-		order += 1
-		local label = Components.Text(scroll, "Sua ilha já alcançou o estágio mais alto por enquanto.", Theme.BodyFont, Palette.UiText, 16)
-		label.LayoutOrder = order
-		label.Size = UDim2.new(1, -8, 0, 44)
-		label.TextXAlignment = Enum.TextXAlignment.Left
+		addLine(scroll, "Sua ilha está no estágio mais alto por enquanto.", 1, Palette.UiText, Theme.BodyFont, 16)
 	end
-
-	if pending then
-		button.Text = "Avançando..."
-		button.Active = false
-		Theme.Recolor(button, Palette.UiNeutral, Palette.UiMuted)
-	elseif nextName == nil then
-		button.Text = "Estágio máximo"
-		button.Active = false
-		Theme.Recolor(button, Palette.UiNeutral, Palette.UiMuted)
-	elseif stage.Ready then
-		button.Text = `Avançar para {nextName}`
-		button.Active = true
-		Theme.Recolor(button, Palette.UiGood, Palette.UiGoodDark)
-	else
-		button.Text = "Avançar"
-		button.Active = false
-		Theme.Recolor(button, Palette.UiNeutral, Palette.UiMuted)
-	end
-end
-
-local function press()
-	local current = panel
-	local stage = ClientState.GetStage()
-	if current == nil or stage == nil or pending then
-		return
-	end
-	if not stage.Ready or stage.NextName == nil then
-		setStatus(MESSAGES.NotReady, Palette.UiBad)
-		current.Shake()
-		return
-	end
-	pending = true
-	pendingToken += 1
-	local token = pendingToken
-	setStatus("Avançando...")
-	refresh()
-	AdvanceStage:FireServer()
-	task.delay(PENDING_TIMEOUT, function()
-		if pending and pendingToken == token then
-			pending = false
-			refresh()
-		end
-	end)
 end
 
 local function celebrate(stageNumber: number)
-	local name = "Nova ilha"
-	local stage = ClientState.GetStage()
-	if stage ~= nil then
-		name = stage.Name
+	if stageNumber <= lastStage then
+		return
 	end
-	Toast.Show(`{name} alcançada!`, Palette.UiGood, 5)
+	lastStage = stageNumber
+	local definition: any = (Economy.Stages :: any)[stageNumber]
+	local name: string = if definition ~= nil then definition.Name else "Nova ilha"
+	Toast.Show(`Novo estágio: {name}!`, Palette.UiAccent, 5, true)
 	Effects.Sound(Audio.Build, nil)
 	local root = World.Root()
 	if root ~= nil then
@@ -191,24 +124,11 @@ local function celebrate(stageNumber: number)
 			Effects.Burst(root.Position + Vector3.new(0, 6, 0), Palette.Gold, 30, "Sparkle")
 		end)
 	end
-	lastStage = stageNumber
 end
 
 local function onStageResult(result: any, stageNumber: any)
-	if type(result) ~= "string" then
-		return
-	end
-	pending = false
-	pendingToken += 1
-	if result == "Ok" then
-		celebrate(if type(stageNumber) == "number" then stageNumber else lastStage)
-		setStatus("Estágio liberado!", Palette.UiGoodDark)
-	else
-		setStatus(MESSAGES[result] or "Não foi possível avançar.", Palette.UiBad)
-		local current = panel
-		if current ~= nil then
-			current.Shake()
-		end
+	if result == "Ok" and type(stageNumber) == "number" then
+		celebrate(stageNumber)
 	end
 	refresh()
 end
@@ -220,9 +140,6 @@ local function buildPanel()
 		Width = WIDTH,
 		Height = HEIGHT,
 		CloseDistance = math.huge,
-		OnClosed = function()
-			pending = false
-		end,
 	})
 	local body = built.Body
 
@@ -235,23 +152,9 @@ local function buildPanel()
 	holder.Name = "ListHolder"
 	holder.BackgroundTransparency = 1
 	holder.Position = UDim2.fromOffset(0, 34)
-	holder.Size = UDim2.new(1, 0, 1, -34 - 50 - 24)
+	holder.Size = UDim2.new(1, 0, 1, -34)
 	holder.Parent = body
 	list = Components.ScrollList(holder, 6)
-
-	local status = Components.Text(body, "", Theme.BodyFont, Palette.UiMuted, 14)
-	status.AnchorPoint = Vector2.new(0, 1)
-	status.Position = UDim2.new(0, 0, 1, -48)
-	status.Size = UDim2.new(1, 0, 0, 20)
-	statusLabel = status
-
-	local button = Theme.Button(body, "Avançar", Palette.UiNeutral, Palette.UiMuted)
-	button.Name = "Advance"
-	button.AnchorPoint = Vector2.new(0.5, 1)
-	button.Position = UDim2.fromScale(0.5, 1)
-	button.Size = UDim2.new(1, -20, 0, 42)
-	button.Activated:Connect(press)
-	action = button
 	panel = built
 end
 
@@ -261,7 +164,6 @@ function StageController.Open()
 	if current == nil then
 		return
 	end
-	setStatus("")
 	current.Open(nil)
 	refresh()
 end

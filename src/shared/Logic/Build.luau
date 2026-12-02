@@ -17,7 +17,14 @@ local Build = {}
 
 -- Cost: custo em madeira (CurrencyId). Price, se existir, substitui Cost por um custo com vários
 -- recursos. MaxPerStage (por estágio da ilha) substitui MaxPerIsland quando existe.
-export type Structure = { Name: string, Cost: number, Price: Cost.Cost?, MaxPerIsland: number?, MaxPerStage: { number }? }
+export type Structure = {
+	Name: string,
+	Cost: number,
+	Price: Cost.Cost?,
+	MaxPerIsland: number?,
+	MaxPerStage: { number }?,
+	RequiredStage: number?, -- estágio da ilha que libera a estrutura
+}
 
 -- Catálogo: pontos válidos (chave = identificador do ponto) e estruturas válidas.
 export type Catalog = {
@@ -25,6 +32,7 @@ export type Catalog = {
 	Structures: { [string]: Structure },
 	CurrencyId: string,
 	SiteAreas: { [string]: string }?, -- ponto → expansão que o libera (pontos sem área são livres)
+	SiteStages: { [string]: number }?, -- ponto → estágio mínimo da ilha
 }
 
 export type Request = {
@@ -49,6 +57,7 @@ export type Result =
 	| "Occupied"
 	| "Locked"
 	| "Limit"
+	| "StageLocked"
 	| "Insufficient"
 	| "Invalid"
 
@@ -75,9 +84,17 @@ function Build.Apply(
 			return "Locked"
 		end
 	end
+	local stage = if type(data.Stage) == "number" and data.Stage == data.Stage then data.Stage else 1
+	local siteStage = if catalog.SiteStages ~= nil then catalog.SiteStages[request.SiteId] else nil
+	if siteStage ~= nil and stage < siteStage then
+		return "Locked"
+	end
 	local structure = catalog.Structures[request.StructureId]
 	if structure == nil then
 		return "UnknownStructure"
+	end
+	if structure.RequiredStage ~= nil and stage < structure.RequiredStage then
+		return "StageLocked"
 	end
 	-- A forma `not (a <= b)` também rejeita NaN.
 	if not (request.Distance <= request.Reach) then
@@ -92,7 +109,6 @@ function Build.Apply(
 	end
 	local limit = structure.MaxPerIsland
 	if structure.MaxPerStage ~= nil then
-		local stage = if type(data.Stage) == "number" and data.Stage == data.Stage then data.Stage else 1
 		limit = structure.MaxPerStage[math.clamp(math.floor(stage), 1, #structure.MaxPerStage)]
 	end
 	if limit ~= nil then

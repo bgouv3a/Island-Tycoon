@@ -19,6 +19,7 @@ local ClientState = {}
 local stage: Stage? = nil
 local objectiveId: string? = nil
 local guide: string? = nil
+local projects: { [string]: boolean } = {}
 local changed = Instance.new("BindableEvent")
 
 local function parseStage(raw: any): Stage?
@@ -64,6 +65,15 @@ function ClientState.SetFromObjective(raw: any)
 	if parsed ~= nil then
 		stage = parsed
 	end
+	if type(raw.Projects) == "table" then
+		local fresh: { [string]: boolean } = {}
+		for _, id in raw.Projects do
+			if type(id) == "string" then
+				fresh[id] = true
+			end
+		end
+		projects = fresh
+	end
 	objectiveId = if type(raw.Id) == "string" then raw.Id else nil
 	guide = if raw.Done ~= true and type(raw.Guide) == "string" then raw.Guide else nil
 	changed:Fire()
@@ -88,6 +98,11 @@ end
 -- Guia do objetivo atual ("Boat", "Commerce", "Wild", "Home"...; nil se concluídos ou desconhecido).
 function ClientState.Guide(): string?
 	return guide
+end
+
+-- A reconstrução já foi concluída? (lista enviada pelo servidor em ObjectiveChanged)
+function ClientState.HasProject(projectId: string): boolean
+	return projects[projectId] == true
 end
 
 function ClientState.OnChanged(callback: () -> ()): RBXScriptConnection

@@ -52,7 +52,8 @@ end
 
 local order = 0
 
-function Toast.Show(text: string, color: Color3?, seconds: number?)
+-- `big`: aviso maior para marcos (novo estágio).
+function Toast.Show(text: string, color: Color3?, seconds: number?, big: boolean?)
 	if visible[text] ~= nil then
 		return
 	end
@@ -76,12 +77,12 @@ function Toast.Show(text: string, color: Color3?, seconds: number?)
 	order += 1
 	local frame = Instance.new("Frame")
 	frame.LayoutOrder = order
-	frame.Size = UDim2.new(1, 0, 0, 44)
+	frame.Size = UDim2.new(1, 0, 0, if big == true then 68 else 44)
 	frame.BackgroundColor3 = Palette.UiPanelDark
 	frame.BackgroundTransparency = 0.08
 	frame.Parent = holder
 	Theme.Corner(frame, UDim.new(0.5, 0))
-	Theme.Stroke(frame, color or Palette.UiAccent, 3)
+	Theme.Stroke(frame, color or Palette.UiAccent, if big == true then 4 else 3)
 
 	local label = Theme.Label(frame, text, Theme.TitleFont, color or Palette.UiTextLight)
 	label.Position = UDim2.fromScale(0.05, 0.1)

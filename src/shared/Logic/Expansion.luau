@@ -11,7 +11,7 @@ local Cost = require(script.Parent.Cost)
 
 local Expansion = {}
 
-export type Areas = { [string]: { Cost: Cost.Cost } }
+export type Areas = { [string]: { Cost: Cost.Cost, RequiredStage: number? } }
 
 export type Request = {
 	OwnerSlot: number?,
@@ -21,7 +21,7 @@ export type Request = {
 	Reach: number,
 }
 
-export type Result = "Ok" | "NoIsland" | "NotOwner" | "UnknownArea" | "AlreadyOwned" | "OutOfReach" | "Insufficient" | "Invalid"
+export type Result = "StageLocked" | "Ok" | "NoIsland" | "NotOwner" | "UnknownArea" | "AlreadyOwned" | "OutOfReach" | "Insufficient" | "Invalid"
 
 function Expansion.IsUnlocked(data: { [string]: any }, areaId: string): boolean
 	local expansions = data.Expansions
@@ -41,6 +41,10 @@ function Expansion.Apply(data: { [string]: any }, request: Request, areas: Areas
 	end
 	if Expansion.IsUnlocked(data, request.AreaId) then
 		return "AlreadyOwned"
+	end
+	local stage = if type(data.Stage) == "number" and data.Stage == data.Stage then data.Stage else 1
+	if area.RequiredStage ~= nil and stage < area.RequiredStage then
+		return "StageLocked"
 	end
 	-- A forma `not (a <= b)` também rejeita NaN.
 	if not (request.Distance <= request.Reach) then

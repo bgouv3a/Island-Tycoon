@@ -17,6 +17,7 @@ export type PlayerData = {
 	Orders: { [string]: any }, -- pedidos comerciais: Next e Slots (ver Logic/Orders)
 	Stage: number, -- estágio da ilha: 1 inicial, 2 produtiva (ver Logic/Stages)
 	Boats: { [string]: boolean }, -- barcos comprados (ver Logic/Boats); a posição não é salva
+	Projects: { [string]: boolean }, -- reconstruções concluídas (ver Logic/Projects)
 }
 
 return {}

@@ -49,6 +49,7 @@ local MESSAGES: { [string]: string } = {
 	NotLoaded = "Seus dados ainda estão carregando. Tente em instantes.",
 	NotSellable = "Este recurso não pode ser vendido.",
 	NoIsland = "Você ainda não tem uma ilha.",
+	Closed = "O mercado abre quando você reconstruir o píer.",
 }
 
 local ORDER_MESSAGES: { [string]: string } = {
@@ -57,6 +58,7 @@ local ORDER_MESSAGES: { [string]: string } = {
 	InvalidSlot = "Pedido inválido.",
 	OutOfReach = "Chegue mais perto do balcão.",
 	NotOwner = "Este balcão não é da sua ilha.",
+	Closed = "Reconstrua o mercado do porto para fazer pedidos.",
 	NotLoaded = "Seus dados ainda estão carregando. Tente em instantes.",
 }
 
@@ -91,7 +93,7 @@ local orderEntries: { OrderEntry } = {}
 local orderBonus = 0
 local orderCards: { OrderCard } = {}
 local ordersLoaded = false
-local ordersOnlyMode = false
+local tabMode = "" -- "Sell" | "Orders" | "Both"
 
 local function setStatus(text: string, color: Color3?)
 	local label = status
@@ -485,13 +487,13 @@ local function buildPanel()
 	panel = built
 end
 
--- Modo "só pedidos" (quadro da Ilha comercial): esconde a barra de abas e mostra só a lista de
--- pedidos; vender lá não existe (o servidor responde OutOfReach). No balcão do píer volta ao normal.
-local function setOrdersOnly(only: boolean)
-	if only == ordersOnlyMode then
+-- Modos da janela: "Sell" (sem o projeto "market": só vender, sem abas), "Orders" (quadro da Ilha
+-- comercial: só pedidos) e "Both" (mercado do porto: Vender + Pedidos).
+local function setMode(mode: string)
+	if mode == tabMode then
 		return
 	end
-	ordersOnlyMode = only
+	tabMode = mode
 	local current = panel
 	local created = tabs
 	local content = if current ~= nil then current.Body:FindFirstChild("Content") else nil
@@ -499,18 +501,21 @@ local function setOrdersOnly(only: boolean)
 	if current == nil or created == nil or bar == nil or not bar:IsA("GuiObject") then
 		return
 	end
-	bar.Visible = not only
-	local page = created.Pages[TAB_ORDERS]
-	if only then
-		page.Position = UDim2.fromOffset(0, 0)
-		page.Size = UDim2.fromScale(1, 1)
+	local sellPage = created.Pages[TAB_SELL]
+	local ordersPage = created.Pages[TAB_ORDERS]
+	bar.Visible = mode == "Both"
+	local top = if mode == "Both" then TAB_BAR_OFFSET else 0
+	for _, page in { sellPage, ordersPage } do
+		page.Position = UDim2.fromOffset(0, top)
+		page.Size = UDim2.new(1, 0, 1, -top)
+	end
+	if mode == "Orders" then
 		created.Select(TAB_ORDERS)
-		created.Pages[TAB_SELL].Visible = false
+		sellPage.Visible = false
 		current.Title.Text = "Quadro de pedidos"
 	else
-		page.Position = UDim2.fromOffset(0, TAB_BAR_OFFSET)
-		page.Size = UDim2.new(1, 0, 1, -TAB_BAR_OFFSET)
 		created.Select(TAB_SELL)
+		ordersPage.Visible = false
 		current.Title.Text = "Mercado do píer"
 	end
 end
@@ -535,9 +540,9 @@ local function onPromptTriggered(prompt: ProximityPrompt, player: Player)
 	end
 	counter = part
 	setStatus("")
-	setOrdersOnly(ordersOnly)
+	setMode(if ordersOnly then "Orders" elseif ClientState.HasProject("market") then "Both" else "Sell")
 	local tab = tabs
-	if not ordersOnly and tab ~= nil and ClientState.ObjectiveId() == DELIVER_OBJECTIVE then
+	if not ordersOnly and tabMode == "Both" and tab ~= nil and ClientState.ObjectiveId() == DELIVER_OBJECTIVE then
 		tab.Select(TAB_ORDERS)
 	end
 	if not ordersLoaded then

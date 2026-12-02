@@ -30,8 +30,8 @@ local REFRESH_SECONDS = 0.4
 local SCAN_SECONDS = 3
 local HIDE_BEAM_DISTANCE = 9
 local FINAL_SECONDS = 6
-local REQUEST_RETRY_SECONDS = 4
-local REQUEST_RETRIES = 3
+local REQUEST_RETRY_SECONDS = 1
+local REQUEST_RETRIES = 12
 
 type Reward = { [string]: number }
 type State = {
@@ -53,6 +53,7 @@ local initialized = false
 local state: State? = nil
 local announced: { [string]: boolean } = {}
 local sawActive = false
+local finalShown = false
 local finalToken = 0
 
 local card: Frame? = nil
@@ -76,6 +77,7 @@ local padParts: { BasePart } = {}
 local marketParts: { BasePart } = {}
 local boardParts: { BasePart } = {}
 local dockParts: { BasePart } = {}
+local projectParts: { BasePart } = {}
 -- Regiões compartilhadas (workspace.Regions): destinos marítimos e veios de cobre.
 local destinationParts: { BasePart } = {}
 local copperParts: { BasePart } = {}
@@ -108,7 +110,7 @@ local function buildCard()
 
 	local top = Theme.Label(frame, "", Theme.TitleFont, Palette.UiAccentDark)
 	top.Position = UDim2.fromScale(0.05, 0.05)
-	top.Size = UDim2.fromScale(0.5, 0.16)
+	top.Size = UDim2.fromScale(0.42, 0.18)
 	top.TextXAlignment = Enum.TextXAlignment.Left
 
 	-- Selo do estágio da ilha: abre o painel de estágio.
@@ -116,16 +118,33 @@ local function buildCard()
 	badge.Name = "StageBadge"
 	badge.AnchorPoint = Vector2.new(1, 0)
 	badge.Position = UDim2.fromScale(0.95, 0.04)
-	badge.Size = UDim2.fromScale(0.42, 0.19)
+	badge.Size = UDim2.fromScale(0.5, 0.26)
 	badge.Visible = false
+	local badgePadding = badge:FindFirstChildOfClass("UIPadding")
+	if badgePadding ~= nil then
+		badgePadding.PaddingLeft = UDim.new(0.3, 0)
+	end
+	local seal = Instance.new("Frame")
+	seal.Name = "Seal"
+	seal.AnchorPoint = Vector2.new(0, 0.5)
+	seal.Position = UDim2.new(0, 4, 0.5, 0)
+	seal.Size = UDim2.fromScale(0.26, 0.8)
+	seal.BackgroundColor3 = Palette.UiPanel
+	seal.Parent = badge
+	Theme.Corner(seal, UDim.new(0.5, 0))
+	local sealRatio = Instance.new("UIAspectRatioConstraint")
+	sealRatio.Parent = seal
+	local sealNumber = Theme.Label(seal, "1", Theme.TitleFont, Palette.UiAccentDark)
+	sealNumber.Name = "Number"
+	sealNumber.Size = UDim2.fromScale(1, 1)
 	badge.Activated:Connect(function()
 		StageController.Open()
 	end)
 	stageBadge = badge
 
 	local text = Theme.Label(frame, "", Theme.BodyFont, Palette.UiText)
-	text.Position = UDim2.fromScale(0.05, 0.23)
-	text.Size = UDim2.fromScale(0.9, 0.33)
+	text.Position = UDim2.fromScale(0.05, 0.31)
+	text.Size = UDim2.fromScale(0.9, 0.3)
 	text.TextXAlignment = Enum.TextXAlignment.Left
 	text.TextYAlignment = Enum.TextYAlignment.Top
 
@@ -208,7 +227,7 @@ local function render(current: State)
 	local rewardText = if current.Reward ~= nil then Format.Reward(current.Reward) else ""
 	if current.Guide == "Stage" then
 		-- Sem feixe: o cartão sugere abrir o painel do estágio pelo selo.
-		reward.Text = if rewardText ~= "" then `Toque no selo da ilha · {rewardText}` else "Toque no selo da ilha"
+		reward.Text = if rewardText ~= "" then `Veja o selo da ilha · {rewardText}` else "Veja o selo da ilha"
 	else
 		reward.Text = if rewardText ~= "" then `Recompensa: {rewardText}` else ""
 	end
@@ -222,12 +241,13 @@ local function updateBadge()
 		return
 	end
 	badge.Visible = true
-	badge.Text = if stage.Ready and stage.NextName ~= nil then `{stage.Name} !` else stage.Name
-	if stage.Ready and stage.NextName ~= nil then
-		Theme.Recolor(badge, Palette.UiGood, Palette.UiGoodDark)
-	else
-		Theme.Recolor(badge, Palette.UiAccent, Palette.UiAccentDark)
+	badge.Text = stage.Name
+	local seal = badge:FindFirstChild("Seal")
+	local number = if seal ~= nil then seal:FindFirstChild("Number") else nil
+	if number ~= nil and number:IsA("TextLabel") then
+		number.Text = tostring(stage.Current)
 	end
+	Theme.Recolor(badge, Palette.UiAccent, Palette.UiAccentDark)
 end
 
 local function showFinal()
@@ -239,9 +259,13 @@ local function showFinal()
 	if frame == nil or top == nil or text == nil or track == nil or reward == nil then
 		return
 	end
+	if finalShown then
+		return
+	end
+	finalShown = true
 	showCard()
-	top.Text = "Parabéns!"
-	text.Text = "Você concluiu todos os objetivos. Continue explorando e expandindo sua ilha!"
+	top.Text = "Em breve"
+	text.Text = "Ilha desenvolvida"
 	track.Visible = false
 	reward.Text = ""
 	finalToken += 1
@@ -322,12 +346,8 @@ local function onObjectiveChanged(rawState: any, completed: any)
 	updateBadge()
 	announce(completed)
 	if parsed.Done then
-		if sawActive then
-			sawActive = false
-			showFinal()
-		else
-			hideCard()
-		end
+		sawActive = false
+		showFinal() -- só age na primeira vez; depois some sozinho
 	else
 		sawActive = true
 		render(parsed)
@@ -402,9 +422,12 @@ local function rescan(island: Model)
 	table.clear(marketParts)
 	table.clear(boardParts)
 	table.clear(dockParts)
+	table.clear(projectParts)
 	for _, descendant in island:GetDescendants() do
 		if descendant:IsA("BasePart") then
-			if descendant:GetAttribute("BoatDock") == true then
+			if descendant:GetAttribute("ProjectId") ~= nil then
+				table.insert(projectParts, descendant)
+			elseif descendant:GetAttribute("BoatDock") == true then
 				table.insert(dockParts, descendant)
 			elseif descendant:GetAttribute("NodeKind") ~= nil then
 				table.insert(nodeParts, descendant)
@@ -511,6 +534,10 @@ local function findTarget(guide: string, guideKey: string?, island: Model, from:
 	elseif guide == "Site" then
 		return positionOf(nearest(padParts, from, function(part: BasePart): boolean
 			return part:GetAttribute("Open") == true
+		end))
+	elseif guide == "Project" then
+		return positionOf(nearest(projectParts, from, function(part: BasePart): boolean
+			return part:GetAttribute("ProjectId") == guideKey
 		end))
 	elseif guide == "Producer" then
 		return positionOf(nearestProducer(island, from, guideKey or "Sawmill"))

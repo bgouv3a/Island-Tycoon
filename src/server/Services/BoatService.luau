@@ -52,7 +52,7 @@ local function dockPoints(slot: number): (Vector3?, CFrame?)
 	if origin == nil then
 		return nil, nil
 	end
-	local buy = origin + Vector3.new(0, 1, 46)
+	local buy = origin + Vector3.new(0, 1, 68) -- fim do píer (Gameplay 2.0)
 	local spawnAt = Vector3.new(origin.X + CONFIG.DockOffset.X, CONFIG.WaterY + HULL_FLOAT, origin.Z + CONFIG.DockOffset.Z)
 	-- Proa (frente = -Z do modelo) apontando para o mar aberto (+Z).
 	return buy, CFrame.lookAt(spawnAt, spawnAt + Vector3.new(0, 0, 1))

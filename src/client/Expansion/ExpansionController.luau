@@ -33,6 +33,7 @@ type SignLabel = { Gui: BillboardGui, Text: TextLabel, Board: BasePart, Area: st
 
 local MESSAGES: { [string]: string } = {
 	AlreadyOwned = "Esta área já é sua.",
+	StageLocked = "Avance de estágio para expandir.",
 	OutOfReach = "Chegue mais perto da placa para expandir.",
 	NotLoaded = "Seus dados ainda estão carregando. Tente em instantes.",
 }

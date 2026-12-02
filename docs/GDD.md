@@ -3,7 +3,9 @@
 > Status: visão e plataformas **aprovadas** em 2026-11-24. Os sistemas de gameplay ainda não foram implementados e exigem aprovação de cada um antes da implementação.
 
 ## 1. Conceito
-Simulador e tycoon para Roblox. O jogador começa com uma ilha pequena e danificada e a reconstrói: coleta recursos, constrói estruturas e automatiza a produção. Cada jogador tem a própria ilha, e as ilhas se conectam socialmente.
+Simulador e tycoon para Roblox. **Promessa (Gameplay 2.0, 2026-12-02): "Comece com uma ilha abandonada e transforme-a em um paraíso tropical."** O jogador começa com uma ilha abandonada e a reconstrói: coleta recursos, reconstrói o píer e os caminhos, constrói estruturas e automatiza a produção. A recompensa principal é a transformação visual da ilha. Cada jogador tem a própria ilha, e as ilhas se conectam socialmente.
+
+Números e regras da reformulação: `docs/gameplay-2.0.md` (fonte única).
 
 ## 2. Pilares de design
 1. **Coleta** — recursos visíveis no mundo, coletados com ações simples e feedback claro.
@@ -12,9 +14,9 @@ Simulador e tycoon para Roblox. O jogador começa com uma ilha pequena e danific
 4. **Ilha própria** — espaço pessoal, com identidade visual e progresso próprio.
 5. **Social** — visitar ilhas de outros jogadores e interagir com eles.
 
-## 3. Loop principal *(proposta, a detalhar por fase)*
+## 3. Loop principal *(Gameplay 2.0, 2026-12-02; detalhes em `docs/gameplay-2.0.md`)*
 ```
-Coletar recursos → Processar/vender → Comprar ou construir → Automatizar → Expandir a ilha → (repete, com mais recursos)
+Coletar → Reconstruir → Produzir → Melhorar → Expandir → Personalizar → (repete, com mais recursos)
 ```
 
 ## 4. Sistemas previstos *(por fase, cada um sujeito a aprovação)*

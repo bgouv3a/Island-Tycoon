@@ -58,6 +58,22 @@ local function labelText(prompt: ProximityPrompt): string
 	return if prompt.ActionText ~= "" then prompt.ActionText else prompt.ObjectText
 end
 
+-- O prompt está numa ilha de outro jogador? (regiões compartilhadas não têm dono e continuam visíveis)
+local function isForeignIsland(prompt: ProximityPrompt): boolean
+	local islands = Workspace:FindFirstChild("Islands")
+	if islands == nil then
+		return false
+	end
+	local node: Instance? = prompt
+	while node ~= nil and node.Parent ~= islands do
+		node = node.Parent
+	end
+	if node == nil then
+		return false
+	end
+	return node:GetAttribute("OwnerUserId") ~= Players.LocalPlayer.UserId
+end
+
 local function hide(prompt: ProximityPrompt)
 	local entry = shown[prompt]
 	if entry == nil then
@@ -72,7 +88,7 @@ end
 
 local function show(prompt: ProximityPrompt, inputType: Enum.ProximityPromptInputType)
 	hide(prompt)
-	if PanelState.AnyOpen() then
+	if PanelState.AnyOpen() or isForeignIsland(prompt) then
 		return
 	end
 	local touch = inputType == Enum.ProximityPromptInputType.Touch
