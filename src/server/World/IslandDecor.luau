@@ -176,12 +176,26 @@ local function pathFlank(rng: Random): Vector2
 	return Vector2.new(side * rng:NextNumber(6.2, 9), rng:NextNumber(13, 27))
 end
 
+-- Elevações suaves de grama (ver Environment.ShapeIsland): vegetação sobe nelas.
+local BUMPS: { Vector2 } = { Vector2.new(-24, 18), Vector2.new(24, 20), Vector2.new(10, -29) }
+local function onBump(rng: Random): Vector2
+	return ring(BUMPS[rng:NextInteger(1, #BUMPS)], 0, 5)(rng)
+end
+-- Bordas das clareiras laterais de terra batida: flores no limite com o gramado.
+local RIMS: { Vector2 } = { Vector2.new(-23, -3), Vector2.new(23, -3), Vector2.new(-13, 12), Vector2.new(13, 12) }
+local function clearingRim(rng: Random): Vector2
+	return ring(RIMS[rng:NextInteger(1, #RIMS)], 7.5, 10)(rng)
+end
+
 local MAIN_JOBS: { Job } = {
-	{ Names = { "arvore_tropical_a", "arvore_tropical_b" }, Count = 5, Cluster = 3, Spread = 5, ScaleMin = 0.85, ScaleMax = 1.1, Spacing = 6, Pad = 2.5, GrassOnly = true, Kind = "tree", Sample = ring(ORIGIN2, 22, 27), Accept = backOrSide },
-	{ Names = { "rocha_a", "rocha_b", "rocha_c" }, Count = 4, Cluster = 2, Spread = 3, ScaleMin = 0.8, ScaleMax = 1.3, Spacing = 3, Pad = 0, GrassOnly = true, Kind = "rock", Sample = ring(ORIGIN2, 20, 28) },
-	{ Names = { "arbusto_a", "arbusto_b", "arbusto_c" }, Count = 10, Cluster = 3, Spread = 3, ScaleMin = 0.8, ScaleMax = 1.25, Spacing = 2.4, Pad = 0, GrassOnly = true, Kind = "small", Sample = ring(ORIGIN2, 17, 26) },
-	{ Names = { "flores_a", "flores_b" }, Count = 8, Cluster = 4, Spread = 2, ScaleMin = 0.9, ScaleMax = 1.25, Spacing = 1.6, Pad = 0, GrassOnly = true, Kind = "small", Sample = pathFlank },
-	{ Names = { "vegetacao_rasteira_a", "vegetacao_rasteira_b" }, Count = 6, Cluster = 3, Spread = 3, ScaleMin = 0.85, ScaleMax = 1.25, Spacing = 1.8, Pad = 0, GrassOnly = false, Kind = "small", Sample = ring(ORIGIN2, 26, 31) },
+	{ Names = { "arvore_tropical_a", "arvore_tropical_b" }, Count = 4, Cluster = 3, Spread = 5, ScaleMin = 0.85, ScaleMax = 1.1, Spacing = 6, Pad = 2.5, GrassOnly = true, Kind = "tree", Sample = ring(ORIGIN2, 24, 29), Accept = backOrSide },
+	{ Names = { "arvore_tropical_a", "arvore_tropical_b" }, Count = 2, Cluster = 1, Spread = 1, ScaleMin = 0.9, ScaleMax = 1.1, Spacing = 6, Pad = 2, GrassOnly = true, Kind = "tree", Sample = onBump },
+	{ Names = { "rocha_a", "rocha_b", "rocha_c" }, Count = 3, Cluster = 2, Spread = 3, ScaleMin = 0.8, ScaleMax = 1.3, Spacing = 3, Pad = 0, GrassOnly = true, Kind = "rock", Sample = ring(ORIGIN2, 22, 30) },
+	{ Names = { "arbusto_a", "arbusto_b", "arbusto_c" }, Count = 7, Cluster = 3, Spread = 3, ScaleMin = 0.8, ScaleMax = 1.25, Spacing = 2.4, Pad = 0, GrassOnly = true, Kind = "small", Sample = ring(ORIGIN2, 19, 29) },
+	{ Names = { "arbusto_a", "arbusto_b", "arbusto_c" }, Count = 4, Cluster = 2, Spread = 3, ScaleMin = 0.9, ScaleMax = 1.3, Spacing = 2.4, Pad = 0, GrassOnly = true, Kind = "small", Sample = onBump },
+	{ Names = { "flores_a", "flores_b" }, Count = 7, Cluster = 4, Spread = 2, ScaleMin = 0.9, ScaleMax = 1.25, Spacing = 1.6, Pad = 0, GrassOnly = true, Kind = "small", Sample = pathFlank },
+	{ Names = { "flores_a", "flores_b" }, Count = 4, Cluster = 2, Spread = 1.6, ScaleMin = 0.9, ScaleMax = 1.2, Spacing = 1.6, Pad = 0, GrassOnly = true, Kind = "small", Sample = clearingRim },
+	{ Names = { "vegetacao_rasteira_a", "vegetacao_rasteira_b" }, Count = 5, Cluster = 3, Spread = 3, ScaleMin = 0.85, ScaleMax = 1.25, Spacing = 1.8, Pad = 0, GrassOnly = false, Kind = "small", Sample = ring(ORIGIN2, 29, 33) },
 }
 
 local EXPANSION_CENTER = Vector2.new(61, -5)

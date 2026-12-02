@@ -11,7 +11,9 @@
       "assetId": "97934156434654",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "48e9daa93b34ee361315a802663a6083bb707568538efd6062c6b980eae55dbf",
+      "uploadedContentHash": "48e9daa93b34ee361315a802663a6083bb707568538efd6062c6b980eae55dbf"
     },
     "arbusto_b": {
       "file": "assets/exports/arbusto_b.fbx",
@@ -20,7 +22,9 @@
       "assetId": "71550950384151",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "d420d4d5824a469689a2d9ebf71b569284b9a183c86f6870302f11c0ff63b9e4",
+      "uploadedContentHash": "d420d4d5824a469689a2d9ebf71b569284b9a183c86f6870302f11c0ff63b9e4"
     },
     "arbusto_c": {
       "file": "assets/exports/arbusto_c.fbx",
@@ -29,7 +33,9 @@
       "assetId": "131853834373706",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "104b2d2bd7784352b9c03b06bc341a91d05dc82a65f90c9431b6902dd0ff4d6d",
+      "uploadedContentHash": "104b2d2bd7784352b9c03b06bc341a91d05dc82a65f90c9431b6902dd0ff4d6d"
     },
     "arvore_tropical_a": {
       "file": "assets/exports/arvore_tropical_a.fbx",
@@ -38,7 +44,9 @@
       "assetId": "118428640879850",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "e392196594498954260d86d7eb490d58c008df4ed0b169525c616d1070d4e83c",
+      "uploadedContentHash": "e392196594498954260d86d7eb490d58c008df4ed0b169525c616d1070d4e83c"
     },
     "arvore_tropical_b": {
       "file": "assets/exports/arvore_tropical_b.fbx",
@@ -47,7 +55,9 @@
       "assetId": "103156057713864",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "2f64810d28fd22d8bfc2937ddac585205cf100b57297fac7c3bcb33c81879669",
+      "uploadedContentHash": "2f64810d28fd22d8bfc2937ddac585205cf100b57297fac7c3bcb33c81879669"
     },
     "flores_a": {
       "file": "assets/exports/flores_a.fbx",
@@ -56,7 +66,9 @@
       "assetId": "126426359187569",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "ba75be8f1270a6002f744599a52ed5b6fd733fc23ee499b7f6d46d49c7ddad0d",
+      "uploadedContentHash": "ba75be8f1270a6002f744599a52ed5b6fd733fc23ee499b7f6d46d49c7ddad0d"
     },
     "flores_b": {
       "file": "assets/exports/flores_b.fbx",
@@ -65,7 +77,9 @@
       "assetId": "119475824065513",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "1a652799dddda2298e0186da0ea6ebd92605398212d3c376644407b4e4f3bf12",
+      "uploadedContentHash": "1a652799dddda2298e0186da0ea6ebd92605398212d3c376644407b4e4f3bf12"
     },
     "palmeira_teste": {
       "file": "assets/exports/palmeira_teste.fbx",
@@ -79,7 +93,9 @@
       "revision": 1,
       "uploadedSha256": "b0177965fe2385f6237ca157f4d9a970ea784e1207176dc5e24bb324a8376122",
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "b361446331e34b8f4a69d5a588292430d56c495be6477abba082b16dcd140e36",
+      "uploadedContentHash": "b361446331e34b8f4a69d5a588292430d56c495be6477abba082b16dcd140e36"
     },
     "palmeira_v2_b": {
       "file": "assets/exports/palmeira_v2_b.fbx",
@@ -88,7 +104,9 @@
       "assetId": "80197530287424",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "294901e4cee0017334a1d7f419bec9617efbb26549deef23b8c011485ebe8896",
+      "uploadedContentHash": "294901e4cee0017334a1d7f419bec9617efbb26549deef23b8c011485ebe8896"
     },
     "palmeira_v2_c": {
       "file": "assets/exports/palmeira_v2_c.fbx",
@@ -97,7 +115,9 @@
       "assetId": "102622314636982",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "d0e84d15fc01b008f820433fbf189d8e10212cfe9e18ee4e2b40e6b4c2c6e0aa",
+      "uploadedContentHash": "d0e84d15fc01b008f820433fbf189d8e10212cfe9e18ee4e2b40e6b4c2c6e0aa"
     },
     "rocha_a": {
       "file": "assets/exports/rocha_a.fbx",
@@ -106,7 +126,9 @@
       "assetId": "120661187504341",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "0c3470a5af0cfaa123c0de2227300ac9f9295a0c60e8384c1528a78a526192b1",
+      "uploadedContentHash": "0c3470a5af0cfaa123c0de2227300ac9f9295a0c60e8384c1528a78a526192b1"
     },
     "rocha_b": {
       "file": "assets/exports/rocha_b.fbx",
@@ -115,7 +137,9 @@
       "assetId": "93897354862148",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "48d210b7899c3b048a13c092b8d20118e4d8446dd5251e7665c1ca60d6b66342",
+      "uploadedContentHash": "48d210b7899c3b048a13c092b8d20118e4d8446dd5251e7665c1ca60d6b66342"
     },
     "rocha_c": {
       "file": "assets/exports/rocha_c.fbx",
@@ -124,7 +148,9 @@
       "assetId": "140499636461386",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "468b6b3c98f7344c2f097852babd4136ea98118762a8aa2cba0a4e1732d26e4d",
+      "uploadedContentHash": "468b6b3c98f7344c2f097852babd4136ea98118762a8aa2cba0a4e1732d26e4d"
     },
     "vegetacao_rasteira_a": {
       "file": "assets/exports/vegetacao_rasteira_a.fbx",
@@ -133,7 +159,9 @@
       "assetId": "117344319031190",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "3b9d602eee8da35b5a186b50c9d1514290f7eb050e914e94ea4aea547d780ac2",
+      "uploadedContentHash": "3b9d602eee8da35b5a186b50c9d1514290f7eb050e914e94ea4aea547d780ac2"
     },
     "vegetacao_rasteira_b": {
       "file": "assets/exports/vegetacao_rasteira_b.fbx",
@@ -142,7 +170,9 @@
       "assetId": "76923620809841",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "65f2b31d052a388f51e199ae8603d48fbec682bc539079cbef3e6f12d4464441",
+      "uploadedContentHash": "65f2b31d052a388f51e199ae8603d48fbec682bc539079cbef3e6f12d4464441"
     },
     "veio_cobre": {
       "file": "assets/exports/veio_cobre.fbx",
@@ -151,7 +181,9 @@
       "assetId": "78147320458304",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "0eb361cb8cea09964e6cbfcc7e6b079fd1c3165c57c3e45d4998c7819d1e822f",
+      "uploadedContentHash": "0eb361cb8cea09964e6cbfcc7e6b079fd1c3165c57c3e45d4998c7819d1e822f"
     },
     "veio_pedra": {
       "file": "assets/exports/veio_pedra.fbx",
@@ -160,7 +192,257 @@
       "assetId": "102193330069755",
       "revision": 1,
       "moderation": "Approved",
-      "uploadedAt": "2026-11-28"
+      "uploadedAt": "2026-11-28",
+      "contentHash": "34b98594eee256bdae8408b19f80ba4e5a600f9f1ae53910d24c90adb396763d",
+      "uploadedContentHash": "34b98594eee256bdae8408b19f80ba4e5a600f9f1ae53910d24c90adb396763d"
+    },
+    "cabana": {
+      "file": "assets/exports/cabana.fbx",
+      "sha256": "9f7aa53b26834d0153b0e55641ed249de0a5b30c13a382f3d6bd998a65622627",
+      "contentHash": "918b9394353d7e8271884c7cdac22519d470e2aeb2b4040b29e37586b9279021",
+      "revision": 1,
+      "assetId": "80865540747423",
+      "uploadedContentHash": "918b9394353d7e8271884c7cdac22519d470e2aeb2b4040b29e37586b9279021",
+      "uploadedSha256": "9f7aa53b26834d0153b0e55641ed249de0a5b30c13a382f3d6bd998a65622627",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "serraria": {
+      "file": "assets/exports/serraria.fbx",
+      "sha256": "8f2cf5aab256e40c81311858749cf3c4d2130343a11976cb263bbd1412b3b0c6",
+      "contentHash": "ad1e055c9011ad94adcf8bbc703cc1633cabc851d396ea5b5f8b40596e1a512a",
+      "revision": 1,
+      "assetId": "123204371773658",
+      "uploadedContentHash": "ad1e055c9011ad94adcf8bbc703cc1633cabc851d396ea5b5f8b40596e1a512a",
+      "uploadedSha256": "8f2cf5aab256e40c81311858749cf3c4d2130343a11976cb263bbd1412b3b0c6",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "pedreira": {
+      "file": "assets/exports/pedreira.fbx",
+      "sha256": "6a5bf57ae28e1744b27dcf188d327fb245e07f12893b716e485e9fe2c9420467",
+      "contentHash": "e3d11b5fccf89098e2cd851ba2624313484e9ba6014bf7f321950e35074ea2bb",
+      "revision": 1,
+      "assetId": "110032703104014",
+      "uploadedContentHash": "e3d11b5fccf89098e2cd851ba2624313484e9ba6014bf7f321950e35074ea2bb",
+      "uploadedSha256": "6a5bf57ae28e1744b27dcf188d327fb245e07f12893b716e485e9fe2c9420467",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "carpintaria": {
+      "file": "assets/exports/carpintaria.fbx",
+      "sha256": "19995876937cea6607e841c38feed2ae992487f7bfa1c31687e5b398777f1b1d",
+      "contentHash": "df69695106a24cbd6f3b410c3d19ea5654eb32b4a5fda854dd72fc1e0def0df7",
+      "revision": 1,
+      "assetId": "134982382790786",
+      "uploadedContentHash": "df69695106a24cbd6f3b410c3d19ea5654eb32b4a5fda854dd72fc1e0def0df7",
+      "uploadedSha256": "19995876937cea6607e841c38feed2ae992487f7bfa1c31687e5b398777f1b1d",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "mercado": {
+      "file": "assets/exports/mercado.fbx",
+      "sha256": "52a65d2440efe1b4d424696dd89b42e4a311f644f40412dd85ea08b965ffcbd6",
+      "contentHash": "f4ebaebda61ee780c35ca7d86a73b4061ca3491ab32060bf26e03aa7a2fd3a7d",
+      "revision": 1,
+      "assetId": "118095175483904",
+      "uploadedContentHash": "f4ebaebda61ee780c35ca7d86a73b4061ca3491ab32060bf26e03aa7a2fd3a7d",
+      "uploadedSha256": "52a65d2440efe1b4d424696dd89b42e4a311f644f40412dd85ea08b965ffcbd6",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "armazem": {
+      "file": "assets/exports/armazem.fbx",
+      "sha256": "1d66144011661df1a366c579161e94386497f2b9dd1d9a880fc9388489ecc86c",
+      "contentHash": "4b0eea5c7fe4f84f89c983fa1fac4d16ce8510b666260c0c8a2b63faaf8a129d",
+      "revision": 1,
+      "assetId": "131059657433842",
+      "uploadedContentHash": "4b0eea5c7fe4f84f89c983fa1fac4d16ce8510b666260c0c8a2b63faaf8a129d",
+      "uploadedSha256": "1d66144011661df1a366c579161e94386497f2b9dd1d9a880fc9388489ecc86c",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "loja": {
+      "file": "assets/exports/loja.fbx",
+      "sha256": "ffd97ba58acc9d00f648a50daad0eb0054bc9a53b01efed2ac5967edcbe9511d",
+      "contentHash": "6944ef5cb76be1bd61f35292fbdf5c2b77434a7cb8d77e202886a1d1f8f1c711",
+      "revision": 1,
+      "assetId": "95003864979989",
+      "uploadedContentHash": "6944ef5cb76be1bd61f35292fbdf5c2b77434a7cb8d77e202886a1d1f8f1c711",
+      "uploadedSha256": "ffd97ba58acc9d00f648a50daad0eb0054bc9a53b01efed2ac5967edcbe9511d",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "capitania": {
+      "file": "assets/exports/capitania.fbx",
+      "sha256": "36405fd1608a3ca9dec0e1949c5e94e0d08cc15bfb76f1746db959ad34fc42f1",
+      "contentHash": "996513d4ff021725bbaad4d407b691690fd9e7af90a273eba6dc98465ca8428c",
+      "revision": 1,
+      "assetId": "128973212054749",
+      "uploadedContentHash": "996513d4ff021725bbaad4d407b691690fd9e7af90a273eba6dc98465ca8428c",
+      "uploadedSha256": "36405fd1608a3ca9dec0e1949c5e94e0d08cc15bfb76f1746db959ad34fc42f1",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "farol": {
+      "file": "assets/exports/farol.fbx",
+      "sha256": "08a6141e3580c8ecf4bbe64a43fd901eaa84aea481697b3cab08b87bfa76d72b",
+      "contentHash": "8ff501c40fa6bda92dc9ea9548b00e8dd1d58c9fd3e4ffdb0f9d981ef0f82303",
+      "revision": 1,
+      "assetId": "96606925655453",
+      "uploadedContentHash": "8ff501c40fa6bda92dc9ea9548b00e8dd1d58c9fd3e4ffdb0f9d981ef0f82303",
+      "uploadedSha256": "08a6141e3580c8ecf4bbe64a43fd901eaa84aea481697b3cab08b87bfa76d72b",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "pier_modulo": {
+      "file": "assets/exports/pier_modulo.fbx",
+      "sha256": "a3bf961aff329e7b012ef00ba43ba33171b43e8d7fa8525c2311705b5bfd5ce0",
+      "contentHash": "8a639981932c62460d85a9923835e7200f924beb9e52e0774d83a59df071b6fa",
+      "revision": 1,
+      "assetId": "137168957840829",
+      "uploadedContentHash": "8a639981932c62460d85a9923835e7200f924beb9e52e0774d83a59df071b6fa",
+      "uploadedSha256": "a3bf961aff329e7b012ef00ba43ba33171b43e8d7fa8525c2311705b5bfd5ce0",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "placa_expansao": {
+      "file": "assets/exports/placa_expansao.fbx",
+      "sha256": "5247bc2f0d2db94a14b0899848f51791a52fb5dc508359a75a4b0d03d0cb8ef7",
+      "contentHash": "17e9dc7a7f52974703ae8b9d5dfc4d53f46ce53dae40126f241e58e5f067445f",
+      "revision": 1,
+      "assetId": "134291585570661",
+      "uploadedContentHash": "17e9dc7a7f52974703ae8b9d5dfc4d53f46ce53dae40126f241e58e5f067445f",
+      "uploadedSha256": "5247bc2f0d2db94a14b0899848f51791a52fb5dc508359a75a4b0d03d0cb8ef7",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "barril": {
+      "file": "assets/exports/barril.fbx",
+      "sha256": "7a63e1f36722c1e3949ca9455e5289781c3db229c2caa3f77fbfa34964d471ca",
+      "contentHash": "903b5f43011d1a418426872cc0f0ec00ddb945b07e7eed9846e18ad153a34c00",
+      "revision": 1,
+      "assetId": "73008958697379",
+      "uploadedContentHash": "903b5f43011d1a418426872cc0f0ec00ddb945b07e7eed9846e18ad153a34c00",
+      "uploadedSha256": "7a63e1f36722c1e3949ca9455e5289781c3db229c2caa3f77fbfa34964d471ca",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "caixote": {
+      "file": "assets/exports/caixote.fbx",
+      "sha256": "0c7d4a0ffaca92ed63a21b6cda72d28a79179c55ae613b5c9696395093fbf677",
+      "contentHash": "af909b1b53efd09acfaa9e6cfa8557eba3b88b2ff001bee40d832db002c37c7b",
+      "revision": 1,
+      "assetId": "134468518288405",
+      "uploadedContentHash": "af909b1b53efd09acfaa9e6cfa8557eba3b88b2ff001bee40d832db002c37c7b",
+      "uploadedSha256": "0c7d4a0ffaca92ed63a21b6cda72d28a79179c55ae613b5c9696395093fbf677",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "caixote_aberto": {
+      "file": "assets/exports/caixote_aberto.fbx",
+      "sha256": "db3057a579c14b748163c66862143f979330f4a508bfa26a9855bf9f8bf53b76",
+      "contentHash": "e6715655da89c1f4e849730fed9b04e086c1b94907b5b7beb1ed2f9255d645cb",
+      "revision": 1,
+      "assetId": "114218108956728",
+      "uploadedContentHash": "e6715655da89c1f4e849730fed9b04e086c1b94907b5b7beb1ed2f9255d645cb",
+      "uploadedSha256": "db3057a579c14b748163c66862143f979330f4a508bfa26a9855bf9f8bf53b76",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "lanterna_poste": {
+      "file": "assets/exports/lanterna_poste.fbx",
+      "sha256": "4e60ba8608415f5dd1430d09c9ba830ae0400d46571062f93eec2af7302b6e69",
+      "contentHash": "9174edd6f9da0e046c2fb2e89f5681381f0b4e8652ad50ee93ea82ccbba578e1",
+      "revision": 1,
+      "assetId": "89524640488904",
+      "uploadedContentHash": "9174edd6f9da0e046c2fb2e89f5681381f0b4e8652ad50ee93ea82ccbba578e1",
+      "uploadedSha256": "4e60ba8608415f5dd1430d09c9ba830ae0400d46571062f93eec2af7302b6e69",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "lanterna_mesa": {
+      "file": "assets/exports/lanterna_mesa.fbx",
+      "sha256": "386f82c7157a830eb897c0630a634c2f077fe6e03bce563930247f875cff9cad",
+      "contentHash": "869ae359b187229d7607d1639f4e17eab5850fa1b20536b27e6139d8505237ae",
+      "revision": 1,
+      "assetId": "116947481933697",
+      "uploadedContentHash": "869ae359b187229d7607d1639f4e17eab5850fa1b20536b27e6139d8505237ae",
+      "uploadedSha256": "386f82c7157a830eb897c0630a634c2f077fe6e03bce563930247f875cff9cad",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "rolo_corda": {
+      "file": "assets/exports/rolo_corda.fbx",
+      "sha256": "314338402b36d892defb5bdfffe0cd3999c7822a8260eeb73a09b4eb27baeb27",
+      "contentHash": "9545532762e64e641a0c491c4a083b8bea1565d179b06e84e37f5abca941e2ed",
+      "revision": 1,
+      "assetId": "138163668083898",
+      "uploadedContentHash": "9545532762e64e641a0c491c4a083b8bea1565d179b06e84e37f5abca941e2ed",
+      "uploadedSha256": "314338402b36d892defb5bdfffe0cd3999c7822a8260eeb73a09b4eb27baeb27",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "banco": {
+      "file": "assets/exports/banco.fbx",
+      "sha256": "99e6559d50f41c1eae9a72af2f01306e67a0d8d01a805a1a57b8308c10df5686",
+      "contentHash": "eed8888eacdc7b3bb9c03c7d8b8d7c3896fc9c5d6766c2388cc5e789f95b46dd",
+      "revision": 1,
+      "assetId": "133425353800691",
+      "uploadedContentHash": "eed8888eacdc7b3bb9c03c7d8b8d7c3896fc9c5d6766c2388cc5e789f95b46dd",
+      "uploadedSha256": "99e6559d50f41c1eae9a72af2f01306e67a0d8d01a805a1a57b8308c10df5686",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "placa_madeira": {
+      "file": "assets/exports/placa_madeira.fbx",
+      "sha256": "a8106aad7c2f9d9b52673cb6fb436e36913ae38a2597f8143516ffcafcd16086",
+      "contentHash": "28ff820ed7450a7e459aed66bc41b7b95843d5e01edffae86d8c5cc3d8662ac3",
+      "revision": 1,
+      "assetId": "85505631243963",
+      "uploadedContentHash": "28ff820ed7450a7e459aed66bc41b7b95843d5e01edffae86d8c5cc3d8662ac3",
+      "uploadedSha256": "a8106aad7c2f9d9b52673cb6fb436e36913ae38a2597f8143516ffcafcd16086",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "ferramentas": {
+      "file": "assets/exports/ferramentas.fbx",
+      "sha256": "7517de10be67da3e512a6834f6efd2c4cad1fd9c6cb11bb98e46d1c8e7148657",
+      "contentHash": "6157f1008d70ffca12e923b6122bac7563178b876d29a8fe6d0f5c72734e596b",
+      "revision": 1,
+      "assetId": "105567284360611",
+      "uploadedContentHash": "6157f1008d70ffca12e923b6122bac7563178b876d29a8fe6d0f5c72734e596b",
+      "uploadedSha256": "7517de10be67da3e512a6834f6efd2c4cad1fd9c6cb11bb98e46d1c8e7148657",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "pilha_tabuas": {
+      "file": "assets/exports/pilha_tabuas.fbx",
+      "sha256": "d1bcc865426d90de2f4ab2b05511035daa5dd1d5546460681741acfb31987849",
+      "contentHash": "736e554e3b81422345c12a8afeb598dfb2110d46257716383c0f31e970bf8e77",
+      "revision": 1,
+      "assetId": "120613918617104",
+      "uploadedContentHash": "736e554e3b81422345c12a8afeb598dfb2110d46257716383c0f31e970bf8e77",
+      "uploadedSha256": "d1bcc865426d90de2f4ab2b05511035daa5dd1d5546460681741acfb31987849",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "saco": {
+      "file": "assets/exports/saco.fbx",
+      "sha256": "15e7ecff41a77a52adb80ba6c93287ca25d95847b56649d60bb13c402ec941b9",
+      "contentHash": "1ad285e378b2b5ca841fddde6ef38754d389d9feb958d2fd68f7142c85135e2a",
+      "revision": 1,
+      "assetId": "137169854670867",
+      "uploadedContentHash": "1ad285e378b2b5ca841fddde6ef38754d389d9feb958d2fd68f7142c85135e2a",
+      "uploadedSha256": "15e7ecff41a77a52adb80ba6c93287ca25d95847b56649d60bb13c402ec941b9",
+      "moderation": "Approved",
+      "uploadedAt": "2026-12-01"
+    },
+    "rede_pesca": {
+      "file": "assets/exports/rede_pesca.fbx",
+      "sha256": "529d1607faf05558e1691356878c2ad6bd3704ba92d9da94f9360bc459d3f374",
+      "contentHash": "96117d2b37ee406c03591efbedb73a27ddd660be8b47ef9acf0bfa1d2beab7e9",
+      "skip": "adiado no manifesto"
     }
   }
 }

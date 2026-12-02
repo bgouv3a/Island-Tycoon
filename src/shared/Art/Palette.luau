@@ -16,12 +16,14 @@
 
 local Palette = {
 	-- Mundo
-	Grass = Color3.fromRGB(116, 172, 92),
+	Grass = Color3.fromRGB(108, 170, 84),
 	GrassDark = Color3.fromRGB(92, 146, 78),
 	Sand = Color3.fromRGB(244, 224, 170),
 	SandWet = Color3.fromRGB(222, 192, 132),
 	Water = Color3.fromRGB(34, 172, 204),
-	WaterSoft = Color3.fromRGB(44, 124, 156), -- cor do Terrain Water: turquesa menos saturado
+	WaterSoft = Color3.fromRGB(40, 132, 150), -- cor do Terrain Water: azul-esverdeado (turquesa só no raso, pelo fundo claro)
+	DirtPath = Color3.fromRGB(190, 156, 108), -- terra batida (caminhos e clareiras de construção)
+	SeabedFar = Color3.fromRGB(22, 70, 104), -- fundo do mar afastado das ilhas
 	RockLight = Color3.fromRGB(176, 178, 184),
 	Rock = Color3.fromRGB(150, 154, 162),
 	RockDark = Color3.fromRGB(118, 124, 136),

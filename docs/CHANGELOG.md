@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### 2026-12-01 — Evolução Artística 2.0
+- Terreno: grama dominante, caminhos de terra, praia só na borda, pequenas elevações; oceano azul-esverdeado e luz de fim de tarde (Environment/IslandDecor/Regions).
+- Biblioteca Arte 2.0 (Blender): 23 modelos, 22 enviados por Open Cloud e aprovados (rede de pesca adiada). Integrados: máquinas (níveis e animações), cabana, mercado do píer, armazém, loja, capitania e farol; reserva nos modelos antigos (D-058).
+- Registro por hash de conteúdo e geração determinística (D-057); `tools/assets/registry.py`.
+- Regressão: `Logic/LoadNotifier` + 4 testes para a corrida de inicialização dos serviços; carregamento por partes com `NatureLibrary.Await` (D-059).
+- Testes: 164 aprovados; fluxos de coleta, abastecimento, melhoria (mudança visual de nível) e animações validados no Studio; persistência após reiniciar. Não verificado: aparência no Studio (capturas pretas), celular.
+
 ### 2026-11-28 — Biblioteca de natureza integrada
 - 17 modelos do Blender enviados por Open Cloud (aprovados pela moderação), registro `assets/asset_registry.json`, dados gerados em `Shared/Art/NatureAssets` (D-053, D-054).
 - `World/NatureLibrary`: palmeiras (3 variações), veios de pedra e de cobre nos nós de coleta, com reserva nos modelos antigos (D-055). Coleta e regeneração testadas no Studio.

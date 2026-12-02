@@ -18,18 +18,38 @@ local InsertService = game:GetService("InsertService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-local NatureAssets = require(ReplicatedStorage:WaitForChild("Shared").Art.NatureAssets)
+local Art = ReplicatedStorage:WaitForChild("Shared").Art
+local NatureAssets = require(Art.NatureAssets)
+local BuildingAssets = require(Art.BuildingAssets)
+
+-- Natureza e construções/máquinas (Arte 2.0) no mesmo carregador.
+local ALL: { [string]: NatureAssets.Asset } = {}
+for name, asset in NatureAssets do
+	ALL[name] = asset
+end
+for name, asset in BuildingAssets do
+	ALL[name] = asset
+end
 
 local NatureLibrary = {}
 
 local LOAD_TIMEOUT_SECONDS = 15
 -- Assets cuja peça inteira colide mesmo sem grupo-base (rochas de decoração bloqueiam a passagem).
 local SOLID_WITHOUT_BASE: { [string]: boolean } = { rocha_a = true, rocha_b = true, rocha_c = true }
+-- Peças funcionais que também colidem (balcão do mercado).
+local SOLID_FUNCTIONAL: { [string]: boolean } = { Counter = true }
+-- Animação das peças das máquinas no cliente (ProductionController): Blade, Wheel e Log já são
+-- animados pelo nome; as demais recebem os atributos genéricos Spin (rad/s no X local) ou Bob.
+local SPIN: { [string]: number } = { Saw = 8, Pulley = 3 }
+local BOB: { [string]: number } = { Drill = 0.6 }
 
 type Template = { Model: Model }
 
 local templates: { [string]: Template } = {}
-local preloaded = false
+local started = false
+local finished: { [string]: boolean } = {} -- carregados ou que falharam
+local pending = 0
+local startedAt = 0
 
 local function inList(list: { string }?, value: string): boolean
 	return list ~= nil and table.find(list, value) ~= nil
@@ -41,9 +61,21 @@ local function prepare(name: string, asset: NatureAssets.Asset, root: Instance):
 	local count = 0
 	for _, descendant in root:GetDescendants() do
 		if descendant:IsA("MeshPart") then
-			local spec = asset.Parts[descendant.Name]
+			-- O Blender acrescenta ".001" quando um nome se repete; o contrato usa o nome limpo.
+			local clean = string.gsub(descendant.Name, "%.%d+$", "")
+			descendant.Name = clean
+			local spec = asset.Parts[clean]
 			local isBase = spec ~= nil and inList(asset.Base, spec.Group)
-			local solid = isBase or SOLID_WITHOUT_BASE[name] == true
+			local solid = isBase or SOLID_WITHOUT_BASE[name] == true or SOLID_FUNCTIONAL[clean] == true
+			local tier = if asset.Tiers ~= nil then asset.Tiers[clean] else nil
+			if tier ~= nil then
+				descendant:SetAttribute("MinLevel", tier) -- Models.ApplyLevel mostra/esconde pelo nível
+			end
+			if SPIN[clean] ~= nil then
+				descendant:SetAttribute("Spin", SPIN[clean])
+			elseif BOB[clean] ~= nil then
+				descendant:SetAttribute("Bob", BOB[clean])
+			end
 			descendant.Anchored = true
 			descendant.Material = Enum.Material.SmoothPlastic
 			if spec ~= nil then
@@ -60,6 +92,10 @@ local function prepare(name: string, asset: NatureAssets.Asset, root: Instance):
 	if count == 0 then
 		model:Destroy()
 		return nil
+	end
+	local primary = model:FindFirstChild("Base")
+	if primary ~= nil and primary:IsA("BasePart") then
+		model.PrimaryPart = primary
 	end
 
 	-- Pivô no chão, no centro dos grupos-base (ou do modelo inteiro).
@@ -88,18 +124,19 @@ local function prepare(name: string, asset: NatureAssets.Asset, root: Instance):
 	return model
 end
 
--- Carrega todos os assets (em paralelo) e espera até LOAD_TIMEOUT_SECONDS. Pode esperar (yield).
-function NatureLibrary.Preload()
-	if preloaded then
+-- Começa a carregar todos os assets em paralelo, sem esperar. Chame cedo (antes do terreno) para
+-- o download correr junto com a geração do mundo.
+function NatureLibrary.Start()
+	if started then
 		return
 	end
-	preloaded = true
+	started = true
+	startedAt = os.clock()
 	local storage = Instance.new("Folder")
 	storage.Name = "NatureTemplates"
 	storage.Parent = ServerStorage
 
-	local pending = 0
-	for name, asset in NatureAssets do
+	for name, asset in ALL do
 		pending += 1
 		task.spawn(function()
 			local ok, result = pcall(InsertService.LoadAsset, InsertService, asset.AssetId)
@@ -113,16 +150,57 @@ function NatureLibrary.Preload()
 			else
 				warn(`[NatureLibrary] Asset {name} ({asset.AssetId}) não carregou; usando o modelo antigo: {tostring(result)}`)
 			end
+			finished[name] = true
 			pending -= 1
 		end)
 	end
-	local deadline = os.clock() + LOAD_TIMEOUT_SECONDS
+end
+
+-- Garante o carregamento (inicia se preciso) e espera até LOAD_TIMEOUT_SECONDS desde o início.
+-- Pode esperar (yield).
+function NatureLibrary.Preload()
+	NatureLibrary.Start()
+	local deadline = startedAt + LOAD_TIMEOUT_SECONDS
 	while pending > 0 and os.clock() < deadline do
-		task.wait(0.1)
+		task.wait(0.05)
 	end
 	if pending > 0 then
 		warn(`[NatureLibrary] {pending} asset(s) não carregaram a tempo; usando os modelos antigos para eles`)
 	end
+	local count = 0
+	for _ in templates do
+		count += 1
+	end
+	print(`[NatureLibrary] {count} modelos prontos {string.format("%.2f", os.clock() - startedAt)} s após o início do carregamento`)
+end
+
+-- Espera só os assets pedidos (carregados ou com falha), até LOAD_TIMEOUT_SECONDS desde o início.
+-- Cada parte do mundo espera apenas o que usa, em vez de todos os modelos. Pode esperar (yield).
+function NatureLibrary.Await(names: { string })
+	NatureLibrary.Start()
+	local deadline = startedAt + LOAD_TIMEOUT_SECONDS
+	while os.clock() < deadline do
+		local ready = true
+		for _, name in names do
+			if ALL[name] ~= nil and not finished[name] then
+				ready = false
+				break
+			end
+		end
+		if ready then
+			return
+		end
+		task.wait(0.05)
+	end
+end
+
+-- Nomes dos assets de natureza (usados pelas ilhas e nós de coleta).
+function NatureLibrary.NatureNames(): { string }
+	local names = {}
+	for name in NatureAssets do
+		table.insert(names, name)
+	end
+	return names
 end
 
 function NatureLibrary.Has(name: string): boolean
@@ -142,7 +220,7 @@ function NatureLibrary.Spawn(name: string, cframe: CFrame, scale: number?): (Mod
 	end
 	model:PivotTo(cframe)
 
-	local asset = NatureAssets[name]
+	local asset = ALL[name]
 	local base: BasePart? = nil
 	local baseVolume = -1
 	local top: { BasePart } = {}

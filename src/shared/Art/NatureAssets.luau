@@ -6,6 +6,8 @@
 	Cada asset: AssetId (modelo no Roblox), Height (altura em studs), Parts (nome da peça →
 	cor hex e grupo), Base (grupos que ficam sempre) e Top (grupos que somem na recuperação
 	dos nós de coleta). Peças do importador chegam cinza: a cor vem daqui.
+	Máquinas: Functional lista as peças com papel no jogo (Base, Output, Input, Blade...) e
+	Tiers dá o nível mínimo de cada peça de evolução (atributo MinLevel).
 ]]
 
 export type Part = { Color: string, Group: string }
@@ -15,9 +17,11 @@ export type Asset = {
 	Parts: { [string]: Part },
 	Base: { string }?,
 	Top: { string }?,
+	Functional: { string }?,
+	Tiers: { [string]: number }?,
 }
 
-local NatureAssets: { [string]: Asset } = {
+local Assets: { [string]: Asset } = {
 	arbusto_a = {
 		AssetId = 97934156434654,
 		Height = 3.15,
@@ -246,4 +250,4 @@ local NatureAssets: { [string]: Asset } = {
 	},
 }
 
-return NatureAssets
+return Assets

@@ -35,6 +35,7 @@ local DeepCopy = require(Shared.Logic.DeepCopy)
 local Transaction = require(Shared.Logic.Transaction)
 local PlayerMigrations = require(Shared.Logic.PlayerMigrations)
 local ProfileSource = require(Shared.Logic.ProfileSource)
+local LoadNotifier = require(Shared.Logic.LoadNotifier)
 
 -- Biblioteca de terceiros (Wally: lm-loleris/profilestore@=1.0.3).
 local ProfileStore = require(ServerScriptService:WaitForChild("ServerPackages"):WaitForChild("ProfileStore"))
@@ -65,7 +66,10 @@ local MSG_SESSION_ENDED = "Sua sessão foi encerrada porque sua conta foi carreg
 
 local store: any = nil
 local profiles: { [Player]: Profile } = {}
-local loadedCallbacks: { (player: Player) -> () } = {}
+-- Avisos de perfil carregado (inclui serviços que se inscrevem depois da carga; ver Logic/LoadNotifier).
+local loadedNotifier = LoadNotifier.new(function(callback: (Player) -> (), player: Player)
+	task.spawn(callback, player)
+end)
 local changedCallbacks: { (player: Player) -> () } = {}
 local changePending: { [Player]: boolean } = {}
 local useMock = false
@@ -144,12 +148,11 @@ local function loadProfile(player: Player)
 
 	profile.OnSessionEnd:Connect(function()
 		profiles[player] = nil
+		LoadNotifier.Forget(loadedNotifier, player)
 		kickIfPresent(player, MSG_SESSION_ENDED)
 	end)
 
-	for _, callback in loadedCallbacks do
-		task.spawn(callback, player)
-	end
+	LoadNotifier.Notify(loadedNotifier, player)
 end
 
 local function onPlayerAdded(player: Player)
@@ -160,6 +163,7 @@ local function onPlayerRemoving(player: Player)
 	local profile = profiles[player]
 	profiles[player] = nil
 	changePending[player] = nil
+	LoadNotifier.Forget(loadedNotifier, player)
 	if profile ~= nil then
 		profile:EndSession()
 	end
@@ -291,10 +295,7 @@ end
 -- Jogadores cujo perfil já carregou antes do registro também são avisados (um serviço pode
 -- iniciar depois da carga, por exemplo quando a inicialização anterior esperou por assets).
 function DataService.OnLoaded(callback: (player: Player) -> ())
-	table.insert(loadedCallbacks, callback)
-	for player in profiles do
-		task.spawn(callback, player)
-	end
+	LoadNotifier.Subscribe(loadedNotifier, callback)
 end
 
 -- Registra uma função chamada depois de mutações bem-sucedidas (agrupadas por quadro).

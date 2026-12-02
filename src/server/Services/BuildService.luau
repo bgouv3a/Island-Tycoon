@@ -24,6 +24,18 @@ local Gameplay = require(Shared.Config.Gameplay)
 local Build = require(Shared.Logic.Build)
 local Validate = require(Shared.Logic.Validate)
 local Models = require(Shared.Art.Models)
+local NatureLibrary = require(script.Parent.Parent.World.NatureLibrary)
+
+-- Estruturas com modelo da biblioteca Arte 2.0 (Blender). Sem modelo carregado, usa Shared/Art/Models.
+local STRUCTURE_ASSETS: { [string]: string } = {
+	Sawmill = "serraria",
+	Quarry = "pedreira",
+	Workshop = "carpintaria",
+	Cabin = "cabana",
+}
+-- Escala por estrutura: a Cabana (9,4 studs com beiral e jardim) encosta na Carpintaria em
+-- pontos vizinhos (B4/B8); 0,92 dá folga sem mudar o layout.
+local STRUCTURE_SCALE: { [string]: number } = { Cabin = 0.92 }
 local Palette = require(Shared.Art.Palette)
 local DataService = require(script.Parent.DataService)
 local IslandService = require(script.Parent.IslandService)
@@ -190,7 +202,24 @@ local function spawnStructure(slot: number, siteId: string, structureId: string)
 		return
 	end
 
-	local structure = Models.Structure(structureId, cframe)
+	local structure: Model? = nil
+	local assetName = STRUCTURE_ASSETS[structureId]
+	if assetName ~= nil then
+		NatureLibrary.Await({ assetName }) -- só espera se o modelo ainda estiver carregando
+		if slotPlaced[siteId] ~= nil or placed[slot] ~= slotPlaced then
+			return -- outra chamada ocupou o ponto, ou a ilha foi limpa, durante a espera
+		end
+		local libModel = NatureLibrary.Spawn(assetName, cframe, STRUCTURE_SCALE[structureId])
+		if libModel ~= nil and libModel.PrimaryPart ~= nil then
+			Models.ApplyLevel(libModel, 1) -- peças de nível escondidas até o ProductionService publicar o nível
+			structure = libModel
+		elseif libModel ~= nil then
+			libModel:Destroy()
+		end
+	end
+	if structure == nil then
+		structure = Models.Structure(structureId, cframe)
+	end
 	if structure == nil then
 		return
 	end

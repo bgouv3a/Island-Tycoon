@@ -14,6 +14,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Palette = require(ReplicatedStorage:WaitForChild("Shared").Art.Palette)
+local Gameplay = require(ReplicatedStorage:WaitForChild("Shared").Config.Gameplay)
 
 local Environment = {}
 
@@ -33,34 +34,34 @@ groundParams.IgnoreWater = true
 
 function Environment.ConfigureLighting()
 	-- Fim de tarde suave: sol baixo e quente, sombras definidas, névoa leve para profundidade.
-	Lighting.ClockTime = 16.4
-	Lighting.Brightness = 2.4
+	Lighting.ClockTime = 16.9 -- sol mais baixo: sombras longas e definidas
+	Lighting.Brightness = 2.9
 	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.2
-	Lighting.Ambient = Color3.fromRGB(98, 90, 98)
-	Lighting.OutdoorAmbient = Color3.fromRGB(132, 122, 128)
+	Lighting.ShadowSoftness = 0.12
+	Lighting.Ambient = Color3.fromRGB(84, 82, 98) -- sombras levemente frias contra o sol quente
+	Lighting.OutdoorAmbient = Color3.fromRGB(118, 114, 130)
 	Lighting.EnvironmentDiffuseScale = 1
-	Lighting.EnvironmentSpecularScale = 0.35
-	Lighting.ColorShift_Top = Color3.fromRGB(255, 224, 186)
+	Lighting.EnvironmentSpecularScale = 0.3
+	Lighting.ColorShift_Top = Color3.fromRGB(255, 214, 160)
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.18
-	atmosphere.Offset = 0.2
-	atmosphere.Color = Color3.fromRGB(214, 224, 238)
-	atmosphere.Decay = Color3.fromRGB(246, 178, 130)
-	atmosphere.Glare = 0.2
-	atmosphere.Haze = 0.7
+	atmosphere.Density = 0.3
+	atmosphere.Offset = 0.25
+	atmosphere.Color = Color3.fromRGB(196, 212, 232)
+	atmosphere.Decay = Color3.fromRGB(255, 170, 112)
+	atmosphere.Glare = 0.35
+	atmosphere.Haze = 1.1
 	atmosphere.Parent = Lighting
 
 	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
-	bloom.Intensity = 0.4
-	bloom.Size = 22
-	bloom.Threshold = 1.9
+	bloom.Intensity = 0.35
+	bloom.Size = 20
+	bloom.Threshold = 2.0
 	bloom.Parent = Lighting
 
 	local sunRays = Lighting:FindFirstChildOfClass("SunRaysEffect") or Instance.new("SunRaysEffect")
-	sunRays.Intensity = 0.06
-	sunRays.Spread = 0.7
+	sunRays.Intensity = 0.08
+	sunRays.Spread = 0.8
 	sunRays.Parent = Lighting
 
 	-- Desfoque de profundidade atrapalha a leitura e custa no celular.
@@ -70,10 +71,10 @@ function Environment.ConfigureLighting()
 	end
 
 	local grading = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
-	grading.Saturation = 0.08
-	grading.Contrast = 0.06
-	grading.Brightness = 0.0
-	grading.TintColor = Color3.fromRGB(255, 243, 224)
+	grading.Saturation = 0.1
+	grading.Contrast = 0.1
+	grading.Brightness = -0.01
+	grading.TintColor = Color3.fromRGB(255, 238, 216)
 	grading.Parent = Lighting
 end
 
@@ -98,18 +99,18 @@ end
 -- Oceano entre os dois cantos (X, Z), com fundo de areia.
 function Environment.FillOcean(minCorner: Vector2, maxCorner: Vector2)
 	local terrain = Workspace.Terrain
-	terrain.WaterColor = Palette.WaterSoft -- turquesa dessaturado (o ciano puro cansava a vista)
-	terrain.WaterTransparency = 0.38 -- vê o fundo: areia clara perto das praias, azul profundo longe
-	terrain.WaterReflectance = 0.2
-	terrain.WaterWaveSize = 0.2
-	terrain.WaterWaveSpeed = 8
+	terrain.WaterColor = Palette.WaterSoft -- azul-esverdeado; o turquesa vem do fundo claro no raso
+	terrain.WaterTransparency = 0.6 -- vê a areia clara perto das praias; longe o fundo escuro domina
+	terrain.WaterReflectance = 0.14
+	terrain.WaterWaveSize = 0.3
+	terrain.WaterWaveSpeed = 9
 	-- A ilha usa LeafyGrass: textura baixa e sem a grama decorativa alta do material Grass
 	-- (Terrain.GrassLength só pode ser alterado por plugin, então não é reproduzível por código).
 	terrain:SetMaterialColor(Enum.Material.LeafyGrass, Palette.Grass)
-	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet) -- areia úmida
-	terrain:SetMaterialColor(Enum.Material.Sand, Palette.Sand)
-	terrain:SetMaterialColor(Enum.Material.Ground, Palette.SandWet)
-	terrain:SetMaterialColor(Enum.Material.Mud, Palette.SeaDeep) -- fundo do mar profundo
+	terrain:SetMaterialColor(Enum.Material.Ground, Palette.DirtPath) -- terra batida: caminhos e clareiras
+	terrain:SetMaterialColor(Enum.Material.Sandstone, Palette.SandWet) -- areia úmida junto à água
+	terrain:SetMaterialColor(Enum.Material.Sand, Palette.Sand) -- praia e areia submersa clara
+	terrain:SetMaterialColor(Enum.Material.Mud, Palette.SeabedFar) -- fundo do mar afastado
 	terrain:SetMaterialColor(Enum.Material.Pavement, Palette.StonePlaza)
 	terrain:SetMaterialColor(Enum.Material.Cobblestone, Palette.StoneEdge)
 	terrain:SetMaterialColor(Enum.Material.Grass, Palette.Moss)
@@ -139,20 +140,20 @@ function Environment.ShapeIsland(origin: Vector3, rng: Random)
 
 	-- Encosta submersa e praia (contorno irregular com bolhas ao redor).
 	cylinder(Vector3.new(0, -12, 0), 12, 46, Enum.Material.Sand)
-	cylinder(Vector3.new(0, -8, 0), 14, 38, Enum.Material.Sand)
+	cylinder(Vector3.new(0, -8, 0), 14, 37, Enum.Material.Sand)
 	for index = 1, 6 do
 		local angle = index / 6 * math.pi * 2 + rng:NextNumber(-0.3, 0.3)
-		local distance = rng:NextNumber(30, 34)
+		local distance = rng:NextNumber(30, 33)
 		cylinder(
 			Vector3.new(math.cos(angle) * distance, -8, math.sin(angle) * distance),
 			14,
-			rng:NextNumber(8, 12),
+			rng:NextNumber(7, 10),
 			Enum.Material.Sand
 		)
 	end
 
-	-- Grama, também com borda irregular. A frente (+Z) fica livre para a praia do píer.
-	cylinder(Vector3.new(0, -3, 0), 6, 29, GRASS)
+	-- Grama dominante, também com borda irregular. A praia de borda fica só nos últimos studs.
+	cylinder(Vector3.new(0, -3, 0), 6, 31, GRASS)
 	for index = 1, 5 do
 		local angle = math.pi + index / 6 * math.pi + rng:NextNumber(-0.2, 0.2) -- metade de trás (-Z)
 		local distance = rng:NextNumber(20, 24)
@@ -164,59 +165,129 @@ function Environment.ShapeIsland(origin: Vector3, rng: Random)
 		)
 	end
 
-	-- Colina no fundo à esquerda e rochas no fundo à direita.
+	-- Colina no fundo à esquerda, rochas no fundo à direita e elevações suaves de grama nas
+	-- laterais e no fundo, longe dos pontos (só passam do gramado a menos de ~6 studs do centro).
 	terrain:FillBall(origin + Vector3.new(-17, -6, -19), 11, GRASS)
 	terrain:FillBall(origin + Vector3.new(24, -3, -20), 5, Enum.Material.Rock)
-
-	-- Clareira de construção e caminho até a praia da frente, em areia, no mesmo nível da grama.
-	cylinder(Vector3.new(0, -2, -3), 4, 17, Enum.Material.Sand)
-	terrain:FillBlock(CFrame.new(origin + Vector3.new(0, -2, 17)), Vector3.new(7, 4, 26), Enum.Material.Sand)
-	-- Clareiras dos pontos B5 a B8 (X, Z; ver Config/Gameplay), planas e no mesmo nível. Raio 6,
-	-- acima do mínimo de 5 studs porque o Terrain arredonda em células de 4 studs.
-	local clearings = { Vector2.new(-13, 12), Vector2.new(13, 12), Vector2.new(-23, -3), Vector2.new(23, -3) }
-	for _, spot in clearings do
-		cylinder(Vector3.new(spot.X, -2, spot.Y), 4, 6, Enum.Material.Sand)
+	for _, bump in { Vector3.new(-24, -8, 18), Vector3.new(24, -8, 20), Vector3.new(10, -8, -29) } do
+		terrain:FillBall(origin + bump, 10, GRASS)
 	end
 
-	-- A areia gravada sobre a grama nem sempre vence na célula do topo (o material continua grama,
-	-- e não areia). Troca o material célula a célula, sem mudar a altura do terreno.
-	-- `half` é a metade do lado (retângulo) ou o raio (círculo) da área, relativa ao centro.
-	local function sandCells(center: Vector2, half: Vector2, round: boolean)
-		local cell = 4
-		local cx, cz = origin.X + center.X, origin.Z + center.Y
-		for x = math.floor((cx - half.X) / cell) * cell, math.ceil((cx + half.X) / cell) * cell - cell, cell do
-			for z = math.floor((cz - half.Y) / cell) * cell, math.ceil((cz + half.Y) / cell) * cell - cell, cell do
-				local dx, dz = x + cell / 2 - cx, z + cell / 2 - cz
-				local inside = if round then dx * dx + dz * dz <= half.X * half.X else math.abs(dx) <= half.X and math.abs(dz) <= half.Y
-				if inside then
-					local region = Region3.new(Vector3.new(x, origin.Y - 4, z), Vector3.new(x + cell, origin.Y + 4, z + cell))
-					terrain:ReplaceMaterial(region, cell, GRASS, Enum.Material.Sand)
-				end
+	-- Topo: grama, terra batida nos caminhos e clareiras (ClearingMaterial), areia só na borda e
+	-- areia úmida junto à água. A altura não muda: só o material da célula do topo.
+	Environment.PaintIsland(origin, 52, origin.Y, GRASS, function(x: number, z: number): Enum.Material?
+		return Environment.ClearingMaterial(x - origin.X, z - origin.Z)
+	end)
+end
+
+-- Caminhos naturais (X, Z relativos ao centro da ilha): chegada -> praça -> máquinas -> píer.
+local PATHS: { { Vector2 } } = {
+	{ Vector2.new(0, 27), Vector2.new(1.5, 23), Vector2.new(-1, 18), Vector2.new(0.5, 13), Vector2.new(0, 8), Vector2.new(0, 2), Vector2.new(0, -3) },
+	{ Vector2.new(0, -1), Vector2.new(-7, -3), Vector2.new(-13, -1), Vector2.new(-18, -5), Vector2.new(-23, -3) },
+	{ Vector2.new(0, -1), Vector2.new(7, -3), Vector2.new(13, -1), Vector2.new(18, -5), Vector2.new(23, -3) },
+	{ Vector2.new(0, 13), Vector2.new(-7, 14), Vector2.new(-13, 12) },
+	{ Vector2.new(0, 13), Vector2.new(7, 14), Vector2.new(13, 12) },
+}
+
+local function segmentDistance(p: Vector2, a: Vector2, b: Vector2): number
+	local ab = b - a
+	local t = math.clamp((p - a):Dot(ab) / ab:Dot(ab), 0, 1)
+	return (p - (a + ab * t)).Magnitude
+end
+
+-- Material do topo para um ponto (X, Z) relativo ao centro de uma ilha, dentro do gramado:
+-- Ground (terra batida) nos caminhos, praça e clareiras dos pontos de construção; Sand na praia do
+-- píer; nil = gramado. Só muda o material (a área continua plana).
+function Environment.ClearingMaterial(dx: number, dz: number): Enum.Material?
+	local p = Vector2.new(dx, dz)
+	if dz >= 27.5 and dx >= -16 and dx <= 10 then
+		return Enum.Material.Sand -- praia do píer e do mercado
+	end
+	if (p - Vector2.new(0, -3)).Magnitude <= 5.5 then
+		return Enum.Material.Ground -- praça central
+	end
+	for _, site in Gameplay.Build.Sites do
+		if (p - site).Magnitude <= 5 then
+			return Enum.Material.Ground -- clareira de construção
+		end
+	end
+	for _, path in PATHS do
+		for index = 1, #path - 1 do
+			if segmentDistance(p, path[index], path[index + 1]) <= 2.3 then
+				return Enum.Material.Ground
 			end
 		end
 	end
-	for _, spot in clearings do
-		sandCells(spot, Vector2.new(6, 6), true)
-	end
-	sandCells(Vector2.new(0, -3), Vector2.new(17, 17), true) -- clareira central
-	sandCells(Vector2.new(0, 17), Vector2.new(4, 13), false) -- caminho até a praia
+	return nil
+end
 
-	-- Faixa de areia úmida junto à água: células de praia abaixo do nível do gramado viram
-	-- Ground (cor SandWet), sem mudar alturas. Células que ainda não respondem ao raycast ficam como estão.
+-- Pinta o topo do terreno em torno de `center` (metade do lado `half`), sem mudar alturas, lendo e
+-- gravando os voxels de uma vez (barato). Regras, por coluna de 4 studs:
+-- - dentro do gramado (camada logo abaixo do topo = `grassMat`): topo de areia vira `classify(x, z)` ou grama;
+-- - fora do gramado, na praia: células junto à água (vizinho mais baixo) viram Sandstone (areia úmida).
+-- `baseY` é a altura do gramado. As células do topo ficam em [baseY - 4, baseY).
+function Environment.PaintIsland(
+	center: Vector3,
+	half: number,
+	baseY: number,
+	grassMat: Enum.Material,
+	classify: ((number, number) -> Enum.Material?)?
+)
+	local terrain = Workspace.Terrain
 	local cell = 4
-	for x = math.floor((origin.X - 48) / cell) * cell, math.ceil((origin.X + 48) / cell) * cell - cell, cell do
-		for z = math.floor((origin.Z - 48) / cell) * cell, math.ceil((origin.Z + 48) / cell) * cell - cell, cell do
-			local dx, dz = x + cell / 2 - origin.X, z + cell / 2 - origin.Z
-			local distance = math.sqrt(dx * dx + dz * dz)
-			if distance > 28 and distance < 48 then
-				local hit = Workspace:Raycast(Vector3.new(dx + origin.X, 60, dz + origin.Z), Vector3.new(0, -120, 0), groundParams)
-				if hit ~= nil and hit.Material == Enum.Material.Sand and hit.Position.Y < origin.Y - 0.5 and hit.Position.Y > WATER_TOP - 5 then
-					local y0 = math.floor((hit.Position.Y - 0.1) / cell) * cell
-					terrain:ReplaceMaterial(Region3.new(Vector3.new(x, y0, z), Vector3.new(x + cell, y0 + cell, z + cell)), cell, Enum.Material.Sand, Enum.Material.Ground)
+	local x0 = math.floor((center.X - half) / cell) * cell
+	local z0 = math.floor((center.Z - half) / cell) * cell
+	local x1 = math.ceil((center.X + half) / cell) * cell
+	local z1 = math.ceil((center.Z + half) / cell) * cell
+	local layer0 = math.floor(baseY / cell) * cell
+	local y0 = layer0 - 20
+	local region = Region3.new(Vector3.new(x0, y0, z0), Vector3.new(x1, layer0 + 8, z1))
+	local mats, occ = terrain:ReadVoxels(region, cell)
+	local nx, ny, nz = mats.Size.X, mats.Size.Y, mats.Size.Z
+	local topLayer = (layer0 - cell - y0) / cell + 1
+	local grassLayer = topLayer - 1
+
+	-- Camada sólida mais alta de cada coluna (ignora ar e água).
+	local tops = table.create(nx)
+	for ix = 1, nx do
+		local column = table.create(nz, 0)
+		for iz = 1, nz do
+			for iy = ny, 1, -1 do
+				local m = mats[ix][iy][iz]
+				if m ~= Enum.Material.Air and m ~= Enum.Material.Water and occ[ix][iy][iz] > 0.5 then
+					column[iz] = iy
+					break
+				end
+			end
+		end
+		tops[ix] = column
+	end
+
+	local function lowerNeighbor(ix: number, iz: number, top: number): boolean
+		for _, step in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
+			local jx, jz = ix + step[1], iz + step[2]
+			if jx >= 1 and jx <= nx and jz >= 1 and jz <= nz and tops[jx][jz] < top then
+				return true
+			end
+		end
+		return false
+	end
+
+	for ix = 1, nx do
+		for iz = 1, nz do
+			local top = tops[ix][iz]
+			local current = if top ~= 0 then mats[ix][top][iz] else Enum.Material.Air
+			if current == Enum.Material.Sand or current == grassMat then
+				if top >= topLayer and mats[ix][grassLayer][iz] == grassMat then
+					local wx, wz = x0 + (ix - 0.5) * cell, z0 + (iz - 0.5) * cell
+					mats[ix][top][iz] = (if classify ~= nil then classify(wx, wz) else nil) or grassMat
+				elseif current == Enum.Material.Sand and top == topLayer and lowerNeighbor(ix, iz, top) then
+					mats[ix][top][iz] = Enum.Material.Sandstone
 				end
 			end
 		end
 	end
+	terrain:WriteVoxels(region, cell, mats, occ)
 end
 
 export type ExpansionShape = {
@@ -275,16 +346,13 @@ function Environment.ShapeExpansion(origin: Vector3, shape: ExpansionShape, rng:
 			GRASS
 		)
 	end
-	-- Caminho de areia vindo da faixa até o meio da área nova.
-	terrain:FillBlock(
-		CFrame.new((bridgeEnd + center.X) / 2 - 1, origin.Y - 2, center.Z),
-		Vector3.new(center.X - bridgeEnd + 2, 4, 6),
-		Enum.Material.Sand
-	)
-	for x = math.floor(bridgeEnd / 4) * 4, math.ceil(center.X / 4) * 4 - 4, 4 do
-		local region = Region3.new(Vector3.new(x, origin.Y - 4, center.Z - 4), Vector3.new(x + 4, origin.Y + 4, center.Z + 4))
-		terrain:ReplaceMaterial(region:ExpandToGrid(4), 4, GRASS, Enum.Material.Sand)
-	end
+	-- Topo: gramado dominante, terra batida no caminho e nas clareiras, praia só na borda.
+	Environment.PaintIsland(center, shape.Radius + 18, origin.Y, GRASS, function(x: number, z: number): Enum.Material?
+		if math.abs(z - center.Z) <= 3.2 and x >= bridgeEnd - 2 and x <= center.X then
+			return Enum.Material.Ground
+		end
+		return Environment.ClearingMaterial(x - origin.X, z - origin.Z)
+	end)
 	return true
 end
 

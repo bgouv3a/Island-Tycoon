@@ -68,7 +68,12 @@ local function shapeLand(center: Vector3, radius: number, rng: Random, grass: En
 		local distance = radius * rng:NextNumber(0.75, 0.95)
 		cylinder(Vector3.new(math.cos(angle) * distance, -8, math.sin(angle) * distance), 14, rng:NextNumber(8, 14), Enum.Material.Sand)
 	end
-	cylinder(Vector3.new(0, -3, 0), 6, radius * 0.78, grass)
+	cylinder(Vector3.new(0, -3, 0), 6, radius * 0.86, grass)
+end
+
+-- Pinta o topo da região: gramado dominante (areia só na borda, areia úmida junto à água).
+local function paintTop(center: Vector3, radius: number, grass: Enum.Material)
+	Environment.PaintIsland(center, radius + 24, center.Y, grass, nil)
 end
 
 -- A superfície gravada sobre o gramado nem sempre vence na célula do topo: troca o material célula a
@@ -229,7 +234,20 @@ end
 -- ---------------------------------------------------------------------------------------------
 
 -- Armazém (madeira clara, telhado turquesa, portão largo com placa dourada, carga na frente).
+-- Prédio da biblioteca Arte 2.0 no lugar do modelo por código. Falso se o asset não carregou.
+local function libraryBuilding(parent: Instance, name: string, cf: CFrame): boolean
+	local model = NatureLibrary.Spawn(name, cf)
+	if model == nil then
+		return false
+	end
+	model.Parent = parent
+	return true
+end
+
 local function warehouse(parent: Instance, cf: CFrame)
+	if libraryBuilding(parent, "armazem", cf) then
+		return -- modelo da biblioteca Arte 2.0; o código abaixo é a reserva
+	end
 	Make(parent, "Foundation", Vector3.new(10.4, 0.7, 8.4), cf * CFrame.new(0, 0.35, 0), Palette.StoneEdge)
 	Make(parent, "Walls", Vector3.new(9.4, 4.6, 7.4), cf * CFrame.new(0, 3, 0), Palette.PlankLight)
 	for _, x in { -4.7, 4.7 } do
@@ -269,6 +287,9 @@ end
 
 -- Loja (paredes creme, telhado turquesa, vitrine, toldo listrado, placa dourada suspensa).
 local function shop(parent: Instance, cf: CFrame)
+	if libraryBuilding(parent, "loja", cf) then
+		return -- modelo da biblioteca Arte 2.0; o código abaixo é a reserva
+	end
 	Make(parent, "Foundation", Vector3.new(8.2, 0.6, 6.8), cf * CFrame.new(0, 0.3, 0), Palette.StoneEdge)
 	Make(parent, "Walls", Vector3.new(7.2, 4, 6), cf * CFrame.new(0, 2.6, 0), Palette.Wall)
 	for _, x in { -3.6, 3.6 } do
@@ -309,6 +330,9 @@ end
 
 -- Farol/torre do porto: torre listrada turquesa/creme, galeria, sala da luz e cúpula.
 local function lighthouse(parent: Instance, cf: CFrame)
+	if libraryBuilding(parent, "farol", cf) then
+		return -- modelo da biblioteca Arte 2.0; o código abaixo é a reserva
+	end
 	Make(parent, "Foundation", Vector3.new(1, 8, 8) , cf * CFrame.new(0, 0.5, 0) * CYL_UP, Palette.StoneEdge, { Shape = CYL })
 	local dia = { 6.4, 5.8, 5.2, 4.6 }
 	for index = 1, 4 do
@@ -330,6 +354,9 @@ end
 
 -- Capitania do porto: casa de pedra clara com telhado turquesa, bandeira e roda de leme na fachada.
 local function harborOffice(parent: Instance, cf: CFrame)
+	if libraryBuilding(parent, "capitania", cf) then
+		return -- modelo da biblioteca Arte 2.0; o código abaixo é a reserva
+	end
 	Make(parent, "Foundation", Vector3.new(7, 0.5, 6), cf * CFrame.new(0, 0.25, 0), Palette.StoneEdge)
 	Make(parent, "Walls", Vector3.new(6, 3.6, 5), cf * CFrame.new(0, 2.3, 0), Palette.StonePlaza)
 	Make(parent, "RoofFront", Vector3.new(6.8, 2, 3), cf * CFrame.new(0, 5.1, -1.5), Palette.Awning, { Wedge = true })
@@ -352,6 +379,7 @@ local function harborOffice(parent: Instance, cf: CFrame)
 end
 
 local function buildCommerce(center: Vector3, radius: number, parent: Instance): (BasePart, BasePart?)
+	NatureLibrary.Await({ "armazem", "loja", "farol", "capitania" })
 	local terrain = Workspace.Terrain
 	shapeLand(center, radius, Random.new(7001), Enum.Material.LeafyGrass)
 	-- Praça e caminhos em pedra clara (Pavement).
@@ -359,6 +387,7 @@ local function buildCommerce(center: Vector3, radius: number, parent: Instance):
 	terrain:FillBlock(CFrame.new(center + Vector3.new(0, -2, 26)), Vector3.new(8, 4, 28), Enum.Material.Pavement) -- ao porto
 	terrain:FillBlock(CFrame.new(center + Vector3.new(-24, -2, -4)), Vector3.new(16, 4, 8), Enum.Material.Pavement) -- ao armazém
 	terrain:FillBlock(CFrame.new(center + Vector3.new(24, -2, -4)), Vector3.new(16, 4, 8), Enum.Material.Pavement) -- à loja
+	paintTop(center, radius, Enum.Material.LeafyGrass)
 	Environment.WaitForGround(center, 3)
 	retexture(center, Vector2.zero, Vector2.new(17, 17), true, Enum.Material.LeafyGrass, Enum.Material.Pavement)
 	retexture(center, Vector2.new(0, 26), Vector2.new(4, 14), false, Enum.Material.LeafyGrass, Enum.Material.Pavement)
@@ -549,6 +578,7 @@ local function buildWild(center: Vector3, radius: number, parent: Instance): Bas
 	terrain:FillBall(center + Vector3.new(26, -9, -22), 12, Enum.Material.Grass)
 	terrain:FillBall(center + Vector3.new(-36, -5, -22), 7, Enum.Material.Rock)
 	terrain:FillBall(center + Vector3.new(36, -5, 8), 6, Enum.Material.Rock)
+	paintTop(center, radius, Enum.Material.Grass)
 	-- Praia de chegada ao sul (+Z) e trilha de terra até as ruínas.
 	terrain:FillBlock(CFrame.new(center + Vector3.new(0, -2, radius * 0.6)), Vector3.new(16, 4, 18), Enum.Material.Sand)
 	terrain:FillBlock(CFrame.new(center + Vector3.new(0, -2, 6)), Vector3.new(8, 4, 52), Enum.Material.Ground)

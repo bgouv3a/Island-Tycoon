@@ -267,7 +267,18 @@ local function buildMarket(slot: number, origin: Vector3, model: Model)
 	local y = Environment.GroundY(x, z, origin.Y)
 	-- Balcão de frente para o caminho do píer (x = 0).
 	local cframe = CFrame.lookAt(Vector3.new(x, y, z), Vector3.new(origin.X, y, z))
-	local stall, counter = Models.MarketStall(cframe)
+	-- Barraca do mercado: modelo da biblioteca (balcão "Counter") ou o antigo, como reserva.
+	local stall: Model, counter: BasePart
+	local libStall = NatureLibrary.Spawn("mercado", cframe)
+	local libCounter = if libStall ~= nil then libStall:FindFirstChild("Counter") else nil
+	if libStall ~= nil and libCounter ~= nil and libCounter:IsA("BasePart") then
+		stall, counter = libStall, libCounter
+	else
+		if libStall ~= nil then
+			libStall:Destroy()
+		end
+		stall, counter = Models.MarketStall(cframe)
+	end
 	counter:SetAttribute("Market", true)
 	counter:SetAttribute("IslandSlot", slot)
 
@@ -637,6 +648,9 @@ function IslandService.Init()
 	assert(not initialized, "IslandService.Init chamado mais de uma vez")
 	initialized = true
 
+	-- Modelos da biblioteca de natureza: o download corre em paralelo com a geração do terreno.
+	NatureLibrary.Start()
+
 	-- Ambiente: iluminação, peças do template e oceano cobrindo toda a grade de ilhas.
 	Environment.ConfigureLighting()
 	Environment.HideTemplateParts()
@@ -653,7 +667,10 @@ function IslandService.Init()
 		Environment.ShapeIsland(originFor(slot), Random.new(slot))
 	end
 	-- Modelos da biblioteca de natureza (carregados em paralelo; os que falharem usam o modelo antigo).
-	NatureLibrary.Preload()
+	-- As ilhas usam a natureza e o mercado; construções e regiões esperam os próprios modelos.
+	local needed = NatureLibrary.NatureNames()
+	table.insert(needed, "mercado")
+	NatureLibrary.Await(needed)
 	if not Environment.WaitForGround(originFor(1), 5) then
 		warn("[IslandService] Terreno não respondeu a tempo; objetos usarão a altura padrão do chão")
 	end

@@ -1,0 +1,3005 @@
+{
+  "unidade": "1 unidade Blender = 1 stud; Z-up no Blender; FBX Y-up (x, altura, profundidade); frente = -Y Blender (-Z Roblox); pivo no chao",
+  "exportFbx": "scale_length=0.01, apply_unit_scale=True, apply_scale_options=FBX_SCALE_NONE, global_scale=1.0, axis_forward=-Z, axis_up=Y, bake_space_transform=True, mesh_smooth_type=FACE; importar no Studio com fator 1",
+  "novosTons": {
+    "FruitRed": "#DC463C",
+    "IronDark": "#3E424E",
+    "LampGlow": "#FFE28C",
+    "SackCloth": "#CEB892"
+  },
+  "assets": {
+    "cabana": {
+      "fbx": "assets/exports/cabana.fbx",
+      "triangles": 1934,
+      "triangleBudget": 2000,
+      "sizeStuds": {
+        "x": 9.44,
+        "y_altura": 7.25,
+        "z_profundidade": 9.3
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 22
+        },
+        {
+          "object": "Fundacao_StoneEdge",
+          "group": "Fundacao",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 200
+        },
+        {
+          "object": "Fundacao_Rock",
+          "group": "Fundacao",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 180
+        },
+        {
+          "object": "Parede_Cream",
+          "group": "Parede",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 12
+        },
+        {
+          "object": "Empena_Cream",
+          "group": "Empena",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 16
+        },
+        {
+          "object": "Pilar_Plank",
+          "group": "Pilar",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 128
+        },
+        {
+          "object": "Telhado_Terracotta",
+          "group": "Telhado",
+          "colorRole": "Terracotta",
+          "hex": "#C85A3E",
+          "triangles": 24
+        },
+        {
+          "object": "Telha_TerracottaDark",
+          "group": "Telha",
+          "colorRole": "TerracottaDark",
+          "hex": "#A44430",
+          "triangles": 168
+        },
+        {
+          "object": "Chamine_RockLight",
+          "group": "Chamine",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 160
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 132
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 48
+        },
+        {
+          "object": "Detalhe_Door",
+          "group": "Detalhe",
+          "colorRole": "Door",
+          "hex": "#784C30",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_TerracottaDark",
+          "group": "Detalhe",
+          "colorRole": "TerracottaDark",
+          "hex": "#A44430",
+          "triangles": 72
+        },
+        {
+          "object": "Detalhe_Terracotta",
+          "group": "Detalhe",
+          "colorRole": "Terracotta",
+          "hex": "#C85A3E",
+          "triangles": 144
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 48
+        },
+        {
+          "object": "Detalhe_FlowerPink",
+          "group": "Detalhe",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 120
+        },
+        {
+          "object": "Detalhe_FlowerYellow",
+          "group": "Detalhe",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 160
+        },
+        {
+          "object": "Detalhe_Leaf",
+          "group": "Detalhe",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 191
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_StonePlaza",
+          "group": "Detalhe",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_RockDark",
+          "group": "Detalhe",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_LeafLight",
+          "group": "Detalhe",
+          "colorRole": "LeafLight",
+          "hex": "#68AA58",
+          "triangles": 49
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Fundacao",
+        "Parede",
+        "Pilar"
+      ],
+      "topGroups": [
+        "Telhado",
+        "Telha",
+        "Empena",
+        "Chamine"
+      ],
+      "suggestedCollision": "Base e Parede/Pilar: caixas (CanCollide); telhado, enfeites e flores: sem colisao",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "serraria": {
+      "fbx": "assets/exports/serraria.fbx",
+      "triangles": 2736,
+      "triangleBudget": 4000,
+      "sizeStuds": {
+        "x": 9.6,
+        "y_altura": 10.15,
+        "z_profundidade": 8.98
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "Dirt",
+          "hex": "#B89062",
+          "triangles": 22
+        },
+        {
+          "object": "Borda_StoneEdge",
+          "group": "Borda",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 220
+        },
+        {
+          "object": "Borda_Rock",
+          "group": "Borda",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 220
+        },
+        {
+          "object": "Piso_Plank",
+          "group": "Piso",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 24
+        },
+        {
+          "object": "Piso_PlankLight",
+          "group": "Piso",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 24
+        },
+        {
+          "object": "Telhado_ThatchRoof",
+          "group": "Telhado",
+          "colorRole": "ThatchRoof",
+          "hex": "#D6B060",
+          "triangles": 24
+        },
+        {
+          "object": "Telhado_ThatchDark",
+          "group": "Telhado",
+          "colorRole": "ThatchDark",
+          "hex": "#B08846",
+          "triangles": 180
+        },
+        {
+          "object": "Palha_ThatchDark",
+          "group": "Palha",
+          "colorRole": "ThatchDark",
+          "hex": "#B08846",
+          "triangles": 8
+        },
+        {
+          "object": "Log",
+          "group": "Log",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 28
+        },
+        {
+          "object": "Blade",
+          "group": "Blade",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 92
+        },
+        {
+          "object": "Wheel",
+          "group": "Wheel",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 188
+        },
+        {
+          "object": "Output",
+          "group": "Output",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 48
+        },
+        {
+          "object": "Detalhe_TrunkDark",
+          "group": "Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 64
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 160
+        },
+        {
+          "object": "Detalhe_Industrial",
+          "group": "Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 40
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 266
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 62
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 37
+        },
+        {
+          "object": "Detalhe_IndustrialDark",
+          "group": "Detalhe",
+          "colorRole": "IndustrialDark",
+          "hex": "#C0681E",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_Trunk",
+          "group": "Detalhe",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 72
+        },
+        {
+          "object": "Detalhe_Sawdust",
+          "group": "Detalhe",
+          "colorRole": "Sawdust",
+          "hex": "#E6C892",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_PlankDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_Industrial",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_Metal",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_Plank",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_IronDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 100
+        },
+        {
+          "object": "Tier2_Detalhe_LampGlow",
+          "group": "Tier2_Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 64
+        },
+        {
+          "object": "Tier3_Detalhe_Metal",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 76
+        },
+        {
+          "object": "Tier3_Detalhe_Industrial",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 28
+        },
+        {
+          "object": "Tier3_Detalhe_Gold",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_Awning",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 4
+        },
+        {
+          "object": "Tier3_Detalhe_Cream",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 2
+        },
+        {
+          "object": "Tier4_Detalhe_TrunkDark",
+          "group": "Tier4_Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 32
+        },
+        {
+          "object": "Tier4_Detalhe_RopeFiber",
+          "group": "Tier4_Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 40
+        },
+        {
+          "object": "Tier4_Detalhe_ThatchRoof",
+          "group": "Tier4_Detalhe",
+          "colorRole": "ThatchRoof",
+          "hex": "#D6B060",
+          "triangles": 12
+        },
+        {
+          "object": "Tier4_Detalhe_ThatchDark",
+          "group": "Tier4_Detalhe",
+          "colorRole": "ThatchDark",
+          "hex": "#B08846",
+          "triangles": 32
+        },
+        {
+          "object": "Tier4_Detalhe_Plank",
+          "group": "Tier4_Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 152
+        },
+        {
+          "object": "Tier4_Detalhe_MetalDark",
+          "group": "Tier4_Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 64
+        },
+        {
+          "object": "Tier4_Detalhe_PlankLight",
+          "group": "Tier4_Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 44
+        },
+        {
+          "object": "Tier4_Detalhe_IronDark",
+          "group": "Tier4_Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 12
+        },
+        {
+          "object": "Tier4_Detalhe_PlankDark",
+          "group": "Tier4_Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Tier5_Detalhe_Gold",
+          "group": "Tier5_Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 100
+        },
+        {
+          "object": "Tier5_Detalhe_TrunkDark",
+          "group": "Tier5_Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 13
+        },
+        {
+          "object": "Tier5_Detalhe_Industrial",
+          "group": "Tier5_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 2
+        },
+        {
+          "object": "Tier5_Detalhe_GoldDark",
+          "group": "Tier5_Detalhe",
+          "colorRole": "GoldDark",
+          "hex": "#CC962C",
+          "triangles": 12
+        },
+        {
+          "object": "Tier5_Detalhe_LampGlow",
+          "group": "Tier5_Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 32
+        },
+        {
+          "object": "Tier5_Detalhe_IronDark",
+          "group": "Tier5_Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 40
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Borda",
+        "Piso"
+      ],
+      "topGroups": [
+        "Telhado",
+        "Palha"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); tudo o mais sem colisao; Output/Input sao os pontos de prompt (frente)",
+      "functional": {
+        "Base": "Base",
+        "Output": "Output",
+        "Blade": "Blade",
+        "Wheel": "Wheel",
+        "Log": "Log"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao",
+        "Output": "ponto de coleta (frente-direita)",
+        "Blade": "gira no X local",
+        "Wheel": "gira no X local",
+        "Log": "oscila no X local"
+      },
+      "tiers": {
+        "2": [
+          "Tier2_Detalhe_PlankDark",
+          "Tier2_Detalhe_Industrial",
+          "Tier2_Detalhe_Metal",
+          "Tier2_Detalhe_Plank",
+          "Tier2_Detalhe_IronDark",
+          "Tier2_Detalhe_LampGlow"
+        ],
+        "3": [
+          "Tier3_Detalhe_Metal",
+          "Tier3_Detalhe_Industrial",
+          "Tier3_Detalhe_Gold",
+          "Tier3_Detalhe_Awning",
+          "Tier3_Detalhe_Cream"
+        ],
+        "4": [
+          "Tier4_Detalhe_TrunkDark",
+          "Tier4_Detalhe_RopeFiber",
+          "Tier4_Detalhe_ThatchRoof",
+          "Tier4_Detalhe_ThatchDark",
+          "Tier4_Detalhe_Plank",
+          "Tier4_Detalhe_MetalDark",
+          "Tier4_Detalhe_PlankLight",
+          "Tier4_Detalhe_IronDark",
+          "Tier4_Detalhe_PlankDark"
+        ],
+        "5": [
+          "Tier5_Detalhe_Gold",
+          "Tier5_Detalhe_TrunkDark",
+          "Tier5_Detalhe_Industrial",
+          "Tier5_Detalhe_GoldDark",
+          "Tier5_Detalhe_LampGlow",
+          "Tier5_Detalhe_IronDark"
+        ]
+      },
+      "maxTier": 5,
+      "trianglesByTier": {
+        "1": 1803,
+        "2": 212,
+        "3": 122,
+        "4": 400,
+        "5": 199
+      }
+    },
+    "pedreira": {
+      "fbx": "assets/exports/pedreira.fbx",
+      "triangles": 1998,
+      "triangleBudget": 4000,
+      "sizeStuds": {
+        "x": 9.78,
+        "y_altura": 9.3,
+        "z_profundidade": 9.21
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "QuarryYard",
+          "hex": "#B0A696",
+          "triangles": 22
+        },
+        {
+          "object": "Borda_Rock",
+          "group": "Borda",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 160
+        },
+        {
+          "object": "Borda_RockDark",
+          "group": "Borda",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 140
+        },
+        {
+          "object": "Perna_TrunkDark",
+          "group": "Perna",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 64
+        },
+        {
+          "object": "VigaTopo_TrunkMid",
+          "group": "VigaTopo",
+          "colorRole": "TrunkMid",
+          "hex": "#986A42",
+          "triangles": 12
+        },
+        {
+          "object": "Pulley",
+          "group": "Pulley",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 96
+        },
+        {
+          "object": "Drill",
+          "group": "Drill",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 66
+        },
+        {
+          "object": "Output",
+          "group": "Output",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_RockDark",
+          "group": "Detalhe",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 114
+        },
+        {
+          "object": "Detalhe_Rock",
+          "group": "Detalhe",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 120
+        },
+        {
+          "object": "Detalhe_RockLight",
+          "group": "Detalhe",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 70
+        },
+        {
+          "object": "Detalhe_CopperVein",
+          "group": "Detalhe",
+          "colorRole": "CopperVein",
+          "hex": "#F08A48",
+          "triangles": 84
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 256
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Industrial",
+          "group": "Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 48
+        },
+        {
+          "object": "Detalhe_IndustrialDark",
+          "group": "Detalhe",
+          "colorRole": "IndustrialDark",
+          "hex": "#C0681E",
+          "triangles": 16
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 72
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 13
+        },
+        {
+          "object": "Detalhe_Metal",
+          "group": "Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_IronDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 124
+        },
+        {
+          "object": "Tier2_Detalhe_PlankDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 60
+        },
+        {
+          "object": "Tier2_Detalhe_RockLight",
+          "group": "Tier2_Detalhe",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_Metal",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 112
+        },
+        {
+          "object": "Tier2_Detalhe_LampGlow",
+          "group": "Tier2_Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 64
+        },
+        {
+          "object": "Tier3_Detalhe_RockLight",
+          "group": "Tier3_Detalhe",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 36
+        },
+        {
+          "object": "Tier3_Detalhe_Gold",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_TrunkDark",
+          "group": "Tier3_Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 13
+        },
+        {
+          "object": "Tier3_Detalhe_Industrial",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 2
+        },
+        {
+          "object": "Tier4_Detalhe_CrystalBlue",
+          "group": "Tier4_Detalhe",
+          "colorRole": "CrystalBlue",
+          "hex": "#A0C4EC",
+          "triangles": 36
+        },
+        {
+          "object": "Tier4_Detalhe_CrystalWhite",
+          "group": "Tier4_Detalhe",
+          "colorRole": "CrystalWhite",
+          "hex": "#E2EAF8",
+          "triangles": 18
+        },
+        {
+          "object": "Tier4_Detalhe_Gold",
+          "group": "Tier4_Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 60
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Borda"
+      ],
+      "topGroups": [
+        "VigaTopo",
+        "Perna"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); tudo o mais sem colisao; Output/Input sao os pontos de prompt (frente)",
+      "functional": {
+        "Base": "Base",
+        "Output": "Output",
+        "Drill": "Drill",
+        "Pulley": "Pulley"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao",
+        "Output": "ponto de coleta (frente-direita)",
+        "Drill": "sobe/desce (Y)",
+        "Pulley": "gira no X local"
+      },
+      "tiers": {
+        "2": [
+          "Tier2_Detalhe_IronDark",
+          "Tier2_Detalhe_PlankDark",
+          "Tier2_Detalhe_RockLight",
+          "Tier2_Detalhe_Metal",
+          "Tier2_Detalhe_LampGlow"
+        ],
+        "3": [
+          "Tier3_Detalhe_RockLight",
+          "Tier3_Detalhe_Gold",
+          "Tier3_Detalhe_TrunkDark",
+          "Tier3_Detalhe_Industrial"
+        ],
+        "4": [
+          "Tier4_Detalhe_CrystalBlue",
+          "Tier4_Detalhe_CrystalWhite",
+          "Tier4_Detalhe_Gold"
+        ]
+      },
+      "maxTier": 4,
+      "trianglesByTier": {
+        "1": 1449,
+        "2": 372,
+        "3": 63,
+        "4": 114
+      }
+    },
+    "carpintaria": {
+      "fbx": "assets/exports/carpintaria.fbx",
+      "triangles": 1768,
+      "triangleBudget": 4000,
+      "sizeStuds": {
+        "x": 9.04,
+        "y_altura": 10.01,
+        "z_profundidade": 8.52
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "WorkshopYard",
+          "hex": "#D6C296",
+          "triangles": 22
+        },
+        {
+          "object": "Borda_TrunkDark",
+          "group": "Borda",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 48
+        },
+        {
+          "object": "Piso_PlankLight",
+          "group": "Piso",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 12
+        },
+        {
+          "object": "Piso_Plank",
+          "group": "Piso",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Telhado_Industrial",
+          "group": "Telhado",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 12
+        },
+        {
+          "object": "Telhado_IndustrialDark",
+          "group": "Telhado",
+          "colorRole": "IndustrialDark",
+          "hex": "#C0681E",
+          "triangles": 100
+        },
+        {
+          "object": "Saw",
+          "group": "Saw",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 92
+        },
+        {
+          "object": "Input",
+          "group": "Input",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 12
+        },
+        {
+          "object": "Output",
+          "group": "Output",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_WorkshopWall",
+          "group": "Detalhe",
+          "colorRole": "WorkshopWall",
+          "hex": "#5CAAA4",
+          "triangles": 154
+        },
+        {
+          "object": "Detalhe_WorkshopTrim",
+          "group": "Detalhe",
+          "colorRole": "WorkshopTrim",
+          "hex": "#3A7C7E",
+          "triangles": 100
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 160
+        },
+        {
+          "object": "Detalhe_Awning",
+          "group": "Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 80
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 96
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_IndustrialDark",
+          "group": "Detalhe",
+          "colorRole": "IndustrialDark",
+          "hex": "#C0681E",
+          "triangles": 28
+        },
+        {
+          "object": "Detalhe_BuoyRed",
+          "group": "Detalhe",
+          "colorRole": "BuoyRed",
+          "hex": "#F06050",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Sawdust",
+          "group": "Detalhe",
+          "colorRole": "Sawdust",
+          "hex": "#E6C892",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_Trunk",
+          "group": "Detalhe",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 40
+        },
+        {
+          "object": "Tier2_Detalhe_PlankDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 60
+        },
+        {
+          "object": "Tier2_Detalhe_Industrial",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 24
+        },
+        {
+          "object": "Tier2_Detalhe_Metal",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 24
+        },
+        {
+          "object": "Tier2_Detalhe_Plank",
+          "group": "Tier2_Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 24
+        },
+        {
+          "object": "Tier2_Detalhe_PlankLight",
+          "group": "Tier2_Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 12
+        },
+        {
+          "object": "Tier2_Detalhe_LampGlow",
+          "group": "Tier2_Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 96
+        },
+        {
+          "object": "Tier2_Detalhe_IronDark",
+          "group": "Tier2_Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 140
+        },
+        {
+          "object": "Tier3_Detalhe_Metal",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 76
+        },
+        {
+          "object": "Tier3_Detalhe_Industrial",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Industrial",
+          "hex": "#F0922C",
+          "triangles": 28
+        },
+        {
+          "object": "Tier3_Detalhe_BuoyRed",
+          "group": "Tier3_Detalhe",
+          "colorRole": "BuoyRed",
+          "hex": "#F06050",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_RockLight",
+          "group": "Tier3_Detalhe",
+          "colorRole": "RockLight",
+          "hex": "#B0B2B8",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_RockDark",
+          "group": "Tier3_Detalhe",
+          "colorRole": "RockDark",
+          "hex": "#767C88",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_TrunkDark",
+          "group": "Tier3_Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 32
+        },
+        {
+          "object": "Tier3_Detalhe_RopeFiber",
+          "group": "Tier3_Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 22
+        },
+        {
+          "object": "Tier3_Detalhe_PlankLight",
+          "group": "Tier3_Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 24
+        },
+        {
+          "object": "Tier3_Detalhe_Plank",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Tier3_Detalhe_Gold",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 52
+        },
+        {
+          "object": "Tier3_Detalhe_Awning",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 4
+        },
+        {
+          "object": "Tier3_Detalhe_Marker",
+          "group": "Tier3_Detalhe",
+          "colorRole": "Marker",
+          "hex": "#FFEC8C",
+          "triangles": 2
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Borda",
+        "Piso"
+      ],
+      "topGroups": [
+        "Telhado",
+        "Palha"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); tudo o mais sem colisao; Output/Input sao os pontos de prompt (frente)",
+      "functional": {
+        "Base": "Base",
+        "Output": "Output",
+        "Input": "Input",
+        "Saw": "Saw"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao",
+        "Output": "ponto de coleta (frente-direita)",
+        "Input": "ponto de entrega (frente-esquerda)",
+        "Saw": "gira no X local"
+      },
+      "tiers": {
+        "2": [
+          "Tier2_Detalhe_PlankDark",
+          "Tier2_Detalhe_Industrial",
+          "Tier2_Detalhe_Metal",
+          "Tier2_Detalhe_Plank",
+          "Tier2_Detalhe_PlankLight",
+          "Tier2_Detalhe_LampGlow",
+          "Tier2_Detalhe_IronDark"
+        ],
+        "3": [
+          "Tier3_Detalhe_Metal",
+          "Tier3_Detalhe_Industrial",
+          "Tier3_Detalhe_BuoyRed",
+          "Tier3_Detalhe_RockLight",
+          "Tier3_Detalhe_RockDark",
+          "Tier3_Detalhe_TrunkDark",
+          "Tier3_Detalhe_RopeFiber",
+          "Tier3_Detalhe_PlankLight",
+          "Tier3_Detalhe_Plank",
+          "Tier3_Detalhe_Gold",
+          "Tier3_Detalhe_Awning",
+          "Tier3_Detalhe_Marker"
+        ]
+      },
+      "maxTier": 3,
+      "trianglesByTier": {
+        "1": 1100,
+        "2": 380,
+        "3": 288
+      }
+    },
+    "mercado": {
+      "fbx": "assets/exports/mercado.fbx",
+      "triangles": 1264,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 7.6,
+        "y_altura": 5.29,
+        "z_profundidade": 6.28
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 22
+        },
+        {
+          "object": "Toldo_Awning",
+          "group": "Toldo",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 48
+        },
+        {
+          "object": "Franja_Awning",
+          "group": "Franja",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 8
+        },
+        {
+          "object": "Toldo_Cream",
+          "group": "Toldo",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 48
+        },
+        {
+          "object": "Franja_Cream",
+          "group": "Franja",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 8
+        },
+        {
+          "object": "Counter",
+          "group": "Counter",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Trunk",
+          "group": "Detalhe",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 64
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 202
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 224
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 88
+        },
+        {
+          "object": "Detalhe_FruitRed",
+          "group": "Detalhe",
+          "colorRole": "FruitRed",
+          "hex": "#DC463C",
+          "triangles": 80
+        },
+        {
+          "object": "Detalhe_FlowerOrange",
+          "group": "Detalhe",
+          "colorRole": "FlowerOrange",
+          "hex": "#F89638",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 66
+        },
+        {
+          "object": "Detalhe_FlowerYellow",
+          "group": "Detalhe",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_SackCloth",
+          "group": "Detalhe",
+          "colorRole": "SackCloth",
+          "hex": "#CEB892",
+          "triangles": 198
+        },
+        {
+          "object": "Detalhe_Leaf",
+          "group": "Detalhe",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 20
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 32
+        }
+      ],
+      "baseGroups": [
+        "Base"
+      ],
+      "topGroups": [
+        "Toldo",
+        "Franja"
+      ],
+      "suggestedCollision": "Base e Counter: caixa (CanCollide); toldo e mercadorias: sem colisao",
+      "functional": {
+        "Base": "Base",
+        "Counter": "Counter"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao",
+        "Counter": "balcao (recebe o prompt)"
+      }
+    },
+    "armazem": {
+      "fbx": "assets/exports/armazem.fbx",
+      "triangles": 2724,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 12.6,
+        "y_altura": 7.02,
+        "z_profundidade": 10.83
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 22
+        },
+        {
+          "object": "Fundacao_StoneEdge",
+          "group": "Fundacao",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 240
+        },
+        {
+          "object": "Fundacao_Rock",
+          "group": "Fundacao",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 240
+        },
+        {
+          "object": "Parede_Cream",
+          "group": "Parede",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 260
+        },
+        {
+          "object": "Parede_Wall",
+          "group": "Parede",
+          "colorRole": "Wall",
+          "hex": "#FAE8C4",
+          "triangles": 260
+        },
+        {
+          "object": "Pilar_PlankDark",
+          "group": "Pilar",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 112
+        },
+        {
+          "object": "Telhado_TealDark",
+          "group": "Telhado",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 24
+        },
+        {
+          "object": "Telhado_Awning",
+          "group": "Telhado",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 180
+        },
+        {
+          "object": "Telha_Awning",
+          "group": "Telha",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 8
+        },
+        {
+          "object": "Friso_Gold",
+          "group": "Friso",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 12
+        },
+        {
+          "object": "Empena_Cream",
+          "group": "Empena",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 16
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 178
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 444
+        },
+        {
+          "object": "Detalhe_TealDark",
+          "group": "Detalhe",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_Awning",
+          "group": "Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_Cream",
+          "group": "Detalhe",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 188
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 64
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 44
+        },
+        {
+          "object": "Detalhe_SackCloth",
+          "group": "Detalhe",
+          "colorRole": "SackCloth",
+          "hex": "#CEB892",
+          "triangles": 132
+        },
+        {
+          "object": "Detalhe_LampGlow",
+          "group": "Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 64
+        },
+        {
+          "object": "Detalhe_IronDark",
+          "group": "Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 80
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Fundacao",
+        "Parede",
+        "Pilar"
+      ],
+      "topGroups": [
+        "Telhado",
+        "Telha",
+        "Empena",
+        "Friso"
+      ],
+      "suggestedCollision": "Base e Parede/Pilar: caixas (CanCollide); telhado, enfeites e flores: sem colisao",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "loja": {
+      "fbx": "assets/exports/loja.fbx",
+      "triangles": 1702,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 10.29,
+        "y_altura": 7.48,
+        "z_profundidade": 8.99
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 22
+        },
+        {
+          "object": "Parede_Cream",
+          "group": "Parede",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 240
+        },
+        {
+          "object": "Parede_Wall",
+          "group": "Parede",
+          "colorRole": "Wall",
+          "hex": "#FAE8C4",
+          "triangles": 240
+        },
+        {
+          "object": "Pilar_PlankDark",
+          "group": "Pilar",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 64
+        },
+        {
+          "object": "Platibanda_Cream",
+          "group": "Platibanda",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 36
+        },
+        {
+          "object": "Telhado_TealDark",
+          "group": "Telhado",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 12
+        },
+        {
+          "object": "Telhado_Awning",
+          "group": "Telhado",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 90
+        },
+        {
+          "object": "Toldo_Awning",
+          "group": "Toldo",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 60
+        },
+        {
+          "object": "Toldo_Cream",
+          "group": "Toldo",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 200
+        },
+        {
+          "object": "Detalhe_TealDark",
+          "group": "Detalhe",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 120
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 152
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_Door",
+          "group": "Detalhe",
+          "colorRole": "Door",
+          "hex": "#784C30",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_Awning",
+          "group": "Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 10
+        },
+        {
+          "object": "Detalhe_Cream",
+          "group": "Detalhe",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 10
+        },
+        {
+          "object": "Detalhe_Trunk",
+          "group": "Detalhe",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 32
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 88
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 32
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 22
+        },
+        {
+          "object": "Detalhe_Terracotta",
+          "group": "Detalhe",
+          "colorRole": "Terracotta",
+          "hex": "#C85A3E",
+          "triangles": 20
+        },
+        {
+          "object": "Detalhe_FlowerPink",
+          "group": "Detalhe",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 40
+        },
+        {
+          "object": "Detalhe_FlowerYellow",
+          "group": "Detalhe",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 20
+        },
+        {
+          "object": "Detalhe_LampGlow",
+          "group": "Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 32
+        },
+        {
+          "object": "Detalhe_IronDark",
+          "group": "Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 40
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Parede",
+        "Pilar"
+      ],
+      "topGroups": [
+        "Telhado",
+        "Telha",
+        "Platibanda",
+        "Toldo"
+      ],
+      "suggestedCollision": "Base e Parede/Pilar: caixas (CanCollide); telhado, enfeites e flores: sem colisao",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "capitania": {
+      "fbx": "assets/exports/capitania.fbx",
+      "triangles": 1835,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 11.4,
+        "y_altura": 15.28,
+        "z_profundidade": 10.41
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 22
+        },
+        {
+          "object": "Fundacao_StoneEdge",
+          "group": "Fundacao",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 220
+        },
+        {
+          "object": "Fundacao_Rock",
+          "group": "Fundacao",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 220
+        },
+        {
+          "object": "Parede_Cream",
+          "group": "Parede",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 12
+        },
+        {
+          "object": "Pilar_Plank",
+          "group": "Pilar",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 64
+        },
+        {
+          "object": "Terraco_PlankLight",
+          "group": "Terraco",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 12
+        },
+        {
+          "object": "Cabine_WorkshopWall",
+          "group": "Cabine",
+          "colorRole": "WorkshopWall",
+          "hex": "#5CAAA4",
+          "triangles": 12
+        },
+        {
+          "object": "Telhado_TealDark",
+          "group": "Telhado",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 24
+        },
+        {
+          "object": "Telhado_Awning",
+          "group": "Telhado",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 140
+        },
+        {
+          "object": "Torre_Cream",
+          "group": "Torre",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 12
+        },
+        {
+          "object": "TorreTelhado_TealDark",
+          "group": "TorreTelhado",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 6
+        },
+        {
+          "object": "Mastro_TrunkDark",
+          "group": "Mastro",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 13
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 174
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 204
+        },
+        {
+          "object": "Detalhe_PlankLight",
+          "group": "Detalhe",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 58
+        },
+        {
+          "object": "Detalhe_WorkshopTrim",
+          "group": "Detalhe",
+          "colorRole": "WorkshopTrim",
+          "hex": "#3A7C7E",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_Awning",
+          "group": "Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 10
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 104
+        },
+        {
+          "object": "Detalhe_WorkshopWall",
+          "group": "Detalhe",
+          "colorRole": "WorkshopWall",
+          "hex": "#5CAAA4",
+          "triangles": 16
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 120
+        },
+        {
+          "object": "Detalhe_Door",
+          "group": "Detalhe",
+          "colorRole": "Door",
+          "hex": "#784C30",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_TealDark",
+          "group": "Detalhe",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 84
+        },
+        {
+          "object": "Detalhe_StonePlaza",
+          "group": "Detalhe",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 36
+        },
+        {
+          "object": "Detalhe_BuoyRed",
+          "group": "Detalhe",
+          "colorRole": "BuoyRed",
+          "hex": "#F06050",
+          "triangles": 2
+        },
+        {
+          "object": "Detalhe_IronDark",
+          "group": "Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_Plank",
+          "group": "Detalhe",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 76
+        },
+        {
+          "object": "Detalhe_MetalDark",
+          "group": "Detalhe",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 32
+        },
+        {
+          "object": "Detalhe_SackCloth",
+          "group": "Detalhe",
+          "colorRole": "SackCloth",
+          "hex": "#CEB892",
+          "triangles": 66
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Fundacao",
+        "Parede",
+        "Pilar",
+        "Terraco"
+      ],
+      "topGroups": [
+        "Cabine",
+        "Telhado",
+        "Torre",
+        "TorreTelhado",
+        "Mastro"
+      ],
+      "suggestedCollision": "Base e Parede/Pilar: caixas (CanCollide); telhado, enfeites e flores: sem colisao",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "farol": {
+      "fbx": "assets/exports/farol.fbx",
+      "triangles": 948,
+      "triangleBudget": 3000,
+      "sizeStuds": {
+        "x": 8.5,
+        "y_altura": 15.56,
+        "z_profundidade": 8.5
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "StonePlaza",
+          "hex": "#D6CFC0",
+          "triangles": 44
+        },
+        {
+          "object": "Rochedo_Rock",
+          "group": "Rochedo",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 100
+        },
+        {
+          "object": "Rochedo_StoneEdge",
+          "group": "Rochedo",
+          "colorRole": "StoneEdge",
+          "hex": "#ACA496",
+          "triangles": 100
+        },
+        {
+          "object": "Galeria_PlankDark",
+          "group": "Galeria",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 56
+        },
+        {
+          "object": "Vidro_LampGlow",
+          "group": "Vidro",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 16
+        },
+        {
+          "object": "Cupula_Terracotta",
+          "group": "Cupula",
+          "colorRole": "Terracotta",
+          "hex": "#C85A3E",
+          "triangles": 44
+        },
+        {
+          "object": "Detalhe_Cream",
+          "group": "Detalhe",
+          "colorRole": "Cream",
+          "hex": "#FCF2DA",
+          "triangles": 48
+        },
+        {
+          "object": "Detalhe_TealDark",
+          "group": "Detalhe",
+          "colorRole": "TealDark",
+          "hex": "#207688",
+          "triangles": 40
+        },
+        {
+          "object": "Detalhe_Door",
+          "group": "Detalhe",
+          "colorRole": "Door",
+          "hex": "#784C30",
+          "triangles": 12
+        },
+        {
+          "object": "Detalhe_PlankDark",
+          "group": "Detalhe",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 60
+        },
+        {
+          "object": "Detalhe_Window",
+          "group": "Detalhe",
+          "colorRole": "Window",
+          "hex": "#8CD2F0",
+          "triangles": 24
+        },
+        {
+          "object": "Detalhe_IronDark",
+          "group": "Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 364
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 20
+        },
+        {
+          "object": "Detalhe_LampGlow",
+          "group": "Detalhe",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Rochedo"
+      ],
+      "topGroups": [
+        "Galeria",
+        "Vidro",
+        "Cupula"
+      ],
+      "suggestedCollision": "Base e Torre: cilindro/caixa (CanCollide); galeria e topo: sem colisao",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "pier_modulo": {
+      "fbx": "assets/exports/pier_modulo.fbx",
+      "triangles": 416,
+      "triangleBudget": 600,
+      "sizeStuds": {
+        "x": 4.25,
+        "y_altura": 1.9,
+        "z_profundidade": 6.0
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 72
+        },
+        {
+          "object": "Tabuas_Plank",
+          "group": "Tabuas",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 36
+        },
+        {
+          "object": "Tabuas_PlankLight",
+          "group": "Tabuas",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 36
+        },
+        {
+          "object": "Estaca_TrunkDark",
+          "group": "Estaca",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 64
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 176
+        },
+        {
+          "object": "Detalhe_IronDark",
+          "group": "Detalhe",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 32
+        }
+      ],
+      "baseGroups": [
+        "Base",
+        "Estaca"
+      ],
+      "topGroups": [
+        "Tabuas"
+      ],
+      "suggestedCollision": "Base: caixa (CanCollide); tabuas como superficie caminhavel",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "placa_expansao": {
+      "fbx": "assets/exports/placa_expansao.fbx",
+      "triangles": 296,
+      "triangleBudget": 600,
+      "sizeStuds": {
+        "x": 5.78,
+        "y_altura": 5.95,
+        "z_profundidade": 1.64
+      },
+      "parts": [
+        {
+          "object": "Board",
+          "group": "Board",
+          "colorRole": "Marker",
+          "hex": "#FFEC8C",
+          "triangles": 12
+        },
+        {
+          "object": "MolduraPlaca_PlankDark",
+          "group": "MolduraPlaca",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 48
+        },
+        {
+          "object": "Pedras_Rock",
+          "group": "Pedras",
+          "colorRole": "Rock",
+          "hex": "#969AA2",
+          "triangles": 40
+        },
+        {
+          "object": "Detalhe_TrunkDark",
+          "group": "Detalhe",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 32
+        },
+        {
+          "object": "Detalhe_RopeFiber",
+          "group": "Detalhe",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 80
+        },
+        {
+          "object": "Detalhe_Gold",
+          "group": "Detalhe",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 40
+        },
+        {
+          "object": "Detalhe_BuoyRed",
+          "group": "Detalhe",
+          "colorRole": "BuoyRed",
+          "hex": "#F06050",
+          "triangles": 2
+        },
+        {
+          "object": "Detalhe_Awning",
+          "group": "Detalhe",
+          "colorRole": "Awning",
+          "hex": "#40B2C4",
+          "triangles": 2
+        },
+        {
+          "object": "Detalhe_FlowerPink",
+          "group": "Detalhe",
+          "colorRole": "FlowerPink",
+          "hex": "#FF78AA",
+          "triangles": 20
+        },
+        {
+          "object": "Detalhe_FlowerYellow",
+          "group": "Detalhe",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": [
+        "Pedras"
+      ],
+      "topGroups": [
+        "Board",
+        "MolduraPlaca"
+      ],
+      "suggestedCollision": "Postes: caixa fina (CanCollide); placa e flamulas: sem colisao",
+      "functional": {
+        "Board": "Board"
+      },
+      "functionalNotes": {
+        "Board": "placa (recebe prompt/rotulo)"
+      }
+    },
+    "barril": {
+      "fbx": "assets/exports/barril.fbx",
+      "triangles": 130,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 1.67,
+        "y_altura": 1.86,
+        "z_profundidade": 1.67
+      },
+      "parts": [
+        {
+          "object": "Barril_Plank",
+          "group": "Barril",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 76
+        },
+        {
+          "object": "BarrilAro_MetalDark",
+          "group": "BarrilAro",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 32
+        },
+        {
+          "object": "BarrilTampa_PlankLight",
+          "group": "BarrilTampa",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 22
+        }
+      ],
+      "baseGroups": [
+        "Barril"
+      ],
+      "topGroups": [],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "caixote": {
+      "fbx": "assets/exports/caixote.fbx",
+      "triangles": 152,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 2.42,
+        "y_altura": 2.04,
+        "z_profundidade": 2.42
+      },
+      "parts": [
+        {
+          "object": "Caixote_Plank",
+          "group": "Caixote",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "CaixoteQuina_PlankDark",
+          "group": "CaixoteQuina",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 48
+        },
+        {
+          "object": "CaixoteCinta_PlankDark",
+          "group": "CaixoteCinta",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 80
+        },
+        {
+          "object": "Diagonal_PlankDark",
+          "group": "Diagonal",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        }
+      ],
+      "baseGroups": [
+        "Caixote"
+      ],
+      "topGroups": [],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "caixote_aberto": {
+      "fbx": "assets/exports/caixote_aberto.fbx",
+      "triangles": 260,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 2.22,
+        "y_altura": 2.12,
+        "z_profundidade": 2.22
+      },
+      "parts": [
+        {
+          "object": "Fundo_PlankDark",
+          "group": "Fundo",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Parede_Plank",
+          "group": "Parede",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 20
+        },
+        {
+          "object": "Parede_PlankLight",
+          "group": "Parede",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 20
+        },
+        {
+          "object": "Quina_PlankDark",
+          "group": "Quina",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 48
+        },
+        {
+          "object": "Fruta_FruitRed",
+          "group": "Fruta",
+          "colorRole": "FruitRed",
+          "hex": "#DC463C",
+          "triangles": 60
+        },
+        {
+          "object": "Fruta_FlowerOrange",
+          "group": "Fruta",
+          "colorRole": "FlowerOrange",
+          "hex": "#F89638",
+          "triangles": 40
+        },
+        {
+          "object": "Fruta_FlowerYellow",
+          "group": "Fruta",
+          "colorRole": "FlowerYellow",
+          "hex": "#FFD650",
+          "triangles": 40
+        },
+        {
+          "object": "Fruta_Leaf",
+          "group": "Fruta",
+          "colorRole": "Leaf",
+          "hex": "#469852",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": [
+        "Parede",
+        "Fundo"
+      ],
+      "topGroups": [
+        "Fruta"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "lanterna_poste": {
+      "fbx": "assets/exports/lanterna_poste.fbx",
+      "triangles": 182,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 2.03,
+        "y_altura": 4.47,
+        "z_profundidade": 0.97
+      },
+      "parts": [
+        {
+          "object": "Poste_TrunkDark",
+          "group": "Poste",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 16
+        },
+        {
+          "object": "Amarra_RopeFiber",
+          "group": "Amarra",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 40
+        },
+        {
+          "object": "Braco_PlankDark",
+          "group": "Braco",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Escora_PlankDark",
+          "group": "Escora",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Corrente_IronDark",
+          "group": "Corrente",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 10
+        },
+        {
+          "object": "LanternaVidro_LampGlow",
+          "group": "LanternaVidro",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 32
+        },
+        {
+          "object": "LanternaFerro_IronDark",
+          "group": "LanternaFerro",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 20
+        },
+        {
+          "object": "LanternaCapuz_IronDark",
+          "group": "LanternaCapuz",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 20
+        },
+        {
+          "object": "Topo_Gold",
+          "group": "Topo",
+          "colorRole": "Gold",
+          "hex": "#F6C440",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": [
+        "Poste"
+      ],
+      "topGroups": [
+        "Lanterna",
+        "Braco"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "lanterna_mesa": {
+      "fbx": "assets/exports/lanterna_mesa.fbx",
+      "triangles": 130,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 1.24,
+        "y_altura": 1.74,
+        "z_profundidade": 1.24
+      },
+      "parts": [
+        {
+          "object": "Base",
+          "group": "Base",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 28
+        },
+        {
+          "object": "LampVidro_LampGlow",
+          "group": "LampVidro",
+          "colorRole": "LampGlow",
+          "hex": "#FFE28C",
+          "triangles": 32
+        },
+        {
+          "object": "LampFerro_IronDark",
+          "group": "LampFerro",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 20
+        },
+        {
+          "object": "LampCapuz_IronDark",
+          "group": "LampCapuz",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 20
+        },
+        {
+          "object": "Alca_IronDark",
+          "group": "Alca",
+          "colorRole": "IronDark",
+          "hex": "#3E424E",
+          "triangles": 30
+        }
+      ],
+      "baseGroups": [
+        "Base"
+      ],
+      "topGroups": [
+        "Lamp"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)",
+      "functional": {
+        "Base": "Base"
+      },
+      "functionalNotes": {
+        "Base": "PrimaryPart/chao"
+      }
+    },
+    "rolo_corda": {
+      "fbx": "assets/exports/rolo_corda.fbx",
+      "triangles": 174,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 3.38,
+        "y_altura": 0.72,
+        "z_profundidade": 2.0
+      },
+      "parts": [
+        {
+          "object": "Rolo_RopeFiber",
+          "group": "Rolo",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 76
+        },
+        {
+          "object": "Miolo_DirtDark",
+          "group": "Miolo",
+          "colorRole": "DirtDark",
+          "hex": "#9E7850",
+          "triangles": 22
+        },
+        {
+          "object": "Fiada_RopeFiber",
+          "group": "Fiada",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 56
+        },
+        {
+          "object": "PontaCorda_RopeFiber",
+          "group": "PontaCorda",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 20
+        }
+      ],
+      "baseGroups": [
+        "Rolo"
+      ],
+      "topGroups": [],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "banco": {
+      "fbx": "assets/exports/banco.fbx",
+      "triangles": 120,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 3.41,
+        "y_altura": 2.42,
+        "z_profundidade": 1.67
+      },
+      "parts": [
+        {
+          "object": "Assento_Plank",
+          "group": "Assento",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Assento_PlankLight",
+          "group": "Assento",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 12
+        },
+        {
+          "object": "Perna_PlankDark",
+          "group": "Perna",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 48
+        },
+        {
+          "object": "Travessa_PlankDark",
+          "group": "Travessa",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "Encosto_Plank",
+          "group": "Encosto",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Montante_PlankDark",
+          "group": "Montante",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 24
+        }
+      ],
+      "baseGroups": [
+        "Perna"
+      ],
+      "topGroups": [
+        "Assento",
+        "Encosto"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "placa_madeira": {
+      "fbx": "assets/exports/placa_madeira.fbx",
+      "triangles": 88,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 2.9,
+        "y_altura": 3.4,
+        "z_profundidade": 0.81
+      },
+      "parts": [
+        {
+          "object": "Poste_TrunkDark",
+          "group": "Poste",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 16
+        },
+        {
+          "object": "Amarra_RopeFiber",
+          "group": "Amarra",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 20
+        },
+        {
+          "object": "Tabua_Plank",
+          "group": "Tabua",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 12
+        },
+        {
+          "object": "Seta_PlankLight",
+          "group": "Seta",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 16
+        },
+        {
+          "object": "Moldura_PlankDark",
+          "group": "Moldura",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 24
+        }
+      ],
+      "baseGroups": [
+        "Poste"
+      ],
+      "topGroups": [
+        "Tabua",
+        "Seta"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "ferramentas": {
+      "fbx": "assets/exports/ferramentas.fbx",
+      "triangles": 124,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 2.64,
+        "y_altura": 3.77,
+        "z_profundidade": 1.76
+      },
+      "parts": [
+        {
+          "object": "Toco_Trunk",
+          "group": "Toco",
+          "colorRole": "Trunk",
+          "hex": "#A87648",
+          "triangles": 28
+        },
+        {
+          "object": "TocoTopo_TrunkDark",
+          "group": "TocoTopo",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 22
+        },
+        {
+          "object": "CaboMachado_Plank",
+          "group": "CaboMachado",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 13
+        },
+        {
+          "object": "CabecaMachado_Metal",
+          "group": "CabecaMachado",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 12
+        },
+        {
+          "object": "GumeMachado_MetalDark",
+          "group": "GumeMachado",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 12
+        },
+        {
+          "object": "CaboPa_Plank",
+          "group": "CaboPa",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 13
+        },
+        {
+          "object": "PuxadorPa_PlankDark",
+          "group": "PuxadorPa",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 12
+        },
+        {
+          "object": "LaminaPa_Metal",
+          "group": "LaminaPa",
+          "colorRole": "Metal",
+          "hex": "#ACB4BE",
+          "triangles": 12
+        }
+      ],
+      "baseGroups": [
+        "Toco"
+      ],
+      "topGroups": [
+        "CaboMachado",
+        "CaboPa"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "pilha_tabuas": {
+      "fbx": "assets/exports/pilha_tabuas.fbx",
+      "triangles": 192,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 3.59,
+        "y_altura": 1.71,
+        "z_profundidade": 1.6
+      },
+      "parts": [
+        {
+          "object": "Tabua_Plank",
+          "group": "Tabua",
+          "colorRole": "Plank",
+          "hex": "#C48C56",
+          "triangles": 72
+        },
+        {
+          "object": "Tabua_PlankLight",
+          "group": "Tabua",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 72
+        },
+        {
+          "object": "Calco_PlankDark",
+          "group": "Calco",
+          "colorRole": "PlankDark",
+          "hex": "#96643C",
+          "triangles": 24
+        },
+        {
+          "object": "TabuaTopo_PlankLight",
+          "group": "TabuaTopo",
+          "colorRole": "PlankLight",
+          "hex": "#E2B880",
+          "triangles": 24
+        }
+      ],
+      "baseGroups": [
+        "Tabua"
+      ],
+      "topGroups": [],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "saco": {
+      "fbx": "assets/exports/saco.fbx",
+      "triangles": 80,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 1.52,
+        "y_altura": 1.5,
+        "z_profundidade": 1.2
+      },
+      "parts": [
+        {
+          "object": "Saco_SackCloth",
+          "group": "Saco",
+          "colorRole": "SackCloth",
+          "hex": "#CEB892",
+          "triangles": 66
+        },
+        {
+          "object": "SacoNodo_RopeFiber",
+          "group": "SacoNodo",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 14
+        }
+      ],
+      "baseGroups": [
+        "Saco"
+      ],
+      "topGroups": [],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)"
+    },
+    "rede_pesca": {
+      "fbx": "assets/exports/rede_pesca.fbx",
+      "triangles": 286,
+      "triangleBudget": 300,
+      "sizeStuds": {
+        "x": 4.38,
+        "y_altura": 3.61,
+        "z_profundidade": 0.64
+      },
+      "parts": [
+        {
+          "object": "Poste_TrunkDark",
+          "group": "Poste",
+          "colorRole": "TrunkDark",
+          "hex": "#845834",
+          "triangles": 32
+        },
+        {
+          "object": "Amarra_RopeFiber",
+          "group": "Amarra",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 40
+        },
+        {
+          "object": "Rede_RopeFiber",
+          "group": "Rede",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 64
+        },
+        {
+          "object": "Corda_RopeFiber",
+          "group": "Corda",
+          "colorRole": "RopeFiber",
+          "hex": "#DEC896",
+          "triangles": 10
+        },
+        {
+          "object": "Boia_BuoyRed",
+          "group": "Boia",
+          "colorRole": "BuoyRed",
+          "hex": "#F06050",
+          "triangles": 80
+        },
+        {
+          "object": "Peso_MetalDark",
+          "group": "Peso",
+          "colorRole": "MetalDark",
+          "hex": "#68707C",
+          "triangles": 60
+        }
+      ],
+      "baseGroups": [
+        "Poste"
+      ],
+      "topGroups": [
+        "Rede",
+        "Boia"
+      ],
+      "suggestedCollision": "Sem colisao (opcional: caixa baixa no corpo principal)",
+      "adiado": true
+    }
+  }
+}
